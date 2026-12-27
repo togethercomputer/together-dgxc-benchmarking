@@ -1,0 +1,111 @@
+Thu Dec 24 03:32:17 AM UTC 2026
+hosts 8
+RESULT pair2 rc=3 busbw= row=[ 8589934592 2147483648 float sum -1ncclnew-worker-2:64:64 [0] NCCL INFO Symmetric VA size=180GB]  nodes=9s8ts+rjr8l nccl=NCCL version 2.32.6 algo= 2 Algo RING proto SIMPLE 
+FAILLOG pair2
+      2 ncclnew-worker-3: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-2: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 a non-zero exit code. Per user-direction, the job has been aborted.
+      1 [2026-12-24 03:27:41] ncclnew-worker-3:65:580 [1] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.4.71<58166> with status=12 opcode=32428 len=0 vendor err 129 (Recv) hca mlx5_9
+      1 [2026-12-24 03:27:41] ncclnew-worker-3:65:580 [1] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.4.71<47638> with status=12 opcode=32428 len=0 vendor err 129 (Recv) hca mlx5_9
+      1 [2026-12-24 03:27:41] ncclnew-worker-2:64:579 [0] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.1.84<60644> with status=12 opcode=31272 len=0 vendor err 129 (Recv) hca mlx5_8
+      1 [2026-12-24 03:27:41] ncclnew-worker-2:64:579 [0] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.1.84<48218> with status=12 opcode=31272 len=0 vendor err 129 (Recv) hca mlx5_8
+      1 [2026-12-24 03:27:40] ncclnew-worker-3:78:579 [4] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.4.71<47992> with status=12 opcode=29574 len=0 vendor err 129 (Recv) hca mlx5_4
+the job to be terminated. The first process to do so was:
+
+  Process name: [[64280,1],11]
+  Exit code:    3
+--------------------------------------------------------------------------
+RESULT pair4 rc=3 busbw= row=[ 8589934592 2147483648 float sum -1ncclnew-worker-4:64:64 [0] NCCL INFO Symmetric VA size=180GB]  nodes=ft7gd+gcngz nccl=NCCL version 2.32.6 algo= 2 Algo RING proto SIMPLE 
+FAILLOG pair4
+      4 ncclnew-worker-5: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-4: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 a non-zero exit code. Per user-direction, the job has been aborted.
+      1 [2026-12-24 03:27:41] ncclnew-worker-4:64:582 [0] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.2.99<37664> with status=12 opcode=32501 len=0 vendor err 129 (Recv) hca mlx5_8
+      1 [2026-12-24 03:27:40] ncclnew-worker-5:85:578 [4] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.3.139<38458> with status=12 opcode=31410 len=0 vendor err 129 (Recv) hca mlx5_4
+      1 [2026-12-24 03:27:40] ncclnew-worker-5:77:580 [3] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.3.139<50542> with status=12 opcode=30669 len=0 vendor err 129 (Recv) hca mlx5_11
+      1 [2026-12-24 03:27:40] ncclnew-worker-5:69:583 [2] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.3.139<41952> with status=12 opcode=29202 len=0 vendor err 129 (Recv) hca mlx5_10
+      1 [2026-12-24 03:27:40] ncclnew-worker-5:69:583 [2] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.3.139<35440> with status=12 opcode=29202 len=0 vendor err 129 (Recv) hca mlx5_10
+the job to be terminated. The first process to do so was:
+
+  Process name: [[64286,1],13]
+  Exit code:    3
+--------------------------------------------------------------------------
+RESULT pair6 rc=3 busbw= row=[ 8589934592 2147483648 float sum -1ncclnew-worker-6:64:64 [0] NCCL INFO Symmetric VA size=180GB]  nodes=bdvgv+htxbt nccl=NCCL version 2.32.6 algo= 2 Algo RING proto SIMPLE 
+FAILLOG pair6
+      4 ncclnew-worker-6: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      2 ncclnew-worker-7: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 a non-zero exit code. Per user-direction, the job has been aborted.
+      1 [2026-12-24 03:27:41] ncclnew-worker-7:109:583 [7] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.1.232<58108> with status=12 opcode=32636 len=0 vendor err 129 (Recv) hca mlx5_7
+      1 [2026-12-24 03:27:41] ncclnew-worker-6:96:581 [6] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.0.246<53962> with status=12 opcode=29365 len=0 vendor err 129 (Recv) hca mlx5_6
+      1 [2026-12-24 03:27:41] ncclnew-worker-6:83:578 [4] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.0.246<56388> with status=12 opcode=30136 len=0 vendor err 129 (Recv) hca mlx5_4
+      1 [2026-12-24 03:27:41] ncclnew-worker-6:83:578 [4] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.0.246<43570> with status=12 opcode=30136 len=0 vendor err 129 (Recv) hca mlx5_4
+      1 [2026-12-24 03:27:41] ncclnew-worker-6:73:577 [3] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.0.246<45802> with status=12 opcode=29594 len=0 vendor err 129 (Recv) hca mlx5_11
+the job to be terminated. The first process to do so was:
+
+  Process name: [[64287,1],11]
+  Exit code:    3
+--------------------------------------------------------------------------
+RESULT pair0 rc=3 busbw= row=[ 8589934592 2147483648 float sum -1ncclnew-worker-0:64:64 [0] NCCL INFO Symmetric VA size=180GB]  nodes=6k8xp+8hppn nccl=NCCL version 2.32.6 algo= 2 Algo RING proto SIMPLE 
+FAILLOG pair0
+      3 ncclnew-worker-1: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-0: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 a non-zero exit code. Per user-direction, the job has been aborted.
+      1 [2026-12-24 03:27:41] ncclnew-worker-0:65:579 [1] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.2.161<58440> with status=12 opcode=31100 len=0 vendor err 129 (Recv) hca mlx5_9
+      1 [2026-12-24 03:27:40] ncclnew-worker-0:80:577 [4] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.2.161<58932> with status=12 opcode=32057 len=0 vendor err 129 (Recv) hca mlx5_4
+      1 [2026-12-24 03:27:40] ncclnew-worker-0:80:577 [4] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.2.161<42224> with status=12 opcode=32057 len=0 vendor err 129 (Recv) hca mlx5_4
+      1 [2026-12-24 03:27:39] ncclnew-worker-1:74:577 [3] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.3.21<42200> with status=12 opcode=28875 len=0 vendor err 129 (Recv) hca mlx5_11
+      1 [2026-12-24 03:27:39] ncclnew-worker-1:65:580 [1] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.3.21<44970> with status=12 opcode=31981 len=0 vendor err 129 (Recv) hca mlx5_9
+the job to be terminated. The first process to do so was:
+
+  Process name: [[64281,1],9]
+  Exit code:    3
+--------------------------------------------------------------------------
+RESULT ring8 rc=3 busbw= row=[ 8589934592 2147483648 float sum -1ncclnew-worker-0:599:599 [0] NCCL INFO Symmetric VA size=180GB]  nodes=6k8xp+8hppn+9s8ts+bdvgv+ft7gd+gcngz+htxbt+rjr8l nccl=NCCL version 2.32.6 algo= 2 Algo RING proto SIMPLE 
+FAILLOG ring8
+      3 ncclnew-worker-7: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      3 ncclnew-worker-0: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      2 ncclnew-worker-6: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-4: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-3: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-2: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-1: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 a non-zero exit code. Per user-direction, the job has been aborted.
+the job to be terminated. The first process to do so was:
+
+  Process name: [[64403,1],56]
+  Exit code:    3
+--------------------------------------------------------------------------
+RESULT ring8_untuned rc=3 busbw= row=[ 8589934592 2147483648 float sum -1ncclnew-worker-0:1134:1134 [0] NCCL INFO Symmetric VA size=180GB]  nodes=6k8xp+8hppn+9s8ts+bdvgv+ft7gd+gcngz+htxbt+rjr8l nccl=NCCL version 2.32.6 algo= 2 Algo RING proto SIMPLE 
+FAILLOG ring8_untuned
+      2 ncclnew-worker-1: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-4: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-3: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 ncclnew-worker-2: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      1 a non-zero exit code. Per user-direction, the job has been aborted.
+      1 [2026-12-24 03:30:18] ncclnew-worker-3:1156:1649 [5] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.4.71<55910> with status=12 opcode=32313 len=0 vendor err 129 (Recv) hca mlx5_5
+      1 [2026-12-24 03:30:18] ncclnew-worker-3:1156:1649 [5] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.4.71<44640> with status=12 opcode=32313 len=0 vendor err 129 (Recv) hca mlx5_5
+      1 [2026-12-24 03:30:18] ncclnew-worker-3:1141:1648 [3] ib_plugin.c:1915 NCCL WARN NET/IB: Got completion from peer 10.245.4.71<59436> with status=12 opcode=29307 len=0 vendor err 129 (Recv) hca mlx5_11
+the job to be terminated. The first process to do so was:
+
+  Process name: [[64459,1],10]
+  Exit code:    3
+--------------------------------------------------------------------------
+RESULT nvls8 rc=3 busbw= row=[ 8589934592 2147483648 float sum -1ncclnew-worker-0:1669:1669 [0] NCCL INFO Symmetric VA size=180GB]  nodes=6k8xp+8hppn+9s8ts+bdvgv+ft7gd+gcngz+htxbt+rjr8l nccl=NCCL version 2.32.6 algo= 2 Algo NVLS_TREE proto SIMPLE 
+FAILLOG nvls8
+      6 ncclnew-worker-5: Test CUDA failure common.cu:516 'Invalid access of peer GPU memory over nvlink or a hardware error'
+      4 ncclnew-worker-2: Test CUDA failure common.cu:516 'Invalid access of peer GPU memory over nvlink or a hardware error'
+      4 ncclnew-worker-1: Test CUDA failure common.cu:516 'Invalid access of peer GPU memory over nvlink or a hardware error'
+      3 ncclnew-worker-4: Test CUDA failure common.cu:516 'Invalid access of peer GPU memory over nvlink or a hardware error'
+      2 ncclnew-worker-3: Test CUDA failure common.cu:516 'Invalid access of peer GPU memory over nvlink or a hardware error'
+      2 ncclnew-worker-2: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      2 ncclnew-worker-0: Test NCCL failure common.cu:528 'remote process exited or there was a network error / '
+      2 ncclnew-worker-0: Test CUDA failure common.cu:516 'Invalid access of peer GPU memory over nvlink or a hardware error'
+the job to be terminated. The first process to do so was:
+
+  Process name: [[64483,1],33]
+  Exit code:    3
+--------------------------------------------------------------------------
+RESULT sharp8 rc=0 busbw=549.297 row=[ 8589934592 2147483648 float sum -1ncclnew-worker-7:2201:2201 [1] NCCL INFO Symmetric VA size=180GB] # Out of bounds values : 0 OK nodes=6k8xp+8hppn+9s8ts+bdvgv+ft7gd+gcngz+htxbt+rjr8l nccl=NCCL version 2.32.6 algo= 26 Algo COLLNET_CHAIN proto SIMPLE 
+ALLRUNS
+
+[exited with code 0]

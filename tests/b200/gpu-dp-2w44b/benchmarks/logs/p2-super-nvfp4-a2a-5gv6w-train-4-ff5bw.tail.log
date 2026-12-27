@@ -1,0 +1,300 @@
+[rank38]:     output_tensor, num_tokens = forward_step(
+[rank38]:                                 ^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 437, in forward_step
+[rank38]:     output_tensor, loss_func = forward_step_func(data_iterator, model)
+[rank38]:                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py", line 433, in forward_step
+[rank38]:     output, loss_mask = _forward_step_common(state, data_iterator, model, return_schedule_plan)
+[rank38]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py", line 414, in _forward_step_common
+[rank38]:     output_tensor = model(**forward_args)
+[rank38]:                     ^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank38]:     return self._call_impl(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank38]:     return forward_call(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/distributed/data_parallel_base.py", line 22, in forward
+[rank38]:     return self.module(*inputs, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank38]:     return self._call_impl(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank38]:     return forward_call(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py", line 489, in forward
+[rank38]:     outputs = self.module(*inputs, **kwargs)
+[rank38]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/hybrid_model.py", line 386, in __call__
+[rank38]:     return super().__call__(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py", line 352, in __call__
+[rank38]:     return super().__call__(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank38]:     return self._call_impl(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank38]:     return forward_call(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/hybrid_model.py", line 490, in forward
+[rank38]:     hidden_states = self.decoder(
+[rank38]:                     ^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank38]:     return self._call_impl(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank38]:     return forward_call(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/hybrid_block.py", line 329, in forward
+[rank38]:     hidden_states, _ = layer(
+[rank38]:                        ^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py", line 352, in __call__
+[rank38]:     return super().__call__(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank38]:     return self._call_impl(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank38]:     return forward_call(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 741, in forward
+[rank38]:     output = self._forward_mlp(
+[rank38]:              ^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 1600, in _forward_mlp
+[rank38]:     return super()._forward_mlp(hidden_states, padding_mask=padding_mask)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 870, in _forward_mlp
+[rank38]:     mlp_output_with_bias = apply_module(self.mlp)(
+[rank38]:                            ^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank38]:     return self._call_impl(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank38]:     return forward_call(*args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_layer.py", line 701, in forward
+[rank38]:     outputs = custom_forward(hidden_states, intermediate_tensors, padding_mask)
+[rank38]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_layer.py", line 647, in custom_forward
+[rank38]:     hidden_states, probs = self.preprocess(hidden_states, probs, routing_map)
+[rank38]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_utils.py", line 1571, in wrapped_func
+[rank38]:     return func(moe_layer, *args, **kwargs)
+[rank38]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_layer.py", line 484, in preprocess
+[rank38]:     hidden_states, probs = self.token_dispatcher.dispatch_preprocess(
+[rank38]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/token_dispatcher.py", line 629, in dispatch_preprocess
+[rank38]:     self.tokens_per_expert = self.preprocess(self.routing_map)
+[rank38]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank38]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/token_dispatcher.py", line 593, in preprocess
+[rank38]:     self.cuda_sync_point_priority[self.cuda_dtoh_point]
+[rank38]: AssertionError: cuda_sync_point must be after cuda_dtoh_point.
+[rank32]: Traceback (most recent call last):
+[rank32]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 131, in <module>
+[rank32]:     main()
+[rank32]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 123, in main
+[rank32]:     pretrain(config=recipe, forward_step_func=forward_step_func)
+[rank32]:   File "/opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py", line 39, in wrapper
+[rank32]:     return func(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 98, in pretrain
+[rank32]:     _pretrain(state=state, forward_step_func=forward_step_func, callback_manager=callback_manager)
+[rank32]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 142, in _pretrain
+[rank32]:     train(
+[rank32]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 450, in train
+[rank32]:     ) = wrapped_train_step(
+[rank32]:         ^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 899, in train_step
+[rank32]:     losses_reduced = forward_backward_func(
+[rank32]:                      ^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 709, in forward_backward_no_pipelining
+[rank32]:     output_tensor, num_tokens = forward_step(
+[rank32]:                                 ^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 437, in forward_step
+[rank32]:     output_tensor, loss_func = forward_step_func(data_iterator, model)
+[rank32]:                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py", line 433, in forward_step
+[rank32]:     output, loss_mask = _forward_step_common(state, data_iterator, model, return_schedule_plan)
+[rank32]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py", line 414, in _forward_step_common
+[rank32]:     output_tensor = model(**forward_args)
+[rank32]:                     ^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank32]:     return self._call_impl(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank32]:     return forward_call(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/distributed/data_parallel_base.py", line 22, in forward
+[rank32]:     return self.module(*inputs, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank32]:     return self._call_impl(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank32]:     return forward_call(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py", line 489, in forward
+[rank32]:     outputs = self.module(*inputs, **kwargs)
+[rank32]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/hybrid_model.py", line 386, in __call__
+[rank32]:     return super().__call__(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py", line 352, in __call__
+[rank32]:     return super().__call__(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank32]:     return self._call_impl(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank32]:     return forward_call(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/hybrid_model.py", line 490, in forward
+[rank32]:     hidden_states = self.decoder(
+[rank32]:                     ^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank32]:     return self._call_impl(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank32]:     return forward_call(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/hybrid_block.py", line 329, in forward
+[rank32]:     hidden_states, _ = layer(
+[rank32]:                        ^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py", line 352, in __call__
+[rank32]:     return super().__call__(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank32]:     return self._call_impl(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank32]:     return forward_call(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 741, in forward
+[rank32]:     output = self._forward_mlp(
+[rank32]:              ^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 1600, in _forward_mlp
+[rank32]:     return super()._forward_mlp(hidden_states, padding_mask=padding_mask)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 870, in _forward_mlp
+[rank32]:     mlp_output_with_bias = apply_module(self.mlp)(
+[rank32]:                            ^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank32]:     return self._call_impl(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank32]:     return forward_call(*args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_layer.py", line 701, in forward
+[rank32]:     outputs = custom_forward(hidden_states, intermediate_tensors, padding_mask)
+[rank32]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_layer.py", line 647, in custom_forward
+[rank32]:     hidden_states, probs = self.preprocess(hidden_states, probs, routing_map)
+[rank32]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_utils.py", line 1571, in wrapped_func
+[rank32]:     return func(moe_layer, *args, **kwargs)
+[rank32]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_layer.py", line 484, in preprocess
+[rank32]:     hidden_states, probs = self.token_dispatcher.dispatch_preprocess(
+[rank32]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/token_dispatcher.py", line 629, in dispatch_preprocess
+[rank32]:     self.tokens_per_expert = self.preprocess(self.routing_map)
+[rank32]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank32]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/token_dispatcher.py", line 593, in preprocess
+[rank32]:     self.cuda_sync_point_priority[self.cuda_dtoh_point]
+[rank32]: AssertionError: cuda_sync_point must be after cuda_dtoh_point.
+[rank32]:[W1224 08:17:20.486718638 ProcessGroupNCCL.cpp:1601] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:191:1554 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:191:1554 [0] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:191:4894 [0] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:4896 [2] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:1548 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:193:1548 [2] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:191:1554 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:191:1554 [0] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:192:4899 [1] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:192:1550 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:1548 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:192:1550 [1] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:193:1548 [2] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:195:4900 [3] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:195:1556 [3] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:195:1556 [3] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:195:1556 [3] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:195:1556 [3] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:4902 [4] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:1558 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:199:1558 [4] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:4904 [6] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:1552 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:207:1552 [6] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:207:1552 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:207:1552 [6] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:199:1558 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:199:1558 [4] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:211:4907 [7] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO misc/socket.cc:25 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO misc/socket.cc:42 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:203:4908 [5] NCCL INFO misc/socket.cc:588 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:211:1546 [7] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:211:1546 [7] NCCL INFO misc/socket.cc:663 -> 3
+p2-super-nvfp4-a2a-5gv6w-train-4:203:1544 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+p2-super-nvfp4-a2a-5gv6w-train-4:203:1544 [5] NCCL INFO misc/socket.cc:663 -> 3

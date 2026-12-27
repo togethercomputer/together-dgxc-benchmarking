@@ -1,0 +1,300 @@
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.optimizer_param_scheduler:> learning rate decay style: cosine
+[after model, optimizer, and learning rate scheduler are built] datetime: 2026-12-24 05:45:29 
+> building train, validation, and test datasets ...
+ > datasets target sizes (minimum size):
+    train:      30720
+    validation: 0
+    test:       0
+> building train, validation, and test datasets for GPT ...
+INFO:megatron.core.datasets.blended_megatron_dataset_builder:Building MockGPTDataset splits with sizes=(30720, 0, 0) and config=MockGPTDatasetConfig(dataloader_type='single', num_workers=8, data_sharding=True, pin_memory=True, drop_last=True, persistent_workers=True, trust_remote_code=None, random_seed=1234, sequence_length=4096, blend=None, blend_per_split=None, multiple_validation_sets=None, full_validation=None, split='1,1,1', split_matrix=[(0, 0.3333333333333333), (0.3333333333333333, 0.6666666666666666), (0.6666666666666666, 1.0)], num_dataset_builder_threads=1, path_to_cache=None, mmap_bin_files=True, mock=True, tokenizer=<megatron.core.tokenizers.text.models.default_tokenizer.DefaultTokenizerText object at 0x7532bc3df080>, mid_level_dataset_surplus=0.005, allow_ambiguous_pad_tokens=False, fast_cache_load=False, defer_npy_index_mmap=False, reset_position_ids=False, reset_attention_mask=False, eod_mask_loss=False, create_attention_mask=True, drop_last_partial_validation_sequence=True, add_extra_token_to_sequence=True, object_storage_cache_path=None, data_parallel_size=1, sequence_parallel_size=0, hybrid_context_parallel=False, sequences_per_dataset=None, token_dtype_code=4, context_parallel_size=None, data_path=None, per_dataset_sequences_path=None)
+INFO:megatron.core.datasets.gpt_dataset:Build and save the MockGPTDataset train indices
+INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 33296
+INFO:megatron.core.datasets.gpt_dataset:> total number of epochs: 2
+INFO:megatron.core.datasets.gpt_dataset:Build and save the MockGPTDataset valid indices
+INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 16640
+INFO:megatron.core.datasets.gpt_dataset:> total number of epochs: 1
+INFO:megatron.core.datasets.gpt_dataset:Build and save the MockGPTDataset test indices
+INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 16671
+INFO:megatron.core.datasets.gpt_dataset:> total number of epochs: 1
+> finished creating GPT datasets ...
+[after dataloaders are built] datetime: 2026-12-24 05:45:30 
+done with setup ...
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    model-and-optimizer-setup ......................: (19826.64, 19893.18)
+    train/valid/test-data-iterators-setup ..........: (929.05, 1010.98)
+Setting rerun_state_machine.current_iteration to 0...
+Starting training loop at iteration 0
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/quantized_tensor.py:126: UserWarning: Quantizer is being updated, this may affect model behavior
+  warnings.warn("Quantizer is being updated, this may affect model behavior")
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+Step Time : 144.42s GPU utilization: 41.8MODEL_TFLOP/s/GPU
+ [2026-12-24 05:47:54] iteration        1/      60 | consumed samples:          512 | elapsed time per iteration (ms): 144417.1 | learning rate: 3.000000E-05 | global batch size:   512 | lm loss: 1.234179E+01 | load_balancing_loss: 1.000220E+00 | loss scale: 1.0 | grad norm: 3.170 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Number of dense and embedding parameters in billions: 1.53
+Number of routed expert parameters in billions: 28.99
+Total number of parameters in billions: 30.52
+Number of dense and embedding parameters in most loaded shard in billions: 1.5287
+Number of routed expert parameters in most loaded shard in billions: 3.6239
+Theoretical memory footprints: weight and optimizer=73142.09 MB
+[Rank 0] (after 1 iterations) memory (GB) | mem-allocated-gigabytes: 84.844 | mem-active-gigabytes: 84.844 | mem-inactive-gigabytes: 0.0 | mem-reserved-gigabytes: 171.18 | mem-max-allocated-gigabytes: 136.18 | mem-max-active-gigabytes: 164.18 | mem-max-inactive-gigabytes: 0.0 | mem-max-reserved-gigabytes: 171.18 | mem-alloc-retires: 0 | mem-allocated-count: 14268
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+Step Time : 1214.77s GPU utilization: 5.0MODEL_TFLOP/s/GPU
+ [2026-12-24 06:08:09] iteration        2/      60 | consumed samples:         1024 | elapsed time per iteration (ms): 1214767.9 | learning rate: 6.000000E-05 | global batch size:   512 | lm loss: 1.234115E+01 | load_balancing_loss: 1.000222E+00 | loss scale: 1.0 | grad norm: 3.145 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Number of dense and embedding parameters in billions: 1.53
+Number of routed expert parameters in billions: 28.99
+Total number of parameters in billions: 30.52
+Number of dense and embedding parameters in most loaded shard in billions: 1.5287
+Number of routed expert parameters in most loaded shard in billions: 3.6239
+Theoretical memory footprints: weight and optimizer=73142.09 MB
+[Rank 0] (after 2 iterations) memory (GB) | mem-allocated-gigabytes: 84.846 | mem-active-gigabytes: 84.846 | mem-inactive-gigabytes: 0.0 | mem-reserved-gigabytes: 181.97 | mem-max-allocated-gigabytes: 166.72 | mem-max-active-gigabytes: 182.92 | mem-max-inactive-gigabytes: 0.0 | mem-max-reserved-gigabytes: 184.91 | mem-alloc-retires: 142 | mem-allocated-count: 14350
+Step Time : 1289.05s GPU utilization: 4.7MODEL_TFLOP/s/GPU
+ [2026-12-24 06:29:38] iteration        3/      60 | consumed samples:         1536 | elapsed time per iteration (ms): 1289046.3 | learning rate: 9.000000E-05 | global batch size:   512 | lm loss: 1.200383E+01 | load_balancing_loss: 1.000221E+00 | loss scale: 1.0 | grad norm: 13.608 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 131, in <module>
+[rank0]:     main()
+[rank0]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 123, in main
+[rank0]:     pretrain(config=recipe, forward_step_func=forward_step_func)
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py", line 39, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 98, in pretrain
+[rank0]:     _pretrain(state=state, forward_step_func=forward_step_func, callback_manager=callback_manager)
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 142, in _pretrain
+[rank0]:     train(
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 450, in train
+[rank0]:     ) = wrapped_train_step(
+[rank0]:         ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 899, in train_step
+[rank0]:     losses_reduced = forward_backward_func(
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/paged_stash.py", line 1441, in __call__
+[rank0]:     result = self.forward_backward_func(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/full_cuda_graph.py", line 223, in __call__
+[rank0]:     FullCudaGraphWrapper.result[training_str] = self.forward_backward_func(
+[rank0]:                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 672, in forward_backward_no_pipelining
+[rank0]:     forward_data_store, total_num_tokens = combined_1f1b_schedule_for_no_pipelining(
+[rank0]:                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/combined_1f1b.py", line 66, in combined_1f1b_schedule_for_no_pipelining
+[rank0]:     output_tensor, num_tokens, _ = combined_forward_backward_step(
+[rank0]:                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/combined_1f1b.py", line 448, in combined_forward_backward_step
+[rank0]:     output_tensor = type(f_schedule_plan or b_schedule_plan).run(
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/common/model_chunk_schedule_plan.py", line 559, in run
+[rank0]:     f_input, _ = TransformerLayerSchedulePlan.run(f_layer, None, f_input=f_input)
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/common/model_chunk_schedule_plan.py", line 279, in run
+[rank0]:     f_input = f_layer.mlp.forward(f_input)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/fine_grained_callables.py", line 331, in forward
+[rank0]:     output = super().forward(*inputs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py", line 203, in forward
+[rank0]:     return self._forward(*inputs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py", line 216, in _forward
+[rank0]:     data = self.forward_func(*data)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/fine_grained_callables.py", line 41, in wrapped_func
+[rank0]:     return method_ref()(*args, **kwarg)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/fine_grained_callables.py", line 318, in forward_impl
+[rank0]:     return self.submodule(self, *args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/fine_grained_callables.py", line 627, in submodule_moe_forward
+[rank0]:     expert_output, _ = layer.mlp.routed_experts_compute(dispatched_tokens, dispatched_probs)
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/moe_layer.py", line 549, in routed_experts_compute
+[rank0]:     expert_output, mlp_bias = apply_module(self.experts)(
+[rank0]:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/experts.py", line 650, in forward
+[rank0]:     output = self._fused_forward(
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/experts.py", line 608, in _fused_forward
+[rank0]:     output = ops(
+[rank0]:              ^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/ops/sequential.py", line 187, in forward
+[rank0]:     xs = module_group(*xs)
+[rank0]:          ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/ops/fuser.py", line 525, in __call__
+[rank0]:     return _OperationFuserAutogradFunction.apply(*args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 596, in apply
+[rank0]:     return super().apply(*args, **kwargs)  # type: ignore[misc]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/ops/fuser.py", line 134, in forward
+[rank0]:     x, fused_op_extra_outputs = op.fuser_forward(
+[rank0]:                                 ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/ops/basic/grouped_linear.py", line 966, in fuser_forward
+[rank0]:     out, tensors_to_save = self._fuser_forward_grouped_tensor(
+[rank0]:                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/ops/basic/grouped_linear.py", line 1266, in _fuser_forward_grouped_tensor
+[rank0]:     out = torch.empty(out_shape, dtype=dtype, device=device)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 576.00 MiB. GPU 0 has a total capacity of 178.39 GiB of which 127.75 MiB is free. Including non-PyTorch memory, this process has 178.24 GiB memory in use. Of the allocated memory 122.66 GiB is allocated by PyTorch, with 913.89 MiB allocated in private pools (e.g., CUDA Graphs), and 49.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank0]:[W1224 06:30:01.910473333 ProcessGroupNCCL.cpp:1601] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1224 06:30:09.660000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 193 closing signal SIGTERM
+W1224 06:30:09.661000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 194 closing signal SIGTERM
+W1224 06:30:09.661000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 196 closing signal SIGTERM
+W1224 06:30:09.662000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 200 closing signal SIGTERM
+W1224 06:30:09.662000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 204 closing signal SIGTERM
+W1224 06:30:09.662000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 208 closing signal SIGTERM
+W1224 06:30:09.666000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 211 closing signal SIGTERM
+E1224 06:30:09.678000 1 torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: 1) local_rank: 0 (pid: 192) of binary: bash
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 184, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 332, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+bash FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 193)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 193
+[2]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 2 (local_rank: 2)
+  exitcode  : -15 (pid: 194)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 194
+[3]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 196)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 196
+[4]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 200)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 200
+[5]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 5 (local_rank: 5)
+  exitcode  : -15 (pid: 204)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 204
+[6]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 6 (local_rank: 6)
+  exitcode  : -15 (pid: 208)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 208
+[7]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 7 (local_rank: 7)
+  exitcode  : -15 (pid: 211)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 211
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-24_06:30:09
+  host      : p1-qwen3-30b-mxfp8-nxm5h-train-0.p1-qwen3-30b-mxfp8-nxm5h.nemotron.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 192) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

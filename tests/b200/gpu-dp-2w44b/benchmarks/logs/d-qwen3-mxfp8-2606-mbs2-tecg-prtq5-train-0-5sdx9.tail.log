@@ -1,0 +1,300 @@
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/utils.py:188: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:240.)
+  Variable._execution_engine.run_backward(
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+Step Time : 119.52s GPU utilization: 50.5MODEL_TFLOP/s/GPU
+ [2026-12-24 09:26:15] iteration        1/      60 | consumed samples:          512 | elapsed time per iteration (ms): 119515.4 | learning rate: 3.000000E-05 | global batch size:   512 | lm loss: 1.234167E+01 | load_balancing_loss: 1.000441E+00 | loss scale: 1.0 | grad norm: 3.170 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Number of dense and embedding parameters in billions: 1.53
+Number of routed expert parameters in billions: 28.99
+Total number of parameters in billions: 30.52
+Number of dense and embedding parameters in most loaded shard in billions: 1.5287
+Number of routed expert parameters in most loaded shard in billions: 3.6239
+Theoretical memory footprints: weight and optimizer=73142.09 MB
+[Rank 0] (after 1 iterations) memory (GB) | mem-allocated-gigabytes: 83.274 | mem-active-gigabytes: 83.274 | mem-inactive-gigabytes: 0.0 | mem-reserved-gigabytes: 101.97 | mem-max-allocated-gigabytes: 86.355 | mem-max-active-gigabytes: 99.462 | mem-max-inactive-gigabytes: 0.0 | mem-max-reserved-gigabytes: 101.97 | mem-alloc-retires: 0 | mem-allocated-count: 14300
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+Step Time : 22.75s GPU utilization: 265.1MODEL_TFLOP/s/GPU
+ [2026-12-24 09:26:38] iteration        2/      60 | consumed samples:         1024 | elapsed time per iteration (ms): 22753.1 | learning rate: 6.000000E-05 | global batch size:   512 | lm loss: 1.234117E+01 | load_balancing_loss: 1.000443E+00 | loss scale: 1.0 | grad norm: 3.147 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Number of dense and embedding parameters in billions: 1.53
+Number of routed expert parameters in billions: 28.99
+Total number of parameters in billions: 30.52
+Number of dense and embedding parameters in most loaded shard in billions: 1.5287
+Number of routed expert parameters in most loaded shard in billions: 3.6239
+Theoretical memory footprints: weight and optimizer=73142.09 MB
+[Rank 0] (after 2 iterations) memory (GB) | mem-allocated-gigabytes: 83.277 | mem-active-gigabytes: 83.277 | mem-inactive-gigabytes: 0.0 | mem-reserved-gigabytes: 129.09 | mem-max-allocated-gigabytes: 116.89 | mem-max-active-gigabytes: 125.26 | mem-max-inactive-gigabytes: 0.0 | mem-max-reserved-gigabytes: 129.09 | mem-alloc-retires: 0 | mem-allocated-count: 14494
+Step Time : 19.84s GPU utilization: 304.0MODEL_TFLOP/s/GPU
+ [2026-12-24 09:26:58] iteration        3/      60 | consumed samples:         1536 | elapsed time per iteration (ms): 19840.0 | learning rate: 9.000000E-05 | global batch size:   512 | lm loss: 1.200608E+01 | load_balancing_loss: 1.000442E+00 | loss scale: 1.0 | grad norm: 13.713 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.cuda_graphs:Start CUDA Graphs capture...
+INFO:megatron.core.transformer.cuda_graphs:Time spent in CUDA Graphs capture on rank 0: 31.517008304595947s
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 117.12s GPU utilization: 51.5MODEL_TFLOP/s/GPU
+ [2026-12-24 09:28:55] iteration        4/      60 | consumed samples:         2048 | elapsed time per iteration (ms): 117118.0 | learning rate: 1.200000E-04 | global batch size:   512 | lm loss: 1.164692E+01 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 1.675 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 25.30s GPU utilization: 238.4MODEL_TFLOP/s/GPU
+ [2026-12-24 09:29:20] iteration        5/      60 | consumed samples:         2560 | elapsed time per iteration (ms): 25296.9 | learning rate: 1.500000E-04 | global batch size:   512 | lm loss: 1.140843E+01 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.878 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.94s GPU utilization: 241.8MODEL_TFLOP/s/GPU
+ [2026-12-24 09:29:45] iteration        6/      60 | consumed samples:         3072 | elapsed time per iteration (ms): 24943.8 | learning rate: 1.800000E-04 | global batch size:   512 | lm loss: 1.111968E+01 | load_balancing_loss: 2.000882E+00 | loss scale: 1.0 | grad norm: 0.795 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.44s GPU utilization: 246.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:30:10] iteration        7/      60 | consumed samples:         3584 | elapsed time per iteration (ms): 24444.3 | learning rate: 2.100000E-04 | global batch size:   512 | lm loss: 1.075673E+01 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.766 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.65s GPU utilization: 244.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:30:35] iteration        8/      60 | consumed samples:         4096 | elapsed time per iteration (ms): 24645.4 | learning rate: 2.400000E-04 | global batch size:   512 | lm loss: 1.029000E+01 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.715 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.91s GPU utilization: 242.1MODEL_TFLOP/s/GPU
+ [2026-12-24 09:30:59] iteration        9/      60 | consumed samples:         4608 | elapsed time per iteration (ms): 24914.8 | learning rate: 2.700000E-04 | global batch size:   512 | lm loss: 9.750080E+00 | load_balancing_loss: 2.000883E+00 | loss scale: 1.0 | grad norm: 0.648 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 25.33s GPU utilization: 238.1MODEL_TFLOP/s/GPU
+ [2026-12-24 09:31:25] iteration       10/      60 | consumed samples:         5120 | elapsed time per iteration (ms): 25328.5 | learning rate: 3.000000E-04 | global batch size:   512 | lm loss: 9.236429E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.571 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.28s GPU utilization: 248.4MODEL_TFLOP/s/GPU
+ [2026-12-24 09:31:49] iteration       11/      60 | consumed samples:         5632 | elapsed time per iteration (ms): 24279.3 | learning rate: 2.995838E-04 | global batch size:   512 | lm loss: 8.820340E+00 | load_balancing_loss: 2.000883E+00 | loss scale: 1.0 | grad norm: 0.481 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.64s GPU utilization: 244.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:32:14] iteration       12/      60 | consumed samples:         6144 | elapsed time per iteration (ms): 24641.3 | learning rate: 2.983379E-04 | global batch size:   512 | lm loss: 8.521089E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.409 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.56s GPU utilization: 245.5MODEL_TFLOP/s/GPU
+ [2026-12-24 09:32:38] iteration       13/      60 | consumed samples:         6656 | elapsed time per iteration (ms): 24561.2 | learning rate: 2.962700E-04 | global batch size:   512 | lm loss: 8.339224E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.343 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.96s GPU utilization: 241.6MODEL_TFLOP/s/GPU
+ [2026-12-24 09:33:03] iteration       14/      60 | consumed samples:         7168 | elapsed time per iteration (ms): 24964.1 | learning rate: 2.933926E-04 | global batch size:   512 | lm loss: 8.248272E+00 | load_balancing_loss: 2.000883E+00 | loss scale: 1.0 | grad norm: 0.282 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.27s GPU utilization: 248.5MODEL_TFLOP/s/GPU
+ [2026-12-24 09:33:27] iteration       15/      60 | consumed samples:         7680 | elapsed time per iteration (ms): 24270.1 | learning rate: 2.897237E-04 | global batch size:   512 | lm loss: 8.210319E+00 | load_balancing_loss: 2.000883E+00 | loss scale: 1.0 | grad norm: 0.245 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.69s GPU utilization: 244.3MODEL_TFLOP/s/GPU
+ [2026-12-24 09:33:52] iteration       16/      60 | consumed samples:         8192 | elapsed time per iteration (ms): 24687.8 | learning rate: 2.852859E-04 | global batch size:   512 | lm loss: 8.201933E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.236 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.48s GPU utilization: 246.3MODEL_TFLOP/s/GPU
+ [2026-12-24 09:34:17] iteration       17/      60 | consumed samples:         8704 | elapsed time per iteration (ms): 24483.5 | learning rate: 2.801064E-04 | global batch size:   512 | lm loss: 8.182779E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.240 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.45s GPU utilization: 246.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:34:41] iteration       18/      60 | consumed samples:         9216 | elapsed time per iteration (ms): 24451.4 | learning rate: 2.742173E-04 | global batch size:   512 | lm loss: 8.191255E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.255 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.48s GPU utilization: 246.3MODEL_TFLOP/s/GPU
+ [2026-12-24 09:35:06] iteration       19/      60 | consumed samples:         9728 | elapsed time per iteration (ms): 24484.4 | learning rate: 2.676548E-04 | global batch size:   512 | lm loss: 8.222103E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.275 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.74s GPU utilization: 243.8MODEL_TFLOP/s/GPU
+ [2026-12-24 09:35:30] iteration       20/      60 | consumed samples:        10240 | elapsed time per iteration (ms): 24736.2 | learning rate: 2.604594E-04 | global batch size:   512 | lm loss: 8.196694E+00 | load_balancing_loss: 2.000882E+00 | loss scale: 1.0 | grad norm: 0.269 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.63s GPU utilization: 244.9MODEL_TFLOP/s/GPU
+ [2026-12-24 09:35:55] iteration       21/      60 | consumed samples:        10752 | elapsed time per iteration (ms): 24630.3 | learning rate: 2.526755E-04 | global batch size:   512 | lm loss: 8.170234E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.261 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.29s GPU utilization: 248.3MODEL_TFLOP/s/GPU
+ [2026-12-24 09:36:19] iteration       22/      60 | consumed samples:        11264 | elapsed time per iteration (ms): 24288.3 | learning rate: 2.443510E-04 | global batch size:   512 | lm loss: 8.168916E+00 | load_balancing_loss: 2.000882E+00 | loss scale: 1.0 | grad norm: 0.236 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.63s GPU utilization: 244.9MODEL_TFLOP/s/GPU
+ [2026-12-24 09:36:44] iteration       23/      60 | consumed samples:        11776 | elapsed time per iteration (ms): 24631.1 | learning rate: 2.355373E-04 | global batch size:   512 | lm loss: 8.178911E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.210 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.51s GPU utilization: 246.0MODEL_TFLOP/s/GPU
+ [2026-12-24 09:37:08] iteration       24/      60 | consumed samples:        12288 | elapsed time per iteration (ms): 24511.2 | learning rate: 2.262887E-04 | global batch size:   512 | lm loss: 8.144014E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.171 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.38s GPU utilization: 247.3MODEL_TFLOP/s/GPU
+ [2026-12-24 09:37:33] iteration       25/      60 | consumed samples:        12800 | elapsed time per iteration (ms): 24384.4 | learning rate: 2.166623E-04 | global batch size:   512 | lm loss: 8.125469E+00 | load_balancing_loss: 2.000882E+00 | loss scale: 1.0 | grad norm: 0.151 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.43s GPU utilization: 246.8MODEL_TFLOP/s/GPU
+ [2026-12-24 09:37:57] iteration       26/      60 | consumed samples:        13312 | elapsed time per iteration (ms): 24432.5 | learning rate: 2.067173E-04 | global batch size:   512 | lm loss: 8.138546E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.142 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.90s GPU utilization: 242.2MODEL_TFLOP/s/GPU
+ [2026-12-24 09:38:22] iteration       27/      60 | consumed samples:        13824 | elapsed time per iteration (ms): 24898.1 | learning rate: 1.965151E-04 | global batch size:   512 | lm loss: 8.142728E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.140 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.56s GPU utilization: 245.5MODEL_TFLOP/s/GPU
+ [2026-12-24 09:38:47] iteration       28/      60 | consumed samples:        14336 | elapsed time per iteration (ms): 24564.3 | learning rate: 1.861186E-04 | global batch size:   512 | lm loss: 8.142263E+00 | load_balancing_loss: 2.000883E+00 | loss scale: 1.0 | grad norm: 0.141 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.55s GPU utilization: 245.6MODEL_TFLOP/s/GPU
+ [2026-12-24 09:39:11] iteration       29/      60 | consumed samples:        14848 | elapsed time per iteration (ms): 24553.0 | learning rate: 1.755920E-04 | global batch size:   512 | lm loss: 8.146554E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.141 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.81s GPU utilization: 243.1MODEL_TFLOP/s/GPU
+ [2026-12-24 09:39:36] iteration       30/      60 | consumed samples:        15360 | elapsed time per iteration (ms): 24806.4 | learning rate: 1.650000E-04 | global batch size:   512 | lm loss: 8.143270E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.139 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.92s GPU utilization: 242.0MODEL_TFLOP/s/GPU
+ [2026-12-24 09:40:01] iteration       31/      60 | consumed samples:        15872 | elapsed time per iteration (ms): 24921.0 | learning rate: 1.544080E-04 | global batch size:   512 | lm loss: 8.133850E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.134 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.55s GPU utilization: 245.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:40:26] iteration       32/      60 | consumed samples:        16384 | elapsed time per iteration (ms): 24549.9 | learning rate: 1.438813E-04 | global batch size:   512 | lm loss: 8.136386E+00 | load_balancing_loss: 2.000886E+00 | loss scale: 1.0 | grad norm: 0.121 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.57s GPU utilization: 245.5MODEL_TFLOP/s/GPU
+ [2026-12-24 09:40:50] iteration       33/      60 | consumed samples:        16896 | elapsed time per iteration (ms): 24567.9 | learning rate: 1.334849E-04 | global batch size:   512 | lm loss: 8.138624E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.109 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+ [2026-12-24 09:41:15] iteration       34/      60 | consumed samples:        17408 | elapsed time per iteration (ms): 24963.9 | learning rate: 1.232827E-04 | global batch size:   512 | lm loss: 8.143765E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.100 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Step Time : 24.96s GPU utilization: 241.6MODEL_TFLOP/s/GPU
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.67s GPU utilization: 244.4MODEL_TFLOP/s/GPU
+ [2026-12-24 09:41:40] iteration       35/      60 | consumed samples:        17920 | elapsed time per iteration (ms): 24675.1 | learning rate: 1.133377E-04 | global batch size:   512 | lm loss: 8.134413E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.093 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.62s GPU utilization: 245.0MODEL_TFLOP/s/GPU
+ [2026-12-24 09:42:04] iteration       36/      60 | consumed samples:        18432 | elapsed time per iteration (ms): 24620.1 | learning rate: 1.037113E-04 | global batch size:   512 | lm loss: 8.138908E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.083 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.40s GPU utilization: 247.1MODEL_TFLOP/s/GPU
+ [2026-12-24 09:42:29] iteration       37/      60 | consumed samples:        18944 | elapsed time per iteration (ms): 24402.6 | learning rate: 9.446270E-05 | global batch size:   512 | lm loss: 8.132212E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.084 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.71s GPU utilization: 244.0MODEL_TFLOP/s/GPU
+ [2026-12-24 09:42:53] iteration       38/      60 | consumed samples:        19456 | elapsed time per iteration (ms): 24715.1 | learning rate: 8.564899E-05 | global batch size:   512 | lm loss: 8.142368E+00 | load_balancing_loss: 2.000883E+00 | loss scale: 1.0 | grad norm: 0.078 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.42s GPU utilization: 247.0MODEL_TFLOP/s/GPU
+ [2026-12-24 09:43:18] iteration       39/      60 | consumed samples:        19968 | elapsed time per iteration (ms): 24415.2 | learning rate: 7.732451E-05 | global batch size:   512 | lm loss: 8.129902E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.072 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.85s GPU utilization: 242.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:43:43] iteration       40/      60 | consumed samples:        20480 | elapsed time per iteration (ms): 24854.3 | learning rate: 6.954058E-05 | global batch size:   512 | lm loss: 8.126032E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.068 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+ [2026-12-24 09:44:07] iteration       41/      60 | consumed samples:        20992 | elapsed time per iteration (ms): 24383.7 | learning rate: 6.234519E-05 | global batch size:   512 | lm loss: 8.126890E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.067 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Step Time : 24.38s GPU utilization: 247.3MODEL_TFLOP/s/GPU
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.34s GPU utilization: 247.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:44:31] iteration       42/      60 | consumed samples:        21504 | elapsed time per iteration (ms): 24344.0 | learning rate: 5.578270E-05 | global batch size:   512 | lm loss: 8.135978E+00 | load_balancing_loss: 2.000883E+00 | loss scale: 1.0 | grad norm: 0.061 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+ [2026-12-24 09:44:56] iteration       43/      60 | consumed samples:        22016 | elapsed time per iteration (ms): 24275.5 | learning rate: 4.989358E-05 | global batch size:   512 | lm loss: 8.128467E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.058 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Step Time : 24.28s GPU utilization: 248.4MODEL_TFLOP/s/GPU
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.76s GPU utilization: 243.6MODEL_TFLOP/s/GPU
+ [2026-12-24 09:45:20] iteration       44/      60 | consumed samples:        22528 | elapsed time per iteration (ms): 24761.3 | learning rate: 4.471412E-05 | global batch size:   512 | lm loss: 8.118011E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.053 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.69s GPU utilization: 244.3MODEL_TFLOP/s/GPU
+ [2026-12-24 09:45:45] iteration       45/      60 | consumed samples:        23040 | elapsed time per iteration (ms): 24686.2 | learning rate: 4.027626E-05 | global batch size:   512 | lm loss: 8.118231E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.050 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 25.06s GPU utilization: 240.7MODEL_TFLOP/s/GPU
+ [2026-12-24 09:46:10] iteration       46/      60 | consumed samples:        23552 | elapsed time per iteration (ms): 25057.7 | learning rate: 3.660737E-05 | global batch size:   512 | lm loss: 8.115158E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.049 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.87s GPU utilization: 242.5MODEL_TFLOP/s/GPU
+ [2026-12-24 09:46:35] iteration       47/      60 | consumed samples:        24064 | elapsed time per iteration (ms): 24870.6 | learning rate: 3.373006E-05 | global batch size:   512 | lm loss: 8.126216E+00 | load_balancing_loss: 2.000885E+00 | loss scale: 1.0 | grad norm: 0.043 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: token drop during MoE token dispatch (over budget) on 8 rank(s). Consider increasing moe_expert_rank_capacity_factor.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: rerunning forward-backward without moe_expert_rank_capacity_factor padding and with moe_paged_stash disabled.
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: released stash page buffers after fallback (reallocated on next stash reset).
+Step Time : 24.68s GPU utilization: 244.4MODEL_TFLOP/s/GPU
+ [2026-12-24 09:47:00] iteration       48/      60 | consumed samples:        24576 | elapsed time per iteration (ms): 24675.5 | learning rate: 3.166208E-05 | global batch size:   512 | lm loss: 8.129397E+00 | load_balancing_loss: 2.000884E+00 | loss scale: 1.0 | grad norm: 0.043 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.transformer.moe.paged_stash:Paged stash: max_tokens_dict is None, skipping stash buffer allocation

@@ -36,6 +36,7 @@ Engineering notes, analysis reports, and profiler findings from B200 cluster opt
 | Jul 1 | `2026-07-01_rack01_readiness_report.md` | GB200 R01 readiness ×2: NCCL 18n 914.9, GPT-OSS 120B 402.0 (above baseline), Qwen 72B 700.3 (reproducibly ~5% soft vs R07/R08 — per-rack, fabric-clean). Verdict READY w/ Qwen caveat |
 | Jul 13 | `2026-07-13_rack07_readiness_report.md` | GB200 R07 re-readiness after maintenance: r07-06 NVLink FIXED (690.8, was 513), NCCL 17n 928.2, GPT-OSS 120B 408.5 (above baseline), Qwen 72B 723.0 (fabric-clean). r07-15 down (host fault, excluded/flagged). Verdict READY |
 | Nov 3 | `2026-11-03_661303b8_readiness_report.md` | GB200 cluster 661303b8 (12-node partial rack, infra-perf) readiness: NCCL 12n 661 GB/s (−28%, identical on pytorch 25.09 → not container stack), every node single-node NVLink 515 (vs 690), Qwen 72B 608.1 (8n), GPT-OSS 120B 314.9 (8n). Cluster-wide NVLink deficit with fabric reporting Healthy/Full. Verdict NOT READY — escalate |
+| Dec 24 | `2026-12-24_gpu-dp-2w44b_b200_benchmark_report.md` | B200 cluster gpu-dp-2w44b (8 nodes, 64 GPUs, K8s/Argo) acceptance + benchmarks: NCCL Ring 381 / SHARP ~545 GB/s; Nano 97.4%, GPT-OSS 96.7–98.0%, Qwen3 30B 96.9% (after cuDNN LN off); Exemplar 26.08.01 on 64 GPUs incl. Llama 70B NVFP4 100% / FP8 88% of GB200; Super blocked by missing nvidia_peermem (HybridEP cross-node). Artifacts in `tests/b200/gpu-dp-2w44b/` |
 | —     | `template_256gpu_benchmark_report.md` | Template for new N-GPU sweep reports |
 
 ## Profiler Reports
