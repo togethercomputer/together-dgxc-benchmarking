@@ -1,0 +1,1395 @@
+=== PID 484 RANK 8
+Process 484: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 484 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 2384 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2426 (active+gil): "Dummy-3"
+    _get_code_position (inspect.py:1675)
+    getframeinfo (inspect.py:1691)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:91)
+    _setup_attributes (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:563)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:795)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2430 (idle)
+Thread 2434 (idle)
+Thread 2438 (idle)
+Thread 2442 (idle)
+Thread 2444 (idle)
+Thread 2446 (idle)
+Thread 2450 (idle)
+Thread 2637 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2638 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2639 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2640 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2641 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2642 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2643 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2644 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2645 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 485 RANK 9
+Process 485: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 485 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 1754 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2382 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2401 (idle)
+Thread 2403 (active+gil): "Dummy-3"
+    getmodule (inspect.py:1000)
+    getsourcefile (inspect.py:963)
+    findsource (inspect.py:1071)
+    getframeinfo (inspect.py:1707)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:91)
+    __post_init__ (cutlass/utils/blockscaled_layout.py:51)
+    __init__ (<string>:5)
+    tile_atom_to_shape_SF (cutlass/utils/blockscaled_layout.py:84)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:816)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2405 (idle)
+Thread 2407 (idle)
+Thread 2409 (idle)
+Thread 2411 (idle)
+Thread 2412 (idle)
+Thread 2413 (idle)
+Thread 2619 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2623 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2625 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2629 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2631 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2632 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2633 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2634 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2635 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 486 RANK 10
+Process 486: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 486 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 2388 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2414 (idle)
+Thread 2415 (idle)
+Thread 2417 (active+gil): "Dummy-3"
+    getmodule (inspect.py:1000)
+    findsource (inspect.py:1083)
+    getframeinfo (inspect.py:1707)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:91)
+    __post_init__ (cutlass/utils/blockscaled_layout.py:51)
+    __init__ (<string>:5)
+    tile_atom_to_shape_SF (cutlass/utils/blockscaled_layout.py:84)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:821)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2419 (idle)
+Thread 2422 (idle)
+Thread 2425 (idle)
+Thread 2429 (idle)
+Thread 2431 (idle)
+Thread 2618 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2620 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2621 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2622 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2624 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2626 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2627 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2628 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2630 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 488 RANK 11
+Process 488: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 488 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 2383 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2390 (idle)
+Thread 2391 (idle)
+Thread 2392 (idle)
+Thread 2393 (active+gil): "Dummy-2"
+    getmodule (inspect.py:1000)
+    getsourcefile (inspect.py:963)
+    findsource (inspect.py:1071)
+    getframeinfo (inspect.py:1707)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:91)
+    __post_init__ (cutlass/utils/blockscaled_layout.py:51)
+    __init__ (<string>:5)
+    tile_atom_to_shape_SF (cutlass/utils/blockscaled_layout.py:84)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:838)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2394 (idle)
+Thread 2395 (idle)
+Thread 2396 (idle)
+Thread 2397 (idle)
+Thread 2597 (idle): "Thread-1 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2598 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2599 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2600 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2601 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2602 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2603 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2604 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2605 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 492 RANK 12
+Process 492: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 492 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 2385 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2420 (idle)
+Thread 2424 (idle)
+Thread 2428 (idle)
+Thread 2433 (idle)
+Thread 2435 (active+gil): "Dummy-3"
+    getmodule (inspect.py:1000)
+    findsource (inspect.py:1083)
+    getframeinfo (inspect.py:1707)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:91)
+    __post_init__ (cutlass/utils/blockscaled_layout.py:51)
+    __init__ (<string>:5)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:841)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2443 (idle)
+Thread 2439 (idle)
+Thread 2448 (idle)
+Thread 2587 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2588 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2589 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2590 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2591 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2592 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2593 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2594 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2595 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 496 RANK 13
+Process 496: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 496 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 2387 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2416 (idle)
+Thread 2418 (idle)
+Thread 2421 (idle)
+Thread 2423 (idle)
+Thread 2427 (idle)
+Thread 2432 (active+gil): "Dummy-3"
+    _isa (arith.py:25)
+    <genexpr> (arith.py:31)
+    _is_any_of (arith.py:31)
+    _is_float_type (arith.py:37)
+    __init__ (cutlass/base_dsl/_mlir_helpers/arith.py:441)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    __init__ (cutlass/cute/core.py:415)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    _unpack_x_tuple (cutlass/cute/core.py:296)
+    shape_method (cutlass/cute/core.py:1175)
+    wrapper (cutlass/base_dsl/_mlir_helpers/lru_cache_ir.py:69)
+    shape (cutlass/cute/tensor.py:454)
+    cached_func (cutlass/base_dsl/_mlir_helpers/lru_cache_ir.py:61)
+    wrapper (cutlass/base_dsl/_mlir_helpers/lru_cache_ir.py:67)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    make_tiled_tma_atom_B (cutlass/cute/nvgpu/helpers.py:257)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:889)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2436 (idle)
+Thread 2440 (idle)
+Thread 2607 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2608 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2609 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2610 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2611 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2612 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2613 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2614 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2615 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 500 RANK 14
+Process 500: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 500 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 2386 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2398 (idle)
+Thread 2399 (idle)
+Thread 2400 (idle)
+Thread 2402 (idle)
+Thread 2404 (idle)
+Thread 2406 (idle)
+Thread 2408 (active+gil): "Dummy-3"
+    ismodule (inspect.py:293)
+    getfile (inspect.py:906)
+    _patched_getfile (torch/package/package_importer.py:745)
+    _patched_inspect_getfile (tvm/script/parser/core/diagnostics.py:110)
+    getsourcefile (inspect.py:948)
+    findsource (inspect.py:1071)
+    getframeinfo (inspect.py:1707)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:91)
+    size_in_bytes (cutlass/cute/core.py:3952)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:943)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2410 (idle)
+Thread 2577 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2578 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2579 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2580 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2581 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2582 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2583 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2585 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2586 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 504 RANK 15
+Process 504: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name qwen --model_recipe_name qwen3_235b_a22b --gpu b200 --compute_dtype fp8_mx --global_batch_size 8192 --max_steps 40 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --distributed_timeout_minutes 15
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 504 (idle): "MainThread"
+    default_backward_func (core/pipeline_parallel/utils.py:227)
+    backward_impl (core/models/common/utils.py:301)
+    wrapped_func (core/models/common/utils.py:39)
+    _backward (core/pipeline_parallel/utils.py:302)
+    backward (core/pipeline_parallel/utils.py:288)
+    backward (core/models/common/utils.py:318)
+    run (core/models/common/model_chunk_schedule_plan.py:270)
+    run (core/models/common/model_chunk_schedule_plan.py:565)
+    combined_forward_backward_step (core/pipeline_parallel/combined_1f1b.py:456)
+    combined_1f1b_schedule_for_interleaved_pipelining (core/pipeline_parallel/combined_1f1b.py:238)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1459)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    __call__ (core/full_cuda_graph.py:239)
+    __call__ (core/transformer/moe/paged_stash.py:1194)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:176)
+    main (run_script.py:184)
+    <module> (run_script.py:188)
+Thread 2389 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2437 (idle)
+Thread 2441 (idle)
+Thread 2445 (idle)
+Thread 2447 (idle)
+Thread 2449 (idle)
+Thread 2451 (idle)
+Thread 2452 (idle)
+Thread 2453 (active+gil): "Dummy-3"
+    _unpack_x_tuple (cutlass/cute/core.py:296)
+    shape_method (cutlass/cute/core.py:1175)
+    wrapper (cutlass/base_dsl/_mlir_helpers/lru_cache_ir.py:69)
+    shape (cutlass/cute/tensor.py:454)
+    cached_func (cutlass/base_dsl/_mlir_helpers/lru_cache_ir.py:61)
+    wrapper (cutlass/base_dsl/_mlir_helpers/lru_cache_ir.py:67)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    make_tiled_tma_atom (cutlass/cute/nvgpu/cpasync/helpers.py:467)
+    wrapper (cutlass/base_dsl/_mlir_helpers/op.py:121)
+    __call__ (cudnn/grouped_gemm/grouped_gemm_dglu/moe_blockscaled_grouped_gemm_dglu_dbias.py:976)
+    build_ir_module (cutlass/base_dsl/dsl.py:1578)
+    generate_original_ir (cutlass/base_dsl/dsl.py:1602)
+    generate_mlir (cutlass/base_dsl/dsl.py:1838)
+    _func (cutlass/base_dsl/dsl.py:2217)
+    _compile (cutlass/base_dsl/compiler.py:661)
+    __call__ (cutlass/base_dsl/compiler.py:582)
+    _compile_discrete (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1096)
+    compile (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:691)
+    grouped_gemm_dglu_wrapper_sm100 (cudnn/grouped_gemm/grouped_gemm_dglu/api.py:1667)
+    fuser_backward (transformer_engine/pytorch/ops/fused/grouped_mlp.py:1813)
+    backward (transformer_engine/pytorch/ops/fuser.py:251)
+    wrapper (torch/autograd/function.py:652)
+    apply (torch/autograd/function.py:325)
+Thread 2567 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2568 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2569 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2571 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2572 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2573 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2574 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2575 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2576 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 2510 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2511 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2512 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2513 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2514 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2515 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2516 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2517 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2518 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2519 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2520 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2521 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2522 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2523 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2524 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2525 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2526 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2527 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2528 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2529 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2530 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2531 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2532 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2533 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2534 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2535 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2536 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2537 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2538 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2539 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2540 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2541 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2542 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2543 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2544 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2545 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2546 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2547 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2548 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2549 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2550 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2551 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2552 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2553 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2554 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2555 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2556 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2557 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2558 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2559 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2560 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2561 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2562 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2563 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2564 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2565 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2566 RANK 15
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2570 RANK 14
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2584 RANK 12
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2596 RANK 11
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2606 RANK 13
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2616 RANK 10
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2617 RANK 9
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2636 RANK 8
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 5321 RANK 
+Error: Permission denied (os error 13)
+
+Caused by:
+    Permission denied (os error 13)
+bash: line 1: /proc/5527/environ: No such file or directory
+=== PID 5527 RANK 
+Error: Failed to get process executable name. Check that the process is running.
+
+Caused by:
+    0: No such file or directory (os error 2)
+    1: No such file or directory (os error 2)
+command terminated with exit code 1

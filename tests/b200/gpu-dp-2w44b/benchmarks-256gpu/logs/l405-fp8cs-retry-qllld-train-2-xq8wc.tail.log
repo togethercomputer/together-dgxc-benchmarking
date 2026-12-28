@@ -1,0 +1,300 @@
+    Variable._execution_engine.run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 325, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 187, in backward
+    tmp = swiglu_back(grad_output, input)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1095, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 54, in swiglu_back
+    @jit_fuser
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1353, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1273, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1128, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<runtime_wrapper_orchestration>", line 8, in _runtime_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2796, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/output_code.py", line 756, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/r5/cr5forqmp5jrsht4zzrr3qrs2r6c5aqhu453xbvzea5ypv4schuf.py", line 159, in call
+    buf0 = empty_strided_cuda((8192, 26624), (26624, 1), torch.bfloat16)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 1 has a total capacity of 178.39 GiB of which 387.81 MiB is free. Including non-PyTorch memory, this process has 177.99 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.71 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+l405-fp8cs-retry-qllld-train-2:420:3083 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3083 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3083 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3083 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:2841 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:2841 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3084 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3084 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3084 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3084 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:2758 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:2758 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3090 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3090 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3090 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:2849 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:2849 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3090 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3091 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3091 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3091 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3091 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:2753 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:2753 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3077 [5] NCCL INFO Deregistering plugin entry for commId: 17543690250505900610
+l405-fp8cs-retry-qllld-train-2:433:3076 [5] NCCL INFO Deregistering plugin entry for commId: 7737544959315382714
+l405-fp8cs-retry-qllld-train-2:433:3092 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3092 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3092 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3092 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:2789 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:2789 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3083 [0] NCCL INFO Deregistering plugin entry for commId: 5055769301654869334
+l405-fp8cs-retry-qllld-train-2:420:3084 [0] NCCL INFO Deregistering plugin entry for commId: 18085638091587546986
+l405-fp8cs-retry-qllld-train-2:420:3093 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3093 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3093 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3093 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:2800 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:2800 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3090 [1] NCCL INFO Deregistering plugin entry for commId: 2355030160899332489
+l405-fp8cs-retry-qllld-train-2:421:3091 [1] NCCL INFO Deregistering plugin entry for commId: 18162559902814583775
+l405-fp8cs-retry-qllld-train-2:421:3094 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3094 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3094 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3094 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:2796 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:2796 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3092 [5] NCCL INFO Deregistering plugin entry for commId: 4603467890985370548
+l405-fp8cs-retry-qllld-train-2:433:3095 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3095 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3095 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3095 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3050 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3050 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3093 [0] NCCL INFO Deregistering plugin entry for commId: 8465217872988918236
+l405-fp8cs-retry-qllld-train-2:420:3096 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3096 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3096 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3096 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3059 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3059 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3094 [1] NCCL INFO Deregistering plugin entry for commId: 8465217872988918236
+l405-fp8cs-retry-qllld-train-2:421:3097 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3097 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3097 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3097 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3060 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3060 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3095 [5] NCCL INFO Deregistering plugin entry for commId: 4301077072260824894
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3009 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3009 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3096 [0] NCCL INFO Deregistering plugin entry for commId: 11428141012200193447
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3004 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3004 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3097 [1] NCCL INFO Deregistering plugin entry for commId: 11428141012200193447
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3010 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3010 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3009 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3009 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3100 [5] NCCL INFO Deregistering plugin entry for commId: 13087229395427102953
+l405-fp8cs-retry-qllld-train-2:433:3108 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3108 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3108 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3108 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:2274 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:2274 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3103 [0] NCCL INFO Deregistering plugin entry for commId: 8667446236311540560
+l405-fp8cs-retry-qllld-train-2:420:3109 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3109 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3109 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3109 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:2284 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:2284 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3106 [1] NCCL INFO Deregistering plugin entry for commId: 13087229395427102953
+l405-fp8cs-retry-qllld-train-2:421:3111 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3111 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3111 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3111 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:2282 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:2282 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3108 [5] NCCL INFO Deregistering plugin entry for commId: 7420665093607369884
+l405-fp8cs-retry-qllld-train-2:433:3112 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3112 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3112 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3112 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:2291 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:2291 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3109 [0] NCCL INFO Deregistering plugin entry for commId: 12212378253548261809
+l405-fp8cs-retry-qllld-train-2:420:3113 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3113 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3113 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3113 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:2303 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:2303 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3111 [1] NCCL INFO Deregistering plugin entry for commId: 12212378253548261809
+l405-fp8cs-retry-qllld-train-2:421:3114 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3114 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3114 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3114 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:2300 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:2300 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3112 [5] NCCL INFO Deregistering plugin entry for commId: 5132217856623164163
+l405-fp8cs-retry-qllld-train-2:433:3115 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3115 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3115 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3115 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3026 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3026 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3113 [0] NCCL INFO Deregistering plugin entry for commId: 5132217856623164163
+l405-fp8cs-retry-qllld-train-2:420:3116 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3116 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3116 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3116 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3038 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3038 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3114 [1] NCCL INFO Deregistering plugin entry for commId: 5132217856623164163
+l405-fp8cs-retry-qllld-train-2:421:3117 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3117 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3117 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3117 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3034 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3034 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3115 [5] NCCL INFO Deregistering plugin entry for commId: 8115837448194229826
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:433:3125 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:433:1813 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:433:1813 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3116 [0] NCCL INFO Deregistering plugin entry for commId: 8115837448194229826
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:1809 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:420:3133 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:1809 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3117 [1] NCCL INFO Deregistering plugin entry for commId: 8115837448194229826
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:420:1809 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:420:1809 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-2:421:3140 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-2:421:1803 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-2:421:1803 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [0] Allgather: SM 0 [1]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [2] Allgather: SM 0 [1]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [3] Allgather: SM 0 [1]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [2] Allgather: SM 0 [0]: expecting 12385 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [2] Allgather: SM 0 [1]: expecting 12385 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [3] Allgather: SM 0 [0]: expecting 12385 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [3] Allgather: SM 0 [1]: expecting 12385 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 2 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 3 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 4 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 5 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 6 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 7 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 0 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 1 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 0 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 1 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 3 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 7 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 6 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 2 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 4 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 5 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 4 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 5 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 2 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 3 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 6 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 7 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 4 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 4 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 5 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 5 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 0 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 0 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 1 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 1 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 7 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 7 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 6 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 6 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 3 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 3 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 2 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 2 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 0 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 1 [1]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 6 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 6 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 7 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 7 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 0 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 0 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 1 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 1 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 4 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 4 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 5 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 5 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 2 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 2 [1]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 3 [0]: expecting 12386 got 12384
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 3 [1]: expecting 12386 got 12384

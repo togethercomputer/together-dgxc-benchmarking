@@ -1,0 +1,300 @@
+[rank123]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank123]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/csa.py", line 1260, in forward
+[rank123]:     raise ValueError(
+[rank123]: ValueError: CompressedSparseAttention supports only an implicit causal mask in the native SBHD slice; padding and document-boundary masks are not supported.
+dsv4-2612-nodata-gl9vq-train-15:407:407 [0] NCCL INFO Unloading plugin libnccl-net.so
+[W1228 05:52:57.721898469 ProcessGroupNCCL.cpp:164] [TC][rank=120][name=0] ProcessGroupNCCL 0 was not finalized before destruction. This may indicate a resource leak. Please call finalize() explicitly.
+[rank120]: Traceback (most recent call last):
+[rank120]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 208, in <module>
+[rank120]:     main()
+[rank120]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 204, in main
+[rank120]:     _run_training(args, cli_overrides)
+[rank120]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 196, in _run_training
+[rank120]:     pretrain(config=recipe, forward_step_func=forward_step_func)
+[rank120]:   File "/opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py", line 39, in wrapper
+[rank120]:     return func(*args, **kwargs)
+[rank120]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 110, in pretrain
+[rank120]:     _pretrain(state=state, forward_step_func=forward_step_func, callback_manager=callback_manager)
+[rank120]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 156, in _pretrain
+[rank120]:     train(
+[rank120]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 485, in train
+[rank120]:     cuda_graph_helper.create_cudagraphs()
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/cuda_graphs.py", line 3606, in create_cudagraphs
+[rank120]:     graphs = make_graphed_callables(
+[rank120]:              ^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1720, in make_graphed_callables
+[rank120]:     graphed_callables = _make_graphed_callables(
+[rank120]:                         ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 684, in _make_graphed_callables
+[rank120]:     outputs = _run_warmup_forward(per_callable_fwd_idx, func, callable_idx)
+[rank120]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 581, in _run_warmup_forward
+[rank120]:     outputs = func(*args, **kwargs)
+[rank120]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1696, in call_func
+[rank120]:     outputs = old_call_funcs[block_cls](self, *args, **kwargs)
+[rank120]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 225, in __call__
+[rank120]:     return cuda_graph_func(*args, **kwargs)
+[rank120]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 331, in _te_cuda_graph_capture
+[rank120]:     cuda_graph_outputs = self._te_cuda_graph_capture_forward(hidden_states, *args, **kwargs)
+[rank120]:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection_cuda_graphs.py", line 134, in _te_cuda_graph_capture_forward
+[rank120]:     hidden_states, context = self.forward(hidden_states, *args, **kwargs)
+[rank120]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 212, in forward
+[rank120]:     fast_path_result = self._call_inner_transformer_layer_without_local_bda(
+[rank120]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 161, in _call_inner_transformer_layer_without_local_bda
+[rank120]:     layer._forward_self_attention_output_with_bias(
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 696, in _forward_self_attention_output_with_bias
+[rank120]:     attention_output_with_bias = self.self_attention(
+[rank120]:                                  ^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank120]:     return self._call_impl(*args, **kwargs)
+[rank120]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank120]:     return inner()
+[rank120]:            ^^^^^^^
+[rank120]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank120]:     result = forward_call(*args, **kwargs)
+[rank120]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/deepseek_v4_hybrid_attention.py", line 587, in forward
+[rank120]:     core_attn_out = apply_module(self.core_attention)(
+[rank120]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank120]:     return self._call_impl(*args, **kwargs)
+[rank120]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank120]:     return inner()
+[rank120]:            ^^^^^^^
+[rank120]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank120]:     result = forward_call(*args, **kwargs)
+[rank120]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank120]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/csa.py", line 1260, in forward
+[rank120]:     raise ValueError(
+[rank120]: ValueError: CompressedSparseAttention supports only an implicit causal mask in the native SBHD slice; padding and document-boundary masks are not supported.
+dsv4-2612-nodata-gl9vq-train-15:426:426 [7] NCCL INFO Unloading plugin libnccl-net.so
+[W1228 05:52:57.849026311 ProcessGroupNCCL.cpp:164] [TC][rank=127][name=0] ProcessGroupNCCL 0 was not finalized before destruction. This may indicate a resource leak. Please call finalize() explicitly.
+[rank127]: Traceback (most recent call last):
+[rank127]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 208, in <module>
+[rank127]:     main()
+[rank127]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 204, in main
+[rank127]:     _run_training(args, cli_overrides)
+[rank127]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 196, in _run_training
+[rank127]:     pretrain(config=recipe, forward_step_func=forward_step_func)
+[rank127]:   File "/opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py", line 39, in wrapper
+[rank127]:     return func(*args, **kwargs)
+[rank127]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 110, in pretrain
+[rank127]:     _pretrain(state=state, forward_step_func=forward_step_func, callback_manager=callback_manager)
+[rank127]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 156, in _pretrain
+[rank127]:     train(
+[rank127]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 485, in train
+[rank127]:     cuda_graph_helper.create_cudagraphs()
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/cuda_graphs.py", line 3606, in create_cudagraphs
+[rank127]:     graphs = make_graphed_callables(
+[rank127]:              ^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1720, in make_graphed_callables
+[rank127]:     graphed_callables = _make_graphed_callables(
+[rank127]:                         ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 684, in _make_graphed_callables
+[rank127]:     outputs = _run_warmup_forward(per_callable_fwd_idx, func, callable_idx)
+[rank127]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 581, in _run_warmup_forward
+[rank127]:     outputs = func(*args, **kwargs)
+[rank127]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1696, in call_func
+[rank127]:     outputs = old_call_funcs[block_cls](self, *args, **kwargs)
+[rank127]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 225, in __call__
+[rank127]:     return cuda_graph_func(*args, **kwargs)
+[rank127]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 331, in _te_cuda_graph_capture
+[rank127]:     cuda_graph_outputs = self._te_cuda_graph_capture_forward(hidden_states, *args, **kwargs)
+[rank127]:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection_cuda_graphs.py", line 134, in _te_cuda_graph_capture_forward
+[rank127]:     hidden_states, context = self.forward(hidden_states, *args, **kwargs)
+[rank127]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 212, in forward
+[rank127]:     fast_path_result = self._call_inner_transformer_layer_without_local_bda(
+[rank127]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 161, in _call_inner_transformer_layer_without_local_bda
+[rank127]:     layer._forward_self_attention_output_with_bias(
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 696, in _forward_self_attention_output_with_bias
+[rank127]:     attention_output_with_bias = self.self_attention(
+[rank127]:                                  ^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank127]:     return self._call_impl(*args, **kwargs)
+[rank127]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank127]:     return inner()
+[rank127]:            ^^^^^^^
+[rank127]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank127]:     result = forward_call(*args, **kwargs)
+[rank127]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/deepseek_v4_hybrid_attention.py", line 587, in forward
+[rank127]:     core_attn_out = apply_module(self.core_attention)(
+[rank127]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank127]:     return self._call_impl(*args, **kwargs)
+[rank127]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank127]:     return inner()
+[rank127]:            ^^^^^^^
+[rank127]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank127]:     result = forward_call(*args, **kwargs)
+[rank127]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank127]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/csa.py", line 1260, in forward
+[rank127]:     raise ValueError(
+[rank127]: ValueError: CompressedSparseAttention supports only an implicit causal mask in the native SBHD slice; padding and document-boundary masks are not supported.
+dsv4-2612-nodata-gl9vq-train-15:419:419 [5] NCCL INFO Unloading plugin libnccl-net.so
+[W1228 05:52:57.904931127 ProcessGroupNCCL.cpp:164] [TC][rank=125][name=0] ProcessGroupNCCL 0 was not finalized before destruction. This may indicate a resource leak. Please call finalize() explicitly.
+[rank125]: Traceback (most recent call last):
+[rank125]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 208, in <module>
+[rank125]:     main()
+[rank125]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 204, in main
+[rank125]:     _run_training(args, cli_overrides)
+[rank125]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 196, in _run_training
+[rank125]:     pretrain(config=recipe, forward_step_func=forward_step_func)
+[rank125]:   File "/opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py", line 39, in wrapper
+[rank125]:     return func(*args, **kwargs)
+[rank125]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 110, in pretrain
+[rank125]:     _pretrain(state=state, forward_step_func=forward_step_func, callback_manager=callback_manager)
+[rank125]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 156, in _pretrain
+[rank125]:     train(
+[rank125]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 485, in train
+[rank125]:     cuda_graph_helper.create_cudagraphs()
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/cuda_graphs.py", line 3606, in create_cudagraphs
+[rank125]:     graphs = make_graphed_callables(
+[rank125]:              ^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1720, in make_graphed_callables
+[rank125]:     graphed_callables = _make_graphed_callables(
+[rank125]:                         ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 684, in _make_graphed_callables
+[rank125]:     outputs = _run_warmup_forward(per_callable_fwd_idx, func, callable_idx)
+[rank125]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 581, in _run_warmup_forward
+[rank125]:     outputs = func(*args, **kwargs)
+[rank125]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1696, in call_func
+[rank125]:     outputs = old_call_funcs[block_cls](self, *args, **kwargs)
+[rank125]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 225, in __call__
+[rank125]:     return cuda_graph_func(*args, **kwargs)
+[rank125]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 331, in _te_cuda_graph_capture
+[rank125]:     cuda_graph_outputs = self._te_cuda_graph_capture_forward(hidden_states, *args, **kwargs)
+[rank125]:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection_cuda_graphs.py", line 134, in _te_cuda_graph_capture_forward
+[rank125]:     hidden_states, context = self.forward(hidden_states, *args, **kwargs)
+[rank125]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 212, in forward
+[rank125]:     fast_path_result = self._call_inner_transformer_layer_without_local_bda(
+[rank125]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 161, in _call_inner_transformer_layer_without_local_bda
+[rank125]:     layer._forward_self_attention_output_with_bias(
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 696, in _forward_self_attention_output_with_bias
+[rank125]:     attention_output_with_bias = self.self_attention(
+[rank125]:                                  ^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank125]:     return self._call_impl(*args, **kwargs)
+[rank125]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank125]:     return inner()
+[rank125]:            ^^^^^^^
+[rank125]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank125]:     result = forward_call(*args, **kwargs)
+[rank125]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/deepseek_v4_hybrid_attention.py", line 587, in forward
+[rank125]:     core_attn_out = apply_module(self.core_attention)(
+[rank125]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank125]:     return self._call_impl(*args, **kwargs)
+[rank125]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank125]:     return inner()
+[rank125]:            ^^^^^^^
+[rank125]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank125]:     result = forward_call(*args, **kwargs)
+[rank125]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank125]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/csa.py", line 1260, in forward
+[rank125]:     raise ValueError(
+[rank125]: ValueError: CompressedSparseAttention supports only an implicit causal mask in the native SBHD slice; padding and document-boundary masks are not supported.
+dsv4-2612-nodata-gl9vq-train-15:408:408 [1] NCCL INFO Unloading plugin libnccl-net.so
+[W1228 05:52:57.919753793 ProcessGroupNCCL.cpp:164] [TC][rank=121][name=0] ProcessGroupNCCL 0 was not finalized before destruction. This may indicate a resource leak. Please call finalize() explicitly.
+[rank121]: Traceback (most recent call last):
+[rank121]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 208, in <module>
+[rank121]:     main()
+[rank121]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 204, in main
+[rank121]:     _run_training(args, cli_overrides)
+[rank121]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 196, in _run_training
+[rank121]:     pretrain(config=recipe, forward_step_func=forward_step_func)
+[rank121]:   File "/opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py", line 39, in wrapper
+[rank121]:     return func(*args, **kwargs)
+[rank121]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 110, in pretrain
+[rank121]:     _pretrain(state=state, forward_step_func=forward_step_func, callback_manager=callback_manager)
+[rank121]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 156, in _pretrain
+[rank121]:     train(
+[rank121]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 485, in train
+[rank121]:     cuda_graph_helper.create_cudagraphs()
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/cuda_graphs.py", line 3606, in create_cudagraphs
+[rank121]:     graphs = make_graphed_callables(
+[rank121]:              ^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1720, in make_graphed_callables
+[rank121]:     graphed_callables = _make_graphed_callables(
+[rank121]:                         ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 684, in _make_graphed_callables
+[rank121]:     outputs = _run_warmup_forward(per_callable_fwd_idx, func, callable_idx)
+[rank121]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 581, in _run_warmup_forward
+[rank121]:     outputs = func(*args, **kwargs)
+[rank121]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/graph.py", line 1696, in call_func
+[rank121]:     outputs = old_call_funcs[block_cls](self, *args, **kwargs)
+[rank121]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 225, in __call__
+[rank121]:     return cuda_graph_func(*args, **kwargs)
+[rank121]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/te_cuda_graphs.py", line 331, in _te_cuda_graph_capture
+[rank121]:     cuda_graph_outputs = self._te_cuda_graph_capture_forward(hidden_states, *args, **kwargs)
+[rank121]:                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection_cuda_graphs.py", line 134, in _te_cuda_graph_capture_forward
+[rank121]:     hidden_states, context = self.forward(hidden_states, *args, **kwargs)
+[rank121]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 212, in forward
+[rank121]:     fast_path_result = self._call_inner_transformer_layer_without_local_bda(
+[rank121]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/hybrid/layers/hybrid_hyper_connection.py", line 161, in _call_inner_transformer_layer_without_local_bda
+[rank121]:     layer._forward_self_attention_output_with_bias(
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py", line 696, in _forward_self_attention_output_with_bias
+[rank121]:     attention_output_with_bias = self.self_attention(
+[rank121]:                                  ^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank121]:     return self._call_impl(*args, **kwargs)
+[rank121]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank121]:     return inner()
+[rank121]:            ^^^^^^^
+[rank121]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank121]:     result = forward_call(*args, **kwargs)
+[rank121]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/deepseek_v4_hybrid_attention.py", line 587, in forward
+[rank121]:     core_attn_out = apply_module(self.core_attention)(
+[rank121]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank121]:     return self._call_impl(*args, **kwargs)
+[rank121]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank121]:     return inner()
+[rank121]:            ^^^^^^^
+[rank121]:   File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank121]:     result = forward_call(*args, **kwargs)
+[rank121]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank121]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/experimental_attention_variant/csa.py", line 1260, in forward
+[rank121]:     raise ValueError(
+[rank121]: ValueError: CompressedSparseAttention supports only an implicit causal mask in the native SBHD slice; padding and document-boundary masks are not supported.

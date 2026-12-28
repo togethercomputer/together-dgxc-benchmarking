@@ -1,0 +1,78 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: bench-
+  namespace: nemotron
+spec:
+  serviceAccountName: nemotron-runner
+  entrypoint: main
+  onExit: cleanup
+  arguments:
+    parameters:
+    - name: image
+      value: nvcr.io/nvidia/nemo:26.06.01
+    - name: nodes
+      value: '1'
+    - name: max_steps
+      value: '200'
+    - name: model_family
+      value: nemotronh
+    - name: model_recipe
+      value: nemotron_3_nano
+    - name: compute_dtype
+      value: fp8_mx
+    - name: global_batch_per_node
+      value: '512'
+    - name: exclude_nodes
+      value: '["none"]'
+    - name: mbridge_dir
+      value: /opt/Megatron-Bridge
+    - name: sharp
+      value: '1'
+    - name: perf_env
+      value: '1'
+    - name: extra_args
+      value: ''
+    - name: transformers_offline
+      value: '1'
+    - name: extra_env
+      value: ':'
+  templates:
+  - name: main
+    steps:
+    - - name: prepull
+        template: prepull
+    - - name: service
+        template: service
+    - - name: train
+        template: train
+  - name: prepull
+    script:
+      image: alpine/k8s:1.34.13
+      command:
+      - bash
+      source: "set -euo pipefail\ncat <<'EOF' | kubectl apply -f -\napiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: {{workflow.name}}-prepull\n  namespace: nemotron\nspec:\n  selector:\n    matchLabels: {app: {{workflow.name}}-prepull}\n  template:\n    metadata:\n      labels: {app: {{workflow.name}}-prepull}\n    spec:\n      nodeSelector: {nvidia.com/gpu.present: \"true\"}\n      affinity:\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n              - matchExpressions:\n                  - {key: kubernetes.io/hostname, operator: NotIn, values: {{workflow.parameters.exclude_nodes}}}\n      tolerations: [{operator: Exists}]\n      initContainers:\n        - {name: pull, image: \"{{workflow.parameters.image}}\", command: [\"true\"]}\n      containers:\n        - {name: pause, image: \"registry.k8s.io/pause:3.10\"}\nEOF\nds={{workflow.name}}-prepull\nfor _ in $(seq 360); do\n  # jsonpath prints no trailing newline, so read returns 1 even when it read both values\n  read -r desired ready < <(kubectl -n nemotron get ds \"$ds\" -o jsonpath='{.status.desiredNumberScheduled} {.status.numberReady}') || true\n  echo \"prepull: $ready of $desired nodes have the image\"\n  [ -n \"$desired\" ] && [ \"$desired\" -gt 0 ] && [ \"$ready\" = \"$desired\" ] && break\n  sleep 10\ndone\n[ \"$ready\" = \"$desired\" ] || { echo \"prepull did not finish in 60 min\"; exit 1; }\nkubectl -n nemotron delete ds \"$ds\" --wait=false\n"
+  - name: service
+    resource:
+      action: create
+      setOwnerReference: true
+      manifest: "apiVersion: v1\nkind: Service\nmetadata:\n  name: {{workflow.name}}\n  namespace: nemotron\nspec:\n  clusterIP: None\n  selector:\n    batch.kubernetes.io/job-name: {{workflow.name}}-train\n  ports:\n    - {name: rdzv, port: 29500}\n"
+  - name: train
+    resource:
+      action: create
+      setOwnerReference: true
+      successCondition: status.succeeded > {{=asInt(workflow.parameters.nodes) - 1}}
+      failureCondition: status.failed > 0
+      manifest: "apiVersion: batch/v1\nkind: Job\nmetadata:\n  name: {{workflow.name}}-train\n  namespace: nemotron\nspec:\n  completionMode: Indexed\n  completions: {{workflow.parameters.nodes}}\n  parallelism: {{workflow.parameters.nodes}}\n  backoffLimit: 0\n  template:\n    spec:\n      subdomain: {{workflow.name}}\n      restartPolicy: Never\n      nodeSelector: {nvidia.com/gpu.present: \"true\"}\n      tolerations: [{operator: Exists}]\n      affinity:\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n              - matchExpressions:\n                  - {key: kubernetes.io/hostname, operator: NotIn, values: {{workflow.parameters.exclude_nodes}}}\n        podAntiAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            - labelSelector:\n                matchLabels: {batch.kubernetes.io/job-name: {{workflow.name}}-train}\n              topologyKey: kubernetes.io/hostname\n      containers:\n        - name: train\n          image: \"{{workflow.parameters.image}}\"\n          env:\n            - name: HF_TOKEN\n              valueFrom: {secretKeyRef: {name: hf-token, key: token}}\n          command: [bash, -c]\n          args:\n            - |\n              set -euo pipefail\n              nodes={{workflow.parameters.nodes}}\n              node_rank=$JOB_COMPLETION_INDEX\n\n              # The eight 400G InfiniBand HCAs; the inband Ethernet VF is left out.\n              hcas=()\n              for dev in /sys/class/infiniband/*; do\n                [ \"$(cat \"$dev/ports/1/link_layer\")\" = InfiniBand ] || continue\n                grep -q '^400' \"$dev/ports/1/rate\" || continue\n                hcas+=(\"$(basename \"$dev\")\")\n              done\n              export NCCL_IB_HCA=$(printf '%s\\n' \"${hcas[@]}\" | sort -V | paste -sd,)\n              export NCCL_SOCKET_IFNAME=eth0 GLOO_SOCKET_IFNAME=eth0\n              export TRANSFORMERS_OFFLINE={{workflow.parameters.transformers_offline}} HF_HUB_OFFLINE={{workflow.parameters.transformers_offline}} HF_HUB_ETAG_TIMEOUT=60 HF_HUB_DOWNLOAD_TIMEOUT=60\n              {{workflow.parameters.extra_env}}\n\n              # One compile thread: the async compile pool hung a rank on 3 of 216 nodes.\n              export TORCHINDUCTOR_COMPILE_THREADS=1\n\n              # SHARP: the image has HPC-X's plugin, but only mpirun puts it on the library path.\n              export NCCL_COLLNET_ENABLE={{workflow.parameters.sharp}}\n              if [ \"$NCCL_COLLNET_ENABLE\" = 1 ]; then\n                export LD_LIBRARY_PATH=/opt/hpcx/nccl_rdma_sharp_plugin/lib:/opt/hpcx/sharp/lib:$LD_LIBRARY_PATH\n                export SHARP_COLL_ENABLE_SAT=1 NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,NET\n              fi\n\n              # Cluster side ends here. launch.sh (ConfigMap mbridge-k8s-launch) owns the\n              # training launch: perf env, manual GC, NUMA binding, torchrun.\n              export NNODES=$nodes NODE_RANK=$node_rank MASTER_PORT=29500\n              export MASTER_ADDR={{workflow.name}}-train-0.{{workflow.name}}\n              export MBRIDGE_DIR={{workflow.parameters.mbridge_dir}} PERF_ENV={{workflow.parameters.perf_env}}\n              echo \"node $node_rank of $nodes, IB HCAs $NCCL_IB_HCA\"\n              exec bash /opt/mbridge-k8s/launch.sh \\\n                --model_family_name {{workflow.parameters.model_family}} \\\n                --model_recipe_name {{workflow.parameters.model_recipe}} \\\n                --gpu b200 \\\n                --compute_dtype {{workflow.parameters.compute_dtype}} \\\n                --global_batch_size $((nodes * {{workflow.parameters.global_batch_per_node}})) \\\n                --max_steps {{workflow.parameters.max_steps}} \\\n                {{workflow.parameters.extra_args}}\n          securityContext:\n            capabilities:\n              add: [IPC_LOCK, SYS_RESOURCE]\n          resources:\n            limits:\n              nvidia.com/gpu: 8\n              rdma/infiniband: 1\n          volumeMounts:\n            - {name: shm, mountPath: /dev/shm}\n            - {name: launch, mountPath: /opt/mbridge-k8s, readOnly: true}\n      volumes:\n        - name: shm\n          emptyDir: {medium: Memory, sizeLimit: 256Gi}\n        - name: launch\n          configMap: {name: mbridge-k8s-launch}\n"
+  - name: cleanup
+    script:
+      image: alpine/k8s:1.34.13
+      command:
+      - bash
+      source: 'kubectl -n nemotron delete ds {{workflow.name}}-prepull --ignore-not-found --wait=false
+
+        # a stopped or failed run leaves its Job holding the GPUs; a finished one has nothing left to free
+
+        [ "{{workflow.status}}" = Succeeded ] || kubectl -n nemotron delete job {{workflow.name}}-train --ignore-not-found --wait=false
+
+        '

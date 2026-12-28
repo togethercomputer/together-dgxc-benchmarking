@@ -1,0 +1,300 @@
+#32 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#33 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#34 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#35 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/distributed/data_parallel_base.py:22
+#36 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1789
+#37 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#38 _forward_step_common from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:463
+#39 forward_step from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:482
+#40 forward_step from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:509
+#41 forward_step_helper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1367
+#42 forward_backward_helper_wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1490
+#43 forward_backward_pipelining_with_interleaving from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1863
+#44 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#45 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#46 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#47 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#48 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#49 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#50 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#51 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#52 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+[rank139]:[E1228 00:39:59.050262369 ProcessGroupNCCL.cpp:757] [Rank 8] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=12730, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=600000) ran for 600071 milliseconds before timing out.
+[rank139]:[E1228 00:39:59.050297592 ProcessGroupNCCL.cpp:2395] [PG ID 6 PG GUID 807(TENSOR_MODEL_PARALLEL_GROUP) Rank 3]  failure detected by watchdog at work sequence id: 12730 PG status: last enqueued work: 12778, last completed work: 12729
+[rank139]:[E1228 00:39:59.050611870 ProcessGroupNCCL.cpp:801] Stack trace of the failed collective: 
+#0 apply_normalization from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/_common.py:66
+#1 forward from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/layernorm_linear.py:244
+#2 apply from /usr/local/lib/python3.12/dist-packages/torch/autograd/function.py:625
+#3 forward from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/layernorm_linear.py:1780
+#4 _fn from /usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1353
+#5 wrapper from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/jit.py:67
+#6 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/transformer_engine.py:1336
+#7 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#8 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#9 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#10 get_query_key_value_tensors from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/attention.py:1830
+#11 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/attention.py:1387
+#12 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#13 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#14 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#15 _forward_attention from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py:667
+#16 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py:754
+#17 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#18 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#19 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#20 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:376
+#21 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_block.py:664
+#22 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#23 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#24 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#25 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:376
+#26 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_block.py:484
+#27 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_model.py:583
+#28 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#29 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#30 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#31 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:513
+#32 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#33 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#34 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#35 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/distributed/data_parallel_base.py:22
+#36 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1789
+#37 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#38 _forward_step_common from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:463
+#39 forward_step from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:482
+#40 forward_step from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:509
+#41 forward_step_helper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1367
+#42 forward_backward_helper_wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1490
+#43 forward_backward_pipelining_with_interleaving from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1863
+#44 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#45 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#46 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#47 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#48 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#49 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#50 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#51 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#52 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+[rank138]:[E1228 00:39:59.054120960 ProcessGroupNCCL.cpp:757] [Rank 8] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=12730, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=600000) ran for 600074 milliseconds before timing out.
+[rank138]:[E1228 00:39:59.054155712 ProcessGroupNCCL.cpp:2395] [PG ID 6 PG GUID 807(TENSOR_MODEL_PARALLEL_GROUP) Rank 2]  failure detected by watchdog at work sequence id: 12730 PG status: last enqueued work: 12778, last completed work: 12729
+[rank138]:[E1228 00:39:59.054486240 ProcessGroupNCCL.cpp:801] Stack trace of the failed collective: 
+#0 apply_normalization from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/_common.py:66
+#1 forward from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/layernorm_linear.py:244
+#2 apply from /usr/local/lib/python3.12/dist-packages/torch/autograd/function.py:625
+#3 forward from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/layernorm_linear.py:1780
+#4 _fn from /usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1353
+#5 wrapper from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/jit.py:67
+#6 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/transformer_engine.py:1336
+#7 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#8 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#9 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#10 get_query_key_value_tensors from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/attention.py:1830
+#11 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/attention.py:1387
+#12 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#13 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#14 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#15 _forward_attention from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py:667
+#16 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py:754
+#17 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#18 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#19 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#20 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:376
+#21 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_block.py:664
+#22 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#23 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#24 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#25 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:376
+#26 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_block.py:484
+#27 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_model.py:583
+#28 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#29 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#30 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#31 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:513
+#32 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#33 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#34 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#35 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/distributed/data_parallel_base.py:22
+#36 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1789
+#37 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#38 _forward_step_common from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:463
+#39 forward_step from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:482
+#40 forward_step from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:509
+#41 forward_step_helper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1367
+#42 forward_backward_helper_wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1490
+#43 forward_backward_pipelining_with_interleaving from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1863
+#44 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#45 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#46 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#47 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#48 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#49 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#50 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#51 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#52 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+[rank137]:[E1228 00:39:59.061678016 ProcessGroupNCCL.cpp:757] [Rank 8] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=12730, OpType=ALLREDUCE, NumelIn=1, NumelOut=1, Timeout(ms)=600000) ran for 600082 milliseconds before timing out.
+[rank137]:[E1228 00:39:59.061712728 ProcessGroupNCCL.cpp:2395] [PG ID 6 PG GUID 807(TENSOR_MODEL_PARALLEL_GROUP) Rank 1]  failure detected by watchdog at work sequence id: 12730 PG status: last enqueued work: 12778, last completed work: 12729
+[rank137]:[E1228 00:39:59.062047468 ProcessGroupNCCL.cpp:801] Stack trace of the failed collective: 
+#0 apply_normalization from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/_common.py:66
+#1 forward from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/layernorm_linear.py:244
+#2 apply from /usr/local/lib/python3.12/dist-packages/torch/autograd/function.py:625
+#3 forward from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/layernorm_linear.py:1780
+#4 _fn from /usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1353
+#5 wrapper from /opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/jit.py:67
+#6 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/extensions/transformer_engine.py:1336
+#7 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#8 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#9 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#10 get_query_key_value_tensors from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/attention.py:1830
+#11 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/attention.py:1387
+#12 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#13 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#14 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#15 _forward_attention from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py:667
+#16 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_layer.py:754
+#17 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#18 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#19 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#20 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:376
+#21 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_block.py:664
+#22 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#23 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#24 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#25 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:376
+#26 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_block.py:484
+#27 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_model.py:583
+#28 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#29 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#30 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#31 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/module.py:513
+#32 inner from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1832
+#33 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1884
+#34 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#35 forward from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/distributed/data_parallel_base.py:22
+#36 _call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1789
+#37 _wrapped_call_impl from /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1778
+#38 _forward_step_common from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:463
+#39 forward_step from /opt/Megatron-Bridge/src/megatron/bridge/training/gpt_step.py:482
+#40 forward_step from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:509
+#41 forward_step_helper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1367
+#42 forward_backward_helper_wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1490
+#43 forward_backward_pipelining_with_interleaving from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:1863
+#44 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#45 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#46 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#47 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#48 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#49 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#50 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#51 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#52 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+[rank138]:[E1228 00:39:59.479292585 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 138] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank139]:[E1228 00:39:59.479297498 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 139] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank138]:[E1228 00:39:59.479394722 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 138] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank139]:[E1228 00:39:59.479413207 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 139] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank143]:[E1228 00:39:59.479578135 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 143] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank136]:[E1228 00:39:59.479618746 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 136] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank137]:[E1228 00:39:59.479634648 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 137] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank141]:[E1228 00:39:59.479718819 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 141] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank143]:[E1228 00:39:59.479718952 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 143] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank136]:[E1228 00:39:59.479742214 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 136] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank137]:[E1228 00:39:59.479746949 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 137] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank142]:[E1228 00:39:59.479776839 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 142] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank141]:[E1228 00:39:59.479833863 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 141] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank142]:[E1228 00:39:59.479874036 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 142] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank140]:[E1228 00:39:59.480229899 ProcessGroupNCCL.cpp:1987] [PG ID 0 PG GUID 0(default_pg) Rank 140] Received a dump signal due to a collective timeout from this local rank and we will try our best to dump the debug info. Last enqueued NCCL work: 23, last completed NCCL work: 23.This is most likely caused by incorrect usages of collectives, e.g., wrong sizes used across ranks, the order of collectives is not same for all ranks or the scheduled collective, for some reason, didn't run. Additionally, this can be caused by GIL deadlock or other reasons such as network errors or bugs in the communications library (e.g. NCCL), etc. 
+[rank140]:[E1228 00:39:59.480325885 ProcessGroupNCCL.cpp:1700] [PG ID 0 PG GUID 0(default_pg) Rank 140] ProcessGroupNCCL preparing to dump debug info. Include stack trace: 1, only active collectives: 0
+[rank138]:[F1228 00:47:59.535730919 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 138] [PG ID 0 PG GUID 0(default_pg) Rank 138] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+[rank137]:[F1228 00:47:59.536249146 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 137] [PG ID 0 PG GUID 0(default_pg) Rank 137] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+[rank139]:[F1228 00:47:59.536854222 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 139] [PG ID 0 PG GUID 0(default_pg) Rank 139] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+[rank136]:[F1228 00:47:59.538694907 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 136] [PG ID 0 PG GUID 0(default_pg) Rank 136] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+[rank143]:[F1228 00:47:59.539015466 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 143] [PG ID 0 PG GUID 0(default_pg) Rank 143] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+[rank142]:[F1228 00:47:59.539166862 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 142] [PG ID 0 PG GUID 0(default_pg) Rank 142] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+[rank140]:[F1228 00:47:59.539720956 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 140] [PG ID 0 PG GUID 0(default_pg) Rank 140] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+[rank141]:[F1228 00:47:59.540449901 ProcessGroupNCCL.cpp:1725] [PG ID 0 PG GUID 0(default_pg) Rank 141] [PG ID 0 PG GUID 0(default_pg) Rank 141] Terminating the process after attempting to dump debug info, due to collective timeout or exception.
+W1228 00:48:00.056000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 436 closing signal SIGTERM
+W1228 00:48:00.057000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 440 closing signal SIGTERM
+E1228 00:48:00.090000 1 torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: -6) local_rank: 0 (pid: 420) of binary: bash
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 383, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+bash FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 137 (local_rank: 1)
+  exitcode  : -6 (pid: 421)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 421
+[2]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 138 (local_rank: 2)
+  exitcode  : -6 (pid: 422)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 422
+[3]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 139 (local_rank: 3)
+  exitcode  : -6 (pid: 424)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 424
+[4]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 140 (local_rank: 4)
+  exitcode  : -6 (pid: 428)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 428
+[5]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 141 (local_rank: 5)
+  exitcode  : -6 (pid: 432)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 432
+[6]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 142 (local_rank: 6)
+  exitcode  : -6 (pid: 436)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 436
+[7]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 143 (local_rank: 7)
+  exitcode  : -6 (pid: 440)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 440
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-28_00:48:00
+  host      : l405-fp8cs-lkx5p-train-17.l405-fp8cs-lkx5p.nemotron.svc.cluster.local
+  rank      : 136 (local_rank: 0)
+  exitcode  : -6 (pid: 420)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 420
+============================================================

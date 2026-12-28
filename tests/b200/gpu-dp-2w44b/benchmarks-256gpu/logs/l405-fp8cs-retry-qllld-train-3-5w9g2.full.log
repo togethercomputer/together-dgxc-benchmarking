@@ -1,0 +1,946 @@
+node 3 of 32, IB HCAs mlx5_4,mlx5_5,mlx5_6,mlx5_7,mlx5_8,mlx5_9,mlx5_10,mlx5_11
+[launch.sh] node 3 of 32, master l405-fp8cs-retry-qllld-train-0.l405-fp8cs-retry-qllld:29500, perf_env 1
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1228 04:10:35.472000 1 torch/distributed/run.py:862] 
+W1228 04:10:35.472000 1 torch/distributed/run.py:862] *****************************************
+W1228 04:10:35.472000 1 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1228 04:10:35.472000 1 torch/distributed/run.py:862] *****************************************
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/inference/contexts/kv_block_allocator.py:426: SyntaxWarning: invalid escape sequence '\-'
+  """Evict LRU cached blocks to free up space in the pool.
+W1228 04:11:06.998000 420 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.001000 421 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.005000 424 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.006000 422 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.022000 420 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.024000 421 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.028000 424 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.029000 422 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.029000 432 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.033000 428 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.034000 436 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.036000 440 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.052000 432 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.055000 428 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.056000 436 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 04:11:07.058000 440 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[WARNING] Field "span" in type "ir.TupleType" duplicates an ancestor field in "ir.Type". Child types should not re-register inherited fields.
+[WARNING] Field "[WARNING] Field "[WARNING] Field "span[WARNING] Field "span" in type "span" in type "" in type "ir.FuncTypeir.TupleTypeir.TupleType" duplicates an ancestor field in "span" duplicates an ancestor field in "" duplicates an ancestor field in "ir.Type" in type "". Child types should not re-register inherited fields.ir.Typeir.Typeir.TupleType
+". Child types should not re-register inherited fields.". Child types should not re-register inherited fields." duplicates an ancestor field in "
+[WARNING] Field "
+spanir.Type" in type "". Child types should not re-register inherited fields.ir.TensorMapType" duplicates an ancestor field in "
+ir.Type". Child types should not re-register inherited fields.
+[WARNING] Field "span[WARNING] Field "" in type "span[WARNING] Field "ir.FuncTypespan" duplicates an ancestor field in "" in type "" in type "ir.FuncTypeir.Typeir.FuncType" duplicates an ancestor field in "". Child types should not re-register inherited fields.ir.Type
+" duplicates an ancestor field in "". Child types should not re-register inherited fields.
+ir.Type[WARNING] Field "". Child types should not re-register inherited fields.span[WARNING] Field "
+" in type "spanir.TensorMapType" in type "" duplicates an ancestor field in "ir.TensorMapType[WARNING] Field "ir.Typespan". Child types should not re-register inherited fields." in type "" duplicates an ancestor field in "ir.TensorMapType" duplicates an ancestor field in "
+ir.Type". Child types should not re-register inherited fields.ir.Type". Child types should not re-register inherited fields.
+
+[WARNING] Field "[WARNING] Field "[WARNING] Field "span" in type "ir.TupleTypespan" duplicates an ancestor field in "" in type "spanir.TupleTypeir.Type" in type "" duplicates an ancestor field in "ir.TupleType[WARNING] Field "ir.Type". Child types should not re-register inherited fields." duplicates an ancestor field in "". Child types should not re-register inherited fields.ir.Type
+". Child types should not re-register inherited fields.
+span
+" in type "ir.TupleType" duplicates an ancestor field in "ir.Type". Child types should not re-register inherited fields.
+[WARNING] Field "span" in type "[WARNING] Field "ir.FuncTypespan" duplicates an ancestor field in "[WARNING] Field "" in type "ir.Typespanir.FuncType". Child types should not re-register inherited fields.[WARNING] Field "" duplicates an ancestor field in "
+span" in type "ir.Type" in type "". Child types should not re-register inherited fields.[WARNING] Field "ir.FuncTypespan
+ir.FuncType" duplicates an ancestor field in "" in type "ir.Type" duplicates an ancestor field in "[WARNING] Field "ir.TensorMapType". Child types should not re-register inherited fields.ir.Type" duplicates an ancestor field in "spanir.Type
+". Child types should not re-register inherited fields.". Child types should not re-register inherited fields." in type "
+
+[WARNING] Field "ir.TensorMapTypespan" duplicates an ancestor field in "[WARNING] Field "" in type "ir.Typespanir.TensorMapType". Child types should not re-register inherited fields." in type "
+" duplicates an ancestor field in "ir.TensorMapTypeir.Type" duplicates an ancestor field in "". Child types should not re-register inherited fields.
+ir.Type". Child types should not re-register inherited fields.
+[WARNING] Field "[WARNING] Field "[WARNING] Field "binding_blocksbinding_blocksbinding_blocks" in type "" in type "" in type "script.ir_builder.relax.FunctionFramescript.ir_builder.relax.FunctionFramescript.ir_builder.relax.FunctionFrame" duplicates an ancestor field in "" duplicates an ancestor field in "" duplicates an ancestor field in "script.ir_builder.relax.SeqExprFramescript.ir_builder.relax.SeqExprFramescript.ir_builder.relax.SeqExprFrame[WARNING] Field "". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.[WARNING] Field "
+[WARNING] Field "binding_blocks
+
+binding_blocks[WARNING] Field "binding_blocks" in type "" in type "script.ir_builder.relax.FunctionFramescript.ir_builder.relax.FunctionFrame" duplicates an ancestor field in "" duplicates an ancestor field in "script.ir_builder.relax.SeqExprFramescript.ir_builder.relax.SeqExprFrame[WARNING] Field "" in type "[WARNING] Field "[WARNING] Field "[WARNING] Field "outputbinding_blocks" in type "". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.
+
+[WARNING] Field "output" in type "script.ir_builder.relax.FunctionFrame" duplicates an ancestor field in "outputscript.ir_builder.relax.FunctionFrameoutputbinding_blocksscript.ir_builder.relax.FunctionFrame" in type "[WARNING] Field "script.ir_builder.relax.SeqExprFramescript.ir_builder.relax.FunctionFrame" in type "" duplicates an ancestor field in "output" duplicates an ancestor field in "" in type "" in type "script.ir_builder.relax.FunctionFrame" in type "" duplicates an ancestor field in "". Child types should not re-register inherited fields.script.ir_builder.relax.FunctionFramescript.ir_builder.relax.SeqExprFramescript.ir_builder.relax.SeqExprFrame" duplicates an ancestor field in "script.ir_builder.relax.FunctionFramescript.ir_builder.relax.SeqExprFramescript.ir_builder.relax.FunctionFrame" duplicates an ancestor field in "script.ir_builder.relax.SeqExprFramescript.ir_builder.relax.SeqExprFrame
+" duplicates an ancestor field in "". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.
+". Child types should not re-register inherited fields.
+" duplicates an ancestor field in "". Child types should not re-register inherited fields.script.ir_builder.relax.SeqExprFrame[WARNING] Field "". Child types should not re-register inherited fields.output
+[WARNING] Field "
+script.ir_builder.relax.SeqExprFrameoutput[WARNING] Field "". Child types should not re-register inherited fields.
+output
+" in type "" in type "
+" in type "script.ir_builder.relax.FunctionFramescript.ir_builder.relax.FunctionFramescript.ir_builder.relax.FunctionFrame" duplicates an ancestor field in "" duplicates an ancestor field in "" duplicates an ancestor field in "script.ir_builder.relax.SeqExprFramescript.ir_builder.relax.SeqExprFramescript.ir_builder.relax.SeqExprFrame". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.
+
+
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+[WARNING] Field "[WARNING] Field "policy_type[WARNING] Field "[WARNING] Field "[WARNING] Field "policy_type" in type "policy_typepolicy_typepolicy_typetl.GemmSPWarpPolicy" in type "" in type "" in type "" in type "" duplicates an ancestor field in "tl.GemmSPWarpPolicytl.GemmSPWarpPolicytl.GemmSPWarpPolicytl.GemmWarpPolicy" duplicates an ancestor field in "tl.GemmSPWarpPolicy" duplicates an ancestor field in "tl.GemmWarpPolicy" duplicates an ancestor field in "". Child types should not re-register inherited fields.". Child types should not re-register inherited fields." duplicates an ancestor field in "tl.GemmWarpPolicytl.GemmWarpPolicy[WARNING] Field "
+policy_type[WARNING] Field "" in type "tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+". Child types should not re-register inherited fields.
+[WARNING] Field "m_warp" in type "[WARNING] Field "tl.GemmSPWarpPolicym_warp" duplicates an ancestor field in "" in type "tl.GemmWarpPolicytl.GemmSPWarpPolicy". Child types should not re-register inherited fields.m_warp[WARNING] Field "tl.GemmSPWarpPolicy
+" duplicates an ancestor field in "[WARNING] Field "
+" in type "tl.GemmSPWarpPolicy". Child types should not re-register inherited fields." duplicates an ancestor field in "policy_type[WARNING] Field "tl.GemmWarpPolicy" in type "tl.GemmWarpPolicy[WARNING] Field "". Child types should not re-register inherited fields.m_warp" duplicates an ancestor field in "policy_type
+m_warp". Child types should not re-register inherited fields.tl.GemmSPWarpPolicy
+" duplicates an ancestor field in "
+tl.GemmWarpPolicy" in type "tl.GemmSPWarpPolicy" duplicates an ancestor field in "tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+tl.GemmWarpPolicy" in type "" in type "". Child types should not re-register inherited fields.[WARNING] Field "
+[WARNING] Field "". Child types should not re-register inherited fields.[WARNING] Field "m_warp[WARNING] Field "[WARNING] Field "tl.GemmSPWarpPolicy" duplicates an ancestor field in "tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+[WARNING] Field "tl.GemmSPWarpPolicyn_warpn_warp
+" in type "n_warpn_warpm_warp" in type "" duplicates an ancestor field in "" in type "tl.GemmSPWarpPolicy" in type "tl.GemmSPWarpPolicytl.GemmSPWarpPolicy" in type "[WARNING] Field "" in type "m_warptl.GemmSPWarpPolicytl.GemmWarpPolicy" duplicates an ancestor field in "". Child types should not re-register inherited fields." duplicates an ancestor field in "" duplicates an ancestor field in "tl.GemmWarpPolicy" duplicates an ancestor field in "tl.GemmSPWarpPolicytl.GemmSPWarpPolicy" in type "" duplicates an ancestor field in "tl.GemmWarpPolicytl.GemmWarpPolicy
+tl.GemmWarpPolicy". Child types should not re-register inherited fields.tl.GemmWarpPolicy
+". Child types should not re-register inherited fields.". Child types should not re-register inherited fields." duplicates an ancestor field in "
+tl.GemmWarpPolicytl.GemmSPWarpPolicy". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.". Child types should not re-register inherited fields.[WARNING] Field "
+
+" duplicates an ancestor field in "
+tl.GemmWarpPolicy
+n_warp". Child types should not re-register inherited fields." in type "tl.GemmSPWarpPolicy
+" duplicates an ancestor field in "[WARNING] Field "tl.GemmWarpPolicyn_warp". Child types should not re-register inherited fields." in type "
+[WARNING] Field "tl.GemmSPWarpPolicyn_warp" duplicates an ancestor field in "" in type "tl.GemmWarpPolicytl.GemmSPWarpPolicy". Child types should not re-register inherited fields." duplicates an ancestor field in "
+tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+[WARNING] Field "n_warp" in type "tl.GemmSPWarpPolicy" duplicates an ancestor field in "tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 12-28 04:11:20 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+[W1228 04:11:27.672196456 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+[W1228 04:11:28.813586893 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[W1228 04:11:29.415444809 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+[W1228 04:11:31.008611204 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+[W1228 04:11:32.046803526 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[W1228 04:11:33.945327919 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+[W1228 04:11:34.152511776 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:422:422 [2] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:420:420 [0] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:424:424 [3] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:428:428 [4] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:436:436 [6] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:421:421 [1] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:35] l405-fp8cs-retry-qllld-train-3:440:440 [7] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+[W1228 04:11:36.108273747 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+
+[2026-12-28 04:11:37] l405-fp8cs-retry-qllld-train-3:432:432 [5] ibvwrap.cc:127 NCCL WARN Call to ibv_query_port_speed failed with error Protocol not supported errno 93
+: GPU Direct RDMA Enabled for HCA 4 'mlx5_4'
+
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:40 641256][GENERAL][1815][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:40 736070][GENERAL][1815][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:40 765101][GENERAL][1815][error] - unable to open device :mlx5_3
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:42 057553][GENERAL][1817][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:42 145870][GENERAL][1817][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:42 173384][GENERAL][1817][error] - unable to open device :mlx5_3
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:43 453782][GENERAL][1819][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:43 542857][GENERAL][1819][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:43 571110][GENERAL][1819][error] - unable to open device :mlx5_3
+
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:44 833031][GENERAL][1806][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:44 930900][GENERAL][1806][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:44 961051][GENERAL][1806][error] - unable to open device :mlx5_3
+<40941>
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:46 195498][GENERAL][1813][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:46 286415][GENERAL][1813][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:46 310837][GENERAL][1813][error] - unable to open device :mlx5_3
+<60165>
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:47 544253][GENERAL][1811][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:47 637545][GENERAL][1811][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:47 662813][GENERAL][1811][error] - unable to open device :mlx5_3
+90
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:48 931261][GENERAL][1809][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:49 023801][GENERAL][1809][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:49 048937][GENERAL][1809][error] - unable to open device :mlx5_3
+<33691>
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:50 332193][GENERAL][1805][error] - unable to open device :mlx5_1
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:50 426482][GENERAL][1805][error] - unable to open device :mlx5_2
+[l405-fp8cs-retry-qllld-train-3][Dec 28 04:11:50 454958][GENERAL][1805][error] - unable to open device :mlx5_3
+ object file: No such file or directory
+ object file: No such file or directory
+ object file: No such file or directory
+ object file: No such file or directory
+ object file: No such file or directory
+p2p channels per peer
+p2p channels per peer
+p2p channels per peer
+p2p channels per peer
+ev 3 busId 35000 commId 0x36bce334b0a85203 - Init COMPLETE
+ev 6 busId 55000 commId 0x36bce334b0a85203 - Init COMPLETE
+ev 5 busId 4f000 commId 0x36bce334b0a85203 - Init COMPLETE
+ev 7 busId 5b000 commId 0x36bce334b0a85203 - Init COMPLETE
+rnels 0.64, alloc 0.77, bootstrap 2.14, allgathers 0.06, topo 1.02, graphs 0.14, connections 16.18, rest 0.07)
+rnels 0.64, alloc 0.65, bootstrap 2.26, allgathers 0.06, topo 1.02, graphs 0.14, connections 16.19, rest 0.07)
+rnels 0.64, alloc 0.88, bootstrap 2.04, allgathers 0.06, topo 1.02, graphs 0.14, connections 16.17, rest 0.08)
+rnels 0.65, alloc 0.88, bootstrap 2.03, allgathers 0.06, topo 1.02, graphs 0.14, connections 16.18, rest 0.07)
+rnels 0.49, alloc 0.17, bootstrap 0.86, allgathers 0.06, topo 0.99, graphs 0.14, connections 16.18, rest 0.10)
+[rank24]:[W1228 04:11:55.168039798 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank25]:[W1228 04:11:55.168139243 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank29]:[W1228 04:11:55.169067172 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank30]:[W1228 04:11:55.170009550 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank31]:[W1228 04:11:55.170735076 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank28]:[W1228 04:11:55.174467434 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank27]:[W1228 04:11:55.174983423 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank26]:[W1228 04:11:55.176798672 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank31]:[W1228 04:11:58.267263809 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank27]:[W1228 04:11:58.267434233 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank29]:[W1228 04:11:58.267560264 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank25]:[W1228 04:11:58.267566628 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank24]:[W1228 04:11:58.268591231 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank28]:[W1228 04:11:58.268609467 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank26]:[W1228 04:11:58.268660977 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+[rank30]:[W1228 04:11:58.268667552 Utils.hpp:137] Warning: Environment variable TORCH_NCCL_TRACE_BUFFER_SIZE is deprecated; use TORCH_FR_BUFFER_SIZE instead (function operator())
+!!! [UB] Global ranks on TP domain 6: [24, 25, 26, 27]
+!!! [UB] Global ranks on TP domain 7: [28, 29, 30, 31]
+X Ver. 1.4-0)
+X Ver. 1.4-0)
+X Ver. 1.4-0)
+ backend)
+X Ver. 1.4-0)
+ backend)
+vmlDev 1 busId 29000 commId 0x6de983335d87a41a - Init START
+/-1/-1->3->2 [24] -1/-1/-1->3->2 [25] -1/-1/-1->3->2 [26] 0/-1/-1->3->2 [27] 0/-1/-1->3->2 [28] 0/-1/-1->3->2 [29] 0/-1/-1->3->22->1 [31] -1/-1/-1->2->1
+ [30] 0/-1/-1->3->-1 [31] 0/-1/-1->3->-1
+>1->0 [31] 2/-1/-1->1->0
+/-1/-1->3->2 [24] -1/-1/-1->3->2 [25] -1/-1/-1->3->2 [26] 0/-1/-1->3->2 [27] 0/-1/-1->3->2 [28] 0/-1/-1->3->2 [29] 0/-1/-1->3->2 [30] 0/-1/-1->3->-1 [31] 0/-1/-1->3->-1
+2->1 [31] -1/-1/-1->2->1
+>0 [4] 2/-1/-1->1->0 [5] 2/-1/-1->1->0 [6] 2/-1/-1->1->0 [7] 2/-1/-1->1->0 [8] 2/-1/-1->1->0 [9] 2/-1/-1->1->0 [10] 2/-1/-1->1->-1 [11] 2/-1/-1->1->-1 [12] -1/-1/-1->1->0 [13] -1/-1/-1->1->0 [14] 2/-1/-1->1->0 [15] 2/-1/-1->1->0 [16] 2/-1/-1->1->0 [17] 2/-1/-1->1->0 [18] 2/-1/-1->1->0 [19] 2/-1/-1->1->0 [20] 2/-1/-1->1->0 [21] 2/-1/-1->1->0 [22] 2/-1/-1->1->0 [23] 2/-1/-1->1->0 [24] 2/-1/-1->1->0 [25] 2/-1/-1->1->0 [26] 2/-1/-1->1->-1 [27] 2/-1/-1->1->-1 [28] -1/-1/-1->1->0 [29] -1/-1/-1->1->0 [30] 2/-1/-1->1->0 [31] 2/-1/-1->1->0
+busId 49000 commId 0x84be1cc5600b989e - Init COMPLETE
+busId 55000 commId 0x84be1cc5600b989e - Init COMPLETE
+0.00, alloc 0.00, bootstrap 0.00, allgathers 0.01, topo 1.08, graphs 0.02, connections 0.43, rest 0.00)
+0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 1.08, graphs 0.02, connections 0.43, rest 0.00)
+busId 23000 commId 0x6de983335d87a41a - Init COMPLETE
+busId 35000 commId 0x6de983335d87a41a - Init COMPLETE
+0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 1.08, graphs 0.03, connections 0.44, rest 0.12)
+0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 1.08, graphs 0.02, connections 0.45, rest 0.11)
+[rank24]:[W1228 04:12:01.376385233 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+ backend)
+0x0 state 3 healthMask 0x80
+0x0 state 3 healthMask 0x80
+0x0 state 3 healthMask 0x80
+28/-1/-1->27->26
+ 1
+ev 4 busId 49000 commId 0x47394cf2edf0bb03 - Init COMPLETE
+nels 0.00, alloc 0.01, bootstrap 0.03, allgathers 0.41, topo 0.94, graphs 0.14, connections 0.10, rest 0.03)
+ev 5 busId 4f000 commId 0x47394cf2edf0bb03 - Init COMPLETE
+nels 0.00, alloc 0.01, bootstrap 0.45, allgathers 0.41, topo 0.95, graphs 0.14, connections 0.10, rest 0.02)
+nels 0.00, alloc 0.01, bootstrap 0.03, allgathers 0.41, topo 0.94, graphs 0.14, connections 0.10, rest 0.03)
+nels 0.00, alloc 0.01, bootstrap 0.45, allgathers 0.41, topo 0.94, graphs 0.14, connections 0.11, rest 0.02)
+ive QPN 2465 Index 0 Device 0 RemoteQPN 2336 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 LID 10933 subnet-prefix 33022 FLID 0
+54 subnet-prefix 33022 FLID 0
+1 subnet-prefix 33022 FLID 0
+ 10954 subnet-prefix 33022 FLID 0
+ive QPN 2479 Index 0 Device 0 RemoteQPN 2460 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 LID 10952 subnet-prefix 33022 FLID 0
+
+tive QPN 2486 Index 0 Device 0 RemoteQPN 8407 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 LID 10775 subnet-prefix 33022 FLID 0
+make: Entering directory '/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/datasets'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/datasets'
+> compiling dataset index builder ...
+>>> done with dataset index builder. Compilation time: 0.028 seconds
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+/opt/venv/lib/python3.12/site-packages/transformer_engine/pytorch/module/base.py:1616: UserWarning: To guarantee overlapping TP and SP collectives with the backwardGEMMs, set environment variable CUDA_DEVICE_MAX_CONNECTIONS = 1
+  warnings.warn(
+e QPN 2505 Index 0 Device 0 RemoteQPN 2483 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 fifoRkey=0x56800 fifoLkey=0x48c00 LID 10894 subnet-prefix 33022 FLID 0
+[rank26]:[W1228 04:12:23.640384951 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank24]:[W1228 04:12:23.641258039 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank27]:[W1228 04:12:23.643568539 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank31]:[W1228 04:12:23.650690971 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank28]:[W1228 04:12:23.651318494 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank29]:[W1228 04:12:23.653457197 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank25]:[W1228 04:12:23.659686928 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank30]:[W1228 04:12:23.660455871 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+X Ver. 1.4-0)
+ backend)
+223 ; CPU affinity = 112-223).
+vmlDev 4 busId 49000 commId 0xf2596e678db23ee4 - Init START
+0x0 state 3 healthMask 0x80
+>1->0 [31] 2/-1/-1->1->0
+ [30] 0/-1/-1->3->-1 [31] 0/-1/-1->3->-1
+] 3/-1/-1->2->1 [25] 3/-1/-1->2->1 [26] 3/-1/-1->2->1 [27] 3/-1/-1->2->1 [28] 3/-1/-1->2->-1 [29] 3/-1/-1->2->-1 [30] -1/-1/-1->2->1 [31] -1/-1/-1->2->1
+/-1/-1->3->2 [24] -1/-1/-1->3->2 [25] -1/-1/-1->3->2 [26] 0/-1/-1->3->2 [27] 0/-1/-1->3->2 [28] 0/-1/-1->3->2 [29] 0/-1/-1->3->2] 3/-1/-1->2->1 [25] 3/-1/-1->2->1 [26] 3/-1/-1->2->1 [27] 3/-1/-1->2->1 [28] 3/-1/-1->2->-1 [29] 3/-1/-1->2->-1 [30] -1/-1/-1-> [30] 0/-1/-1->3->-1 [31] 0/-1/-1->3->-1
+2->1 [31] -1/-1/-1->2->1
+>1->0 [31] 2/-1/-1->1->0
+busId 5b000 commId 0xf2596e678db23ee4 - Init COMPLETE
+0.00, alloc 0.00, bootstrap 0.01, allgathers 0.00, topo 1.01, graphs 0.02, connections 0.19, rest 0.00)
+0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 1.01, graphs 0.02, connections 0.17, rest 0.02)
+0.00, alloc 0.00, bootstrap 0.01, allgathers 0.00, topo 1.01, graphs 0.02, connections 0.18, rest 0.01)
+busId 2f000 commId 0x5e5bcdd7bdb3e526 - Init COMPLETE
+busId 35000 commId 0x5e5bcdd7bdb3e526 - Init COMPLETE
+busId 23000 commId 0x5e5bcdd7bdb3e526 - Init COMPLETE
+0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 1.00, graphs 0.02, connections 0.21, rest 0.00)
+0.00, alloc 0.00, bootstrap 0.01, allgathers 0.00, topo 1.00, graphs 0.02, connections 0.20, rest 0.01)
+0.00, alloc 0.00, bootstrap 0.01, allgathers 0.00, topo 1.00, graphs 0.02, connections 0.20, rest 0.01)
+[rank28]:[W1228 04:12:35.623285806 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank31]:[W1228 04:12:35.627303724 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank30]:[W1228 04:12:35.628568700 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank29]:[W1228 04:12:35.679174840 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank25]:[W1228 04:12:35.713836612 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank27]:[W1228 04:12:35.749983145 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank26]:[W1228 04:12:35.754633685 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank24]:[W1228 04:12:35.757224504 ProcessGroupNCCL.cpp:4215] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 16.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+0.00, alloc 0.01, bootstrap 0.00, allgathers 0.00, topo 0.04, graphs 0.00, connections 0.08, rest 0.00)
+ive QPN 2552 Index 0 Device 0 RemoteQPN 8493 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 LID 10774 subnet-prefix 33022 FLID 0
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+9 subnet-prefix 33022 FLID 0
+2 subnet-prefix 33022 FLID 0
+Active QPN 2563 Index 0 Device 0 RemoteQPN 2423 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 fifoRkey=0x4b400 fifoLkey=0x4c600 LID 10940 subnet-prefix 33022 FLID 0
+X Ver. 1.4-0)
+ backend)
+X Ver. 1.4-0)
+ backend)
+X Ver. 1.4-0)
+X Ver. 1.4-0)
+X Ver. 1.4-0)
+ backend)
+ backend)
+X Ver. 1.4-0)
+X Ver. 1.4-0)
+0x0 state 3 healthMask 0x80
+3->1 [4] -1/-1/-1->3->2 [5] 2/1/-1->3->-1 [6] -1/-1/-1->3->2 [7] 2/1/-1->3->-1
+busId 29000 commId 0xb59f2dcbc87b90e9 - Init COMPLETE
+0.00, alloc 0.02, bootstrap 4.59, allgathers 0.06, topo 2.26, graphs 0.01, connections 0.05, rest 0.04)
+0.00, alloc 0.02, bootstrap 4.59, allgathers 0.06, topo 2.30, graphs 0.01, connections 0.04, rest 0.01)
+X Ver. 1.4-0)
+X Ver. 1.4-0)
+X Ver. 1.4-0)
+0x0 state 3 healthMask 0x80
+0x0 state 3 healthMask 0x80
+/-1/-1->30->29 [4] 31/-1/-1->30->29 [5] 31/-1/-1->30->29 [6] 31/-1/-1->30->22 [7] -1/-1/-1->30->29 [8] 31/-1/-1->30->29 [9] 31/-1/-1->30->29 [10] 31/-1/-1->30->29 [11] 31/-1/-1->30->29 [12] 31/-1/-1->30->29 [13] 31/-1/-1->30->29 [14] 31/46/14->30->62 [15] -1/-1/-1->30->29
+/-1/-1->26->25 [4] 27/-1/-1->26->25 [5] 27/-1/-1->26->25 [6] 27/-1/-1->26->25 [7] 27/-1/-1->26->25 [8] 27/-1/-1->26->25 [9] 27/-1/-1->26->25 [10] 27/42/10->26->58 [11] -1/-1/-1->26->25 [12] 27/-1/-1->26->25 [13] 27/-1/-1->26->25 [14] 27/-1/-1->26->25 [15] 27/-1/-1->26->25
+ev 1 busId 29000 commId 0x70a13f28da6e0642 - Init COMPLETE
+nels 0.00, alloc 0.02, bootstrap 0.35, allgathers 1.47, topo 1.29, graphs 0.14, connections 1.22, rest 0.11)
+ev 6 busId 55000 commId 0x70a13f28da6e0642 - Init COMPLETE
+ev 4 busId 49000 commId 0x70a13f28da6e0642 - Init COMPLETE
+nels 0.00, alloc 0.02, bootstrap 0.35, allgathers 1.47, topo 1.23, graphs 0.14, connections 0.80, rest 0.59)
+ev 0 busId 23000 commId 0x70a13f28da6e0642 - Init COMPLETE
+tive QPN 2609 Index 0 Device 0 RemoteQPN 2604 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 LID 10953 subnet-prefix 33022 FLID 0
+ive QPN 2609 Index 0 Device 0 RemoteQPN 2604 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 LID 10944 subnet-prefix 33022 FLID 0
+ive QPN 2610 Index 0 Device 0 RemoteQPN 2605 RemoteIndex 0 RemoteDevice 0 mtu 5 oooRq 0 LID 10939 subnet-prefix 33022 FLID 0
+nvmlDev 2 busId 2f000 commId 0xeacdbb67f5d02158 - Init START
+0x0 state 3 healthMask 0x80
+
+->4 [11] 6/-1/-1->5->4 [12] 6/-1/-1->5->4 [13] 6/9/1->5->13 [14] -1/-1/-1->5->4 [15] 6/-1/-1->5->4
+->11 [4] -1/-1/-1->7->6 [5] 4/-1/-1->7->6 [6] 4/-1/-1->7->6 [7] 4/-1/-1->7->11 [8] -1/-1/-1->7->6 [9] 4/-1/-1->7->6 [10] 4/-1/-1->7->6 [11] 4/11/3->7->15 [12] -1/-1/-1->7->6 [13] 4/-1/-1->7->6 [14] 4/-1/-1->7->6 [15] 4/11/3->7->15
+->7 [11] 5/-1/-1->4->7 [12] 5/8/0->4->12 [13] -1/-1/-1->4->7 [14] 5/-1/-1->4->7 [15] 5/-1/-1->4->7
+
+ busId 4f000 commId 0xaf8b71d308fcecf8 - Init COMPLETE
+ busId 5b000 commId 0xaf8b71d308fcecf8 - Init COMPLETE
+ 0.00, alloc 0.00, bootstrap 0.08, allgathers 1.21, topo 1.22, graphs 0.64, connections 0.76, rest 0.25)
+ 0.00, alloc 0.00, bootstrap 0.08, allgathers 1.21, topo 1.21, graphs 0.64, connections 0.77, rest 0.24)
+ 0.00, alloc 0.00, bootstrap 0.08, allgathers 1.21, topo 1.21, graphs 0.64, connections 0.77, rest 0.23)
+ busId 29000 commId 0xeacdbb67f5d02158 - Init COMPLETE
+ 0.00, alloc 0.00, bootstrap 0.08, allgathers 1.21, topo 1.16, graphs 0.64, connections 0.77, rest 0.29)
+ busId 23000 commId 0xeacdbb67f5d02158 - Init COMPLETE
+75 subnet-prefix 33022 FLID 0
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=28 with OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 4 has a total capacity of 178.39 GiB of which 407.81 MiB is free. Including non-PyTorch memory, this process has 177.97 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.69 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf). Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 150, in _pretrain
+    train(
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 483, in train
+    ) = wrapped_train_step(
+        ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 915, in train_step
+    losses_reduced = forward_backward_func(
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1863, in forward_backward_pipelining_with_interleaving
+    output_tensor, input_tensor_grad = forward_backward_helper_wrapper(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1501, in forward_backward_helper_wrapper
+    backward_input_tensor_grad = backward_step_helper(b_virtual_microbatch_id)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1440, in backward_step_helper
+    input_tensor_grad = backward_step(input_tensor, output_tensor, output_tensor_grad, config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 572, in backward_step
+    custom_backward(output_tensor[0], output_tensor_grad[0])
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 220, in custom_backward
+    Variable._execution_engine.run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 325, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 187, in backward
+    tmp = swiglu_back(grad_output, input)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1095, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 54, in swiglu_back
+    @jit_fuser
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1353, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1273, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1128, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<runtime_wrapper_orchestration>", line 8, in _runtime_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2796, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/output_code.py", line 756, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/3d/c3ddilxo5bnzwp6d3pcrqifxvppohrfilmro7uk3rhgvvux2cvx2.py", line 159, in call
+    buf0 = empty_strided_cuda((8192, 26624), (26624, 1), torch.bfloat16)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 4 has a total capacity of 178.39 GiB of which 407.81 MiB is free. Including non-PyTorch memory, this process has 177.97 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.69 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=26 with OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 2 has a total capacity of 178.39 GiB of which 387.81 MiB is free. Including non-PyTorch memory, this process has 177.99 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.71 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf). Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 150, in _pretrain
+    train(
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 483, in train
+    ) = wrapped_train_step(
+        ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 915, in train_step
+    losses_reduced = forward_backward_func(
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1863, in forward_backward_pipelining_with_interleaving
+    output_tensor, input_tensor_grad = forward_backward_helper_wrapper(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1501, in forward_backward_helper_wrapper
+    backward_input_tensor_grad = backward_step_helper(b_virtual_microbatch_id)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1440, in backward_step_helper
+    input_tensor_grad = backward_step(input_tensor, output_tensor, output_tensor_grad, config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 572, in backward_step
+    custom_backward(output_tensor[0], output_tensor_grad[0])
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 220, in custom_backward
+    Variable._execution_engine.run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 325, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 187, in backward
+    tmp = swiglu_back(grad_output, input)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1095, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 54, in swiglu_back
+    @jit_fuser
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1353, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1273, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1128, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<runtime_wrapper_orchestration>", line 8, in _runtime_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2796, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/output_code.py", line 756, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/4x/c4xr7ebynpp52no24kow5iqivjyemasxapn3mrcwmsvqfy4n7xjc.py", line 159, in call
+    buf0 = empty_strided_cuda((8192, 26624), (26624, 1), torch.bfloat16)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 2 has a total capacity of 178.39 GiB of which 387.81 MiB is free. Including non-PyTorch memory, this process has 177.99 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.71 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [1] Allgather: SM 1 [0]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [2] Allgather: SM 0 [0]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [3] Allgather: SM 0 [0]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [3] Allgather: SM 1 [2]: expecting 12369 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [1] Allgather: SM 1 [2]: expecting 12369 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [0] Allgather: SM 0 [2]: expecting 12369 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 2 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 3 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 0 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 1 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 7 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 6 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 5 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 4 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 2 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 3 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 1 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 0 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 7 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 6 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 4 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 5 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 6 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 7 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 4 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 5 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 0 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 1 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 2 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 3 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 2 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 3 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 6 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 0 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 1 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 4 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 5 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 7 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 2 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 3 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 4 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 5 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 0 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 1 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 7 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 6 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 6 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 7 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 4 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 5 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 1 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 0 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 2 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 3 [2]: expecting 12370 got 12368

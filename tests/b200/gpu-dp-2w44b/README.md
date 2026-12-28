@@ -12,3 +12,5 @@
 
 复跑：KUBECONFIG=~/.kube/config WF_FILE=bench_workflow_hf.yaml PLAN=<plan.tsv> python3 -u runner.py <out.jsonl>
 （runner 和 workflow 在 benchmarks/exemplar-2608/；需要 HF token 的 recipe 依赖 nemotron namespace 里的 hf-token secret）
+
+- benchmarks-256gpu/            : 2026-12-27~28 扩到 32 节点 / 256 卡后的 rebenchmark（plans、results、日志、py-spy 调试记录、runner）；报告：worklog/2026-12-28_gpu-dp-2w44b_b200_256gpu_report.md
