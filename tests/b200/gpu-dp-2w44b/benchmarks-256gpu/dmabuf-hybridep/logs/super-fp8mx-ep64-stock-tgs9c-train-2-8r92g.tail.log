@@ -1,0 +1,300 @@
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Vectorcall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyEval_EvalCode
+  File "<unknown>", line 0, in _PyRun_SimpleFileObject
+  File "<unknown>", line 0, in _PyRun_AnyFileObject
+  File "<unknown>", line 0, in Py_RunMain
+  File "<unknown>", line 0, in Py_BytesMain
+  File "<unknown>", line 0, in _start
+  File "<unknown>", line 0, in 0xffffffffffffffff
+
+!!!!!!! Segfault encountered !!!!!!!
+  File "<unknown>", line 0, in RDMACoordinator::allocate_combine_buffers()
+  File "<unknown>", line 0, in RDMACoordinator::allocate_buffers()
+  File "<unknown>", line 0, in HybridEPBuffer::allocate_buffer()
+  File "<unknown>", line 0, in HybridEPBuffer::HybridEPBuffer(pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool)
+  File "<unknown>", line 0, in pybind11::cpp_function::initialize<pybind11::detail::initimpl::constructor<pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool>::execute<pybind11::class_<HybridEPBuffer>, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg_v, pybind11::arg_v, pybind11::arg_v, 0>(pybind11::class_<HybridEPBuffer>&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg_v const&, pybind11::arg_v const&, pybind11::arg_v const&)::{lambda(pybind11::detail::value_and_holder&, pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool)#1}, void, pybind11::detail::value_and_holder&, pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool, pybind11::name, pybind11::is_method, pybind11::sibling, pybind11::detail::is_new_style_constructor, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg_v, pybind11::arg_v, pybind11::arg_v>(pybind11::class_<HybridEPBuffer>&&, void (*)(pybind11::detail::value_and_holder&, pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool), pybind11::name const&, pybind11::is_method const&, pybind11::sibling const&, pybind11::detail::is_new_style_constructor const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg_v const&, pybind11::arg_v const&, pybind11::arg_v const&)::{lambda(pybind11::detail::function_call&)#3}::_FUN(pybind11::detail::function_call&)
+  File "<unknown>", line 0, in pybind11::cpp_function::dispatcher(_object*, _object* const*, unsigned long, _object*)
+  File "<unknown>", line 0, in _PyObject_Call
+  File "<unknown>", line 0, in pybind11_meta_call
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in (anonymous namespace)::THPFunction_apply(_object*, _object*)
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in (anonymous namespace)::THPFunction_apply(_object*, _object*)
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Vectorcall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyEval_EvalCode
+  File "<unknown>", line 0, in _PyRun_SimpleFileObject
+  File "<unknown>", line 0, in _PyRun_AnyFileObject
+  File "<unknown>", line 0, in Py_RunMain
+  File "<unknown>", line 0, in Py_BytesMain
+  File "<unknown>", line 0, in _start
+  File "<unknown>", line 0, in 0xffffffffffffffff
+
+!!!!!!! Segfault encountered !!!!!!!
+  File "<unknown>", line 0, in RDMACoordinator::allocate_combine_buffers()
+  File "<unknown>", line 0, in RDMACoordinator::allocate_buffers()
+  File "<unknown>", line 0, in HybridEPBuffer::allocate_buffer()
+  File "<unknown>", line 0, in HybridEPBuffer::HybridEPBuffer(pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool)
+  File "<unknown>", line 0, in pybind11::cpp_function::initialize<pybind11::detail::initimpl::constructor<pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool>::execute<pybind11::class_<HybridEPBuffer>, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg_v, pybind11::arg_v, pybind11::arg_v, 0>(pybind11::class_<HybridEPBuffer>&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg_v const&, pybind11::arg_v const&, pybind11::arg_v const&)::{lambda(pybind11::detail::value_and_holder&, pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool)#1}, void, pybind11::detail::value_and_holder&, pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool, pybind11::name, pybind11::is_method, pybind11::sibling, pybind11::detail::is_new_style_constructor, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg, pybind11::arg_v, pybind11::arg_v, pybind11::arg_v>(pybind11::class_<HybridEPBuffer>&&, void (*)(pybind11::detail::value_and_holder&, pybind11::object, BufferConfig, int, int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, bool, bool), pybind11::name const&, pybind11::is_method const&, pybind11::sibling const&, pybind11::detail::is_new_style_constructor const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg const&, pybind11::arg_v const&, pybind11::arg_v const&, pybind11::arg_v const&)::{lambda(pybind11::detail::function_call&)#3}::_FUN(pybind11::detail::function_call&)
+  File "<unknown>", line 0, in pybind11::cpp_function::dispatcher(_object*, _object* const*, unsigned long, _object*)
+  File "<unknown>", line 0, in _PyObject_Call
+  File "<unknown>", line 0, in pybind11_meta_call
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in (anonymous namespace)::THPFunction_apply(_object*, _object*)
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in (anonymous namespace)::THPFunction_apply(_object*, _object*)
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in _PyObject_MakeTpCall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in _PyObject_Call_Prepend
+  File "<unknown>", line 0, in PyObject_Call
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyObject_Vectorcall
+  File "<unknown>", line 0, in _PyEval_EvalFrameDefault
+  File "<unknown>", line 0, in PyEval_EvalCode
+  File "<unknown>", line 0, in _PyRun_SimpleFileObject
+  File "<unknown>", line 0, in _PyRun_AnyFileObject
+  File "<unknown>", line 0, in Py_RunMain
+  File "<unknown>", line 0, in Py_BytesMain
+  File "<unknown>", line 0, in _start
+  File "<unknown>", line 0, in 0xffffffffffffffff
+
+W1228 19:06:06.897000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 420 closing signal SIGTERM
+W1228 19:06:06.898000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 421 closing signal SIGTERM
+W1228 19:06:06.899000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 422 closing signal SIGTERM
+W1228 19:06:06.899000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 424 closing signal SIGTERM
+W1228 19:06:06.899000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 440 closing signal SIGTERM
+E1228 19:06:06.965000 1 torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: -11) local_rank: 4 (pid: 428) of binary: bash
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 383, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+bash FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 21 (local_rank: 5)
+  exitcode  : -11 (pid: 432)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 432
+[2]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 22 (local_rank: 6)
+  exitcode  : -11 (pid: 436)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 436
+[3]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 16 (local_rank: 0)
+  exitcode  : -11 (pid: 420)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 420
+[4]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 17 (local_rank: 1)
+  exitcode  : -11 (pid: 421)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 421
+[5]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 18 (local_rank: 2)
+  exitcode  : -11 (pid: 422)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 422
+[6]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 19 (local_rank: 3)
+  exitcode  : -11 (pid: 424)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 424
+[7]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 23 (local_rank: 7)
+  exitcode  : -11 (pid: 440)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 440
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-28_19:06:06
+  host      : super-fp8mx-ep64-stock-tgs9c-train-2.super-fp8mx-ep64-stock-tgs9c.nemotron.svc.cluster.local
+  rank      : 20 (local_rank: 4)
+  exitcode  : -11 (pid: 428)  (SIGSEGV)
+  error_file: <N/A>
+  traceback : Signal 11 (SIGSEGV) received by PID 428
+============================================================
