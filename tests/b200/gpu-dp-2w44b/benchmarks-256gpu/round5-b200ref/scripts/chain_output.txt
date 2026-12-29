@@ -1,0 +1,20 @@
+configmap/a2a-bench created
+service/a2a created
+job.batch/a2a created
+A2A START 18:53:57
+A2A END 18:56:18 status=32/
+     32  
+     32 a2a_1n rc=0
+     32 a2a_32n rc=0
+     32 a2a_32n_repeat rc=0
+     32 a2a_8n rc=0
+job.batch "a2a" deleted from nccl-test namespace
+service "a2a" deleted from nccl-test namespace
+19:37:53 RESULT dsv3_ep32_dmabuf_nograph 32 nodes all Succeeded {'steps': 36, 'mean_s': 28.473, 'median_s': 28.224, 'slow': 5, 'tok_s_gpu': 2302, 'vs_nvidia_pct': 69.2, 'tflops': None, 'error': None}
+19:37:57 XID new since last check: none
+20:19:59 RESULT dsv3_ep32_dmabuf_recipe 32 nodes all Succeeded {'steps': 36, 'mean_s': 28.632, 'median_s': 27.953, 'slow': 5, 'tok_s_gpu': 2289, 'vs_nvidia_pct': 68.8, 'tflops': None, 'error': None}
+20:20:04 XID new since last check: none
+20:58:52 RESULT q235_fp8mx_img_t30 32 nodes all Succeeded {'steps': 36, 'mean_s': 21.567, 'median_s': 21.532, 'slow': 0, 'tok_s_gpu': 6077, 'vs_nvidia_pct': 160.9, 'tflops': None, 'error': None}
+20:58:56 XID new since last check: none
+20:58:56 ALL BENCHMARKS DONE
+CHAIN DONE 20:58:56
