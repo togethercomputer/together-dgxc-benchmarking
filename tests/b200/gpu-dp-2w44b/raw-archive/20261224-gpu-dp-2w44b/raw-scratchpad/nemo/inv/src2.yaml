@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: hepsrc2, namespace: nemotron}
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 900
+  containers:
+  - name: c
+    image: nvcr.io/nvidia/nemo:26.06.01
+    imagePullPolicy: IfNotPresent
+    command: ["bash","-c"]
+    args:
+    - |
+      cd /opt/Megatron-Bridge/DeepEP
+      git log -1 --format='%h %ad %s' 2>/dev/null
+      wc -l csrc/hybrid_ep/buffer/internode_doca.cu
+      cat csrc/hybrid_ep/buffer/internode_doca.cu
+      echo "##### getenv anywhere in hybrid_ep"
+      grep -rn "getenv" csrc/hybrid_ep deep_ep/hybrid_ep_buffer.py | head -40

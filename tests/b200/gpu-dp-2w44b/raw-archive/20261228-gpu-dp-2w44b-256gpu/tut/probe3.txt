@@ -1,0 +1,146 @@
+== run_script 95-170
+
+
+def _prepare_perf_recipe(args, cli_overrides: list[str]):
+    """Build a flat performance recipe with all user overrides applied."""
+    try:
+        recipe = get_perf_recipe_by_name(
+            model_recipe_name=args.model_recipe_name,
+            task=args.task,
+            num_gpus=args.num_gpus,
+            gpu=args.gpu,
+            precision=args.compute_dtype,
+            config_variant=getattr(args, "config_variant", None),
+        )
+    except PerfRecipeNotFoundError:
+        recipe = get_perf_optimized_recipe(
+            model_family_name=args.model_family_name,
+            model_recipe_name=args.model_recipe_name,
+            train_task=args.task,
+            gpu=args.gpu,
+            compute_dtype=args.compute_dtype,
+            config_variant=getattr(args, "config_variant", None),
+        )
+        recipe = _apply_perf_recipe_overrides(recipe, cli_overrides, args)
+        from utils.overrides import set_post_overrides
+
+        return set_post_overrides(
+            recipe,
+            model_family_name=args.model_family_name,
+            model_recipe_name=args.model_recipe_name,
+            gpu=args.gpu,
+            num_gpus=args.num_gpus,
+            compute_dtype=args.compute_dtype,
+            task=args.task,
+            user_gbs=args.global_batch_size,
+            config_variant=getattr(args, "config_variant", None),
+        )
+    return _apply_perf_recipe_overrides(recipe, cli_overrides, args)
+
+
+def _run_training(args, cli_overrides: list[str]) -> None:
+    """Import the training stack after env bootstrap and run the workload."""
+    from megatron.bridge.diffusion.models.wan.wan_step import WanForwardStep
+    from megatron.bridge.models.qwen_vl.qwen3_vl_step import forward_step as qwen3_vl_forward_step
+    from megatron.bridge.training.config import runtime_config_update
+    from megatron.bridge.training.gpt_step import forward_step
+    from megatron.bridge.training.pretrain import pretrain
+    from megatron.bridge.training.vlm_step import forward_step as vlm_forward_step
+
+    recipe = _prepare_perf_recipe(args, cli_overrides)
+
+    if args.dump_env:
+        _dump_env_rank0()
+
+    # Preserve BF16 Adam precision-aware behavior from the previous script path.
+    if args.compute_dtype == "bf16" and recipe.optimizer.optimizer == "adam":
+        recipe.optimizer.use_precision_aware_optimizer = True
+
+    if args.dryrun:
+        save_path = args.save_config_filepath or "ConfigContainer.yaml"
+        os.makedirs(os.path.dirname(os.path.abspath(save_path)), exist_ok=True)
+        if "WORLD_SIZE" not in os.environ and "SLURM_NTASKS" not in os.environ:
+            os.environ["WORLD_SIZE"] = str(args.num_gpus)
+        if "RANK" not in os.environ and "SLURM_PROCID" not in os.environ:
+            os.environ["RANK"] = "0"
+        runtime_config_update(recipe)
+        recipe.to_yaml(save_path)
+        logger.info(f"ConfigContainer saved to: {os.path.abspath(save_path)}")
+        recipe.print_yaml()
+        sys.exit(0)
+
+    # Select forward step function based on the model family name.
+    if args.domain == "vlm":
+        forward_step_func = vlm_forward_step
+    elif args.domain == "qwen3vl":
+        forward_step_func = qwen3_vl_forward_step
+    elif args.domain == "diffusion":
+== get_perf_optimized_recipe
+830:def get_perf_optimized_recipe(
+831-    model_family_name: str,
+832-    model_recipe_name: str,
+833-    train_task: str,
+834-    gpu: str,
+835-    compute_dtype: str,
+836-    mock: bool = True,
+837-    config_variant: str | None = None,
+838-    optimizer_type: str | None = None,
+839-    num_gpus: int | None = None,
+840-):
+841-    """Get a performance optimized recipe from flat perf recipes."""
+842-    del model_family_name, mock
+843-    recipe_name = _first_matching_perf_recipe_name(
+844-        model_recipe_name=model_recipe_name,
+845-        task=train_task,
+846-        gpu=gpu,
+847-        precision=compute_dtype,
+848-        config_variant=config_variant,
+849-        num_gpus=num_gpus,
+850-    )
+851-    recipe_fn = find_perf_recipe(recipe_name)
+852-    if recipe_fn is None:
+853-        raise ValueError(f"No perf recipe {recipe_name!r} found.")
+854-    cfg = recipe_fn()
+855-    if optimizer_type == "adam" and model_recipe_name == "kimi_k2":
+856-        from megatron.bridge.recipes.kimi.kimi_k2 import _apply_kimi_k2_optimizer
+857-
+858-        lr_decay_iters = cfg.scheduler.lr_decay_iters
+859-        lr_warmup_iters = cfg.scheduler.lr_warmup_iters
+860-        _apply_kimi_k2_optimizer(cfg, optimizer_type)
+== select default
+    )
+    if override is not None:
+        for gpu_count, name in matches:
+            if gpu_count == override:
+                return name
+        available_gpu_counts = [str(gpu_count) for gpu_count, _ in matches]
+        raise ValueError(
+            f"Default GPU count {override} for {model_recipe_name}/{task}/{gpu}/"
+            f"{_normalize_precision_name(precision)}/{_display_config_variant(config_variant)} did not match "
+            f"available flat perf recipes: {', '.join(available_gpu_counts)}."
+        )
+    return matches[-1][1]
+
+
+def _emit(message: str = "", *, end: str = "\n", flush: bool = False) -> None:
+    sys.stdout.write(f"{message}{end}")
+    if flush:
+        sys.stdout.flush()
+
+
+@functools.lru_cache(maxsize=1)
+def perf_recipe_family_modules() -> tuple[str, ...]:
+    """Return import paths for flat performance recipe family packages."""
+    import megatron.bridge.perf_recipes as perf_recipes
+
+    module_names = [
+        f"{perf_recipes.__name__}.{module_info.name}"
+        for module_info in pkgutil.iter_modules(perf_recipes.__path__)
+        if module_info.ispkg and not module_info.name.startswith("_")
+    ]
+    return tuple(sorted(module_names))
+
+
+== args full
+--account --activation_offload_layers --additional_slurm_params --c4_root --c4_train_shards --compute_dtype --config_variant --container_image --context_parallel_size --correlation_threshold --csp --cuda_graph_impl --cuda_graph_scope --custom_bash_cmds --custom_env_vars --custom_mounts --custom_srun_args --data --dataset_name --dataset_paths --dataset_root --detach --deterministic --diffusion_dataset_path --distributed_timeout_minutes --domain --dryrun --dump_env --enable_nsys --enable_pct_binding --enable_vboost --env --eval_time_end_step --eval_time_start_step --expert_model_parallel_size --expert_tensor_parallel_size --export_nsys_sqlite --final_loss_tolerance --first_k_dense_replace --global_batch_size --golden_values_path --gpu --gpus_per_node --gres --head_only --hf_token --hidden_size --high_loss_tolerance --index_mapping_dir --is_long_convergence_run --kubeflow_affinity_json --kubeflow_container_kwargs_json --kubeflow_env_list_json --kubeflow_extra_resource_limits_json --kubeflow_extra_resource_requests_json --kubeflow_image_pull_secrets --kubeflow_labels_json --kubeflow_namespace --kubeflow_pod_annotations_json --kubeflow_pod_spec_overrides_json --kubeflow_tolerations_json --kubeflow_volume_mounts_json --kubeflow_volumes_json --kubeflow_workdir_local_path --kubeflow_workdir_pvc --kubeflow_workdir_pvc_path --list_config_variants --load_dir --lock_gpu_freq --log_dir --low_loss_tolerance --lr --max_outlier_ratio --max_retries --max_steps --medium_loss_tolerance --memory_threshold --micro_batch_size --min_lr --model_family_name --model_recipe_name --moe_a2a_overlap --moe_flex_dispatcher_backend --most_recent_k --nccl_ub --nemo_home --nsys_extra_args --nsys_trace --num_gpus --num_layers --num_moe_experts --offline --optimizer_type --outlier_threshold --packager --packed_sequence --partition --peak_mem_clk --pipeline_model_parallel_layout --pipeline_model_parallel_size --preempt_time --pretrained_checkpoint --profiling_gpu_metrics --profiling_ranks --profiling_start_step --profiling_stop_step --pytorch_profiler --recompute_modules --recompute_num_layers --record_memory_history --retry_on_testing_failure --save_config_filepath --save_dir --save_interval --seq_length --skip_first_percent_loss --skip_first_percent_time --task --tensor_model_parallel_size --time_limit --timing_threshold --tokenizer_model --tokenizer_type --use_megatron_fsdp --use_recipes --use_tokendrop --virtual_pipeline_model_parallel_size --vocab_size --wandb_entity_name --wandb_experiment_name --wandb_key --wandb_project_name --wandb_save_dir --warmup_iters
+== llama base

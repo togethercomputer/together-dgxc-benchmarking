@@ -1,0 +1,4 @@
+echo "xid:"; dmesg -T | grep -iE "Xid|mlx5.*(err|fail|timeout|syndrome)|link (down|up)" | tail -8
+nvidia-smi --query-gpu=index,ecc.errors.corrected.volatile.total,ecc.errors.uncorrected.volatile.total --format=csv,noheader | grep -v ", 0, 0$"
+for i in 4 5 6 7 8 9 10 11; do p=/sys/class/infiniband/mlx5_$i/ports/1; o="mlx5_$i $(cat $p/state)"; for c in local_ack_timeout_err packet_seq_err out_of_sequence out_of_buffer rnr_nak_retry_err implied_nak_seq_err duplicate_request req_transport_retries_exceeded req_cqe_error resp_cqe_error; do v=$(cat $p/hw_counters/$c 2>/dev/null); [ -n "$v" ] && [ "$v" != 0 ] && o="$o $c=$v"; done; for c in port_rcv_errors port_xmit_discards port_xmit_wait symbol_error link_downed; do v=$(cat $p/counters/$c 2>/dev/null); [ -n "$v" ] && [ "$v" != 0 ] && o="$o $c=$v"; done; echo "$o"; done
+ls /sys/class/infiniband/mlx5_4/ports/1/hw_counters 2>/dev/null | wc -l; cat /sys/class/infiniband/mlx5_4/fw_ver

@@ -1,0 +1,55 @@
+acd8153 [Cherry Pick] NVCRE features into llmb release branch (#6465)
+2b31f24 [dev] [fix] Skip auxiliary loss for hash MoE layers (#7079)
+node 7 of 16, IB HCAs mlx5_4,mlx5_5,mlx5_6,mlx5_7,mlx5_8,mlx5_9,mlx5_10,mlx5_11
+[launch.sh] node 7 of 16, master dsv4-2608-pinned-v4xll-train-0.dsv4-2608-pinned-v4xll:29500, perf_env 1
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1228 06:57:28.022000 1 torch/distributed/run.py:862] 
+W1228 06:57:28.022000 1 torch/distributed/run.py:862] *****************************************
+W1228 06:57:28.022000 1 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1228 06:57:28.022000 1 torch/distributed/run.py:862] *****************************************
+[W1228 07:12:34.022047819 socket.cpp:469] [c10d] waitForInput: poll for socket SocketImpl(fd=71, addr=[dsv4-2608-pinned-v4xll-train-7.dsv4-2608-pinned-v4xll.nemotron.svc.cluster.local]:41870, remote=[dsv4-2608-pinned-v4xll-train-0.dsv4-2608-pinned-v4xll.nemotron.svc.cluster.local]:29500) returned 0, likely a timeout
+[W1228 07:12:34.022162751 socket.cpp:494] [c10d] waitForInput: socket SocketImpl(fd=71, addr=[dsv4-2608-pinned-v4xll-train-7.dsv4-2608-pinned-v4xll.nemotron.svc.cluster.local]:41870, remote=[dsv4-2608-pinned-v4xll-train-0.dsv4-2608-pinned-v4xll.nemotron.svc.cluster.local]:29500) timed out after 900000ms
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 374, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 745, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 916, in _invoke_run
+    self._initialize_workers(self._worker_group)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 713, in _initialize_workers
+    self._rendezvous(worker_group)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 541, in _rendezvous
+    workers = self._assign_worker_ranks(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/agent/server/api.py", line 678, in _assign_worker_ranks
+    ) = json.loads(store.get(f"{ASSIGNED_RANKS_PREFIX}{group_rank}"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.distributed.DistStoreError: wait timeout after 900000ms, keys: /none/torchelastic/assigned_ranks/7

@@ -1,0 +1,16 @@
+RESULT pair_tuned gcngz+htxbt 8192MiB correct busbw_avg=380.0 runs=379.6,380.8,379.3,380.0,380.6
+PHASE pair_tuned node=gpu-dp-2w44b-htxbt rc=0
+ALGOS pair_tuned:
+    106 Algo RING proto SIMPLE
+     11 Algo RING proto LL
+SHARPLOG pair_tuned conns=0
+      8 Rank N: N CollNet devices
+      8 NET/Plugin: Loaded collnet plugin SPCX (vN)
+      8 NET/IB : Using [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [RO]; OOB ethN:N.N.N.N<N>
+      8 N coll channels, N collnet channels, N nvls channels, N pNp channels, N pNp channels per peer
+      1 Local CollNet device counts across ranks: min N max N
+      1   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+PHASE ring8_tuned node=gpu-dp-2w44b-htxbt rc=0
+PHASE ring8_repeat node=gpu-dp-2w44b-htxbt rc=0
+IBWARN 0
+ALLPHASES

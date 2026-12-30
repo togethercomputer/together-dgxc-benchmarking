@@ -1,0 +1,1251 @@
+=== PID 420 LOCAL_RANK=0
+Process 420: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 420 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 2356 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2387 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (c6g43pnfk4x2ophhijrwt7zzdfpo2umzlxyhueprcgvnscvr7fdp.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2389 (idle)
+Thread 2390 (idle)
+Thread 2391 (idle)
+Thread 2392 (idle)
+Thread 2393 (idle)
+Thread 2394 (idle)
+Thread 2395 (idle)
+Thread 2547 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2548 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2549 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2550 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2551 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2552 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2553 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2554 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2555 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 421 LOCAL_RANK=1
+Process 421: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 421 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 2358 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2372 (idle)
+Thread 2373 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (cr5forqmp5jrsht4zzrr3qrs2r6c5aqhu453xbvzea5ypv4schuf.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2374 (idle)
+Thread 2375 (idle)
+Thread 2376 (idle)
+Thread 2378 (idle)
+Thread 2380 (idle)
+Thread 2382 (idle)
+Thread 2537 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2538 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2539 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2540 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2541 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2542 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2543 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2545 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2546 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 422 LOCAL_RANK=2
+Process 422: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 422 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 2357 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2364 (idle)
+Thread 2366 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (c4xr7ebynpp52no24kow5iqivjyemasxapn3mrcwmsvqfy4n7xjc.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2365 (idle)
+Thread 2367 (idle)
+Thread 2369 (idle)
+Thread 2368 (idle)
+Thread 2370 (idle)
+Thread 2371 (idle)
+Thread 2567 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2568 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2569 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2570 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2571 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2572 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2573 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2574 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2575 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 424 LOCAL_RANK=3
+Process 424: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 424 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 2359 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2377 (idle)
+Thread 2379 (idle)
+Thread 2381 (idle)
+Thread 2383 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (cfjbwqqtn7hooysjqr3kdwspeuiszla7ov4inxrkyjhkq445cvey.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2384 (idle)
+Thread 2385 (idle)
+Thread 2386 (idle)
+Thread 2388 (idle)
+Thread 2557 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2558 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2559 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2560 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2562 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2563 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2564 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2565 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2566 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 428 LOCAL_RANK=4
+Process 428: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 428 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 1692 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2361 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2396 (idle)
+Thread 2397 (idle)
+Thread 2398 (idle)
+Thread 2399 (idle)
+Thread 2400 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (c3ddilxo5bnzwp6d3pcrqifxvppohrfilmro7uk3rhgvvux2cvx2.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2401 (idle)
+Thread 2402 (idle)
+Thread 2404 (idle)
+Thread 2578 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2581 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2582 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2585 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2586 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2588 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2590 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2592 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2594 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 433 LOCAL_RANK=5
+Process 433: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 433 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 2362 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2405 (idle)
+Thread 2403 (idle)
+Thread 2406 (idle)
+Thread 2407 (idle)
+Thread 2408 (idle)
+Thread 2409 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (cwtoggkia5hjcetwx42fzgcuwnmiwgmvuj65um7d4rma33kzjbrp.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2410 (idle)
+Thread 2411 (idle)
+Thread 2579 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2583 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2584 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2587 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2591 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2593 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2595 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2596 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2598 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 436 LOCAL_RANK=6
+Process 436: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 436 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 2360 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2415 (idle)
+Thread 2417 (idle)
+Thread 2419 (idle)
+Thread 2421 (idle)
+Thread 2423 (idle)
+Thread 2425 (idle)
+Thread 2426 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (cfdf7xakl4ivbe7divpq75gv2mczyi763xzurwveujdbsljwnua2.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2427 (idle)
+Thread 2611 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2612 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2613 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2614 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2615 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2616 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2617 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2618 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2619 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 440 LOCAL_RANK=7
+Process 440: python run_script.py --num_gpus 256 train.manual_gc=true train.manual_gc_interval=100 --model_family_name llama --model_recipe_name llama31_405b --gpu b200 --compute_dtype fp8_cs --global_batch_size 1536 --max_steps 30 --data mock --tokenizer_type NullTokenizer --vocab_size 131072 --vocab_size 128256 --distributed_timeout_minutes 30
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 440 (idle): "MainThread"
+    custom_backward (core/pipeline_parallel/schedules.py:220)
+    backward_step (core/pipeline_parallel/schedules.py:572)
+    backward_step_helper (core/pipeline_parallel/schedules.py:1440)
+    forward_backward_helper_wrapper (core/pipeline_parallel/schedules.py:1501)
+    forward_backward_pipelining_with_interleaving (core/pipeline_parallel/schedules.py:1863)
+    train_step (bridge/training/train.py:915)
+    wrapper (core/utils.py:2808)
+    train (bridge/training/train.py:483)
+    _pretrain (bridge/training/pretrain.py:150)
+    pretrain (bridge/training/pretrain.py:105)
+    wrapper (bridge/utils/decorators.py:39)
+    _run_training (run_script.py:175)
+    main (run_script.py:182)
+    <module> (run_script.py:186)
+Thread 2363 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+    wait (threading.py:655)
+    run (tqdm/_monitor.py:69)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2412 (idle)
+Thread 2413 (idle)
+Thread 2414 (idle)
+Thread 2416 (idle)
+Thread 2418 (idle)
+Thread 2420 (idle)
+Thread 2422 (idle)
+Thread 2424 (active+gil)
+    launcher (<string>:5)
+    run (torch/_inductor/runtime/triton_heuristics.py:1919)
+    call (cc5sxfqtjvuecv2tvbzqwjijoqzfxemeshgvhmi33oqi3idgemsl.py:162)
+    __call__ (torch/_inductor/output_code.py:756)
+    __call__ (torch/_functorch/_aot_autograd/runtime_wrappers.py:2796)
+    _runtime_wrapper (<runtime_wrapper_orchestration>:8)
+    runtime_wrapper (torch/_functorch/_aot_autograd/runtime_wrappers.py:1128)
+    forward (torch/_functorch/aot_autograd.py:1273)
+    _fn (torch/_dynamo/eval_frame.py:1353)
+    swiglu_back (core/fusions/fused_bias_swiglu.py:54)
+    compile_wrapper (torch/_dynamo/eval_frame.py:1095)
+    backward (core/fusions/fused_bias_swiglu.py:187)
+    wrapper (core/utils.py:2808)
+    apply (torch/autograd/function.py:325)
+Thread 2589 (idle): "Thread-2 (_pin_memory_loop)"
+    select (selectors.py:415)
+    wait (multiprocessing/connection.py:1136)
+    _poll (multiprocessing/connection.py:440)
+    poll (multiprocessing/connection.py:257)
+    get (multiprocessing/queues.py:113)
+    do_one_step (torch/utils/data/_utils/pin_memory.py:28)
+    _pin_memory_loop (torch/utils/data/_utils/pin_memory.py:52)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2597 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2599 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2600 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2601 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2602 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2603 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2604 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+Thread 2605 (idle): "QueueFeederThread"
+    wait (threading.py:355)
+    _feed (multiprocessing/queues.py:251)
+    run (threading.py:1010)
+    _bootstrap_inner (threading.py:1073)
+    _bootstrap (threading.py:1030)
+=== PID 2484 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2485 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2486 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2487 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2488 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2489 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2490 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2491 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2492 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2493 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2494 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2495 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2496 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2497 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2498 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2499 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2500 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2501 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2502 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2503 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2504 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2505 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2506 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2507 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2508 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2509 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2510 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2511 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2512 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2513 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2514 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2515 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2516 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2517 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2518 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2519 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2520 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2521 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2522 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2523 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2524 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2525 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2526 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2527 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2528 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2529 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2530 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2531 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2532 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2533 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2534 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2535 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2536 LOCAL_RANK=1
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2544 LOCAL_RANK=0
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2556 LOCAL_RANK=3
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2561 LOCAL_RANK=2
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2576 LOCAL_RANK=4
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2577 LOCAL_RANK=5
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2580 LOCAL_RANK=7
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2606 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2607 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2608 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2609 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 2610 LOCAL_RANK=6
+Error: Failed to copy Py_Version symbol
+
+Caused by:
+    0: Permission denied (os error 13)
+    1: Permission denied (os error 13)
+=== PID 3042 LOCAL_RANK=
+Error: Permission denied (os error 13)
+
+Caused by:
+    Permission denied (os error 13)
+bash: line 1: /proc/3178/environ: No such file or directory
+=== PID 3178 LOCAL_RANK=
+Error: Failed to get process executable name. Check that the process is running.
+
+Caused by:
+    0: No such file or directory (os error 2)
+    1: No such file or directory (os error 2)
+command terminated with exit code 1

@@ -1,0 +1,89 @@
+== args
+"--lr" "--min_lr" "--warmup_iters" "--pretrained_checkpoint" "--save_dir" "--load_dir" "--save_interval" "--most_recent_k" "--dataset_paths" "--dataset_root" "--index_mapping_dir" "--dataset_name" "--packed_sequence" "--head_only" "--vocab_size" "--save_config_filepath" "--max_outlier_ratio" 
+== num_gpus uses
+scripts/performance/run_script.py:23:from utils.utils import PerfRecipeNotFoundError, get_perf_optimized_recipe, get_perf_recipe_by_name
+scripts/performance/run_script.py:103:            num_gpus=args.num_gpus,
+scripts/performance/run_script.py:108:    except PerfRecipeNotFoundError:
+scripts/performance/run_script.py:125:            num_gpus=args.num_gpus,
+scripts/performance/run_script.py:156:            os.environ["WORLD_SIZE"] = str(args.num_gpus)
+== prepare
+== _recipe_function_name
+453:def _recipe_function_name(
+454-    *,
+455-    model_recipe_name: str,
+456-    task: str,
+457-    num_gpus: int,
+458-    gpu: str,
+459-    precision: str,
+460-    config_variant: str | None = None,
+461-) -> str:
+462-    precision_name = _normalize_precision_name(precision)
+463-    variant_suffix = _recipe_variant_suffix(config_variant)
+464-    return f"{model_recipe_name}_{task}_{num_gpus}gpu_{gpu}_{precision_name}{variant_suffix}_config"
+465-
+466-
+467-def _select_default_recipe_name(
+468-    *,
+469-    model_recipe_name: str,
+470-    task: str,
+471-    gpu: str,
+472-    precision: str,
+473-    config_variant: str | None,
+474-    matches: list[tuple[int, str]],
+475-) -> str:
+476-    override = _DEFAULT_GPU_COUNT_OVERRIDES.get(
+477-        (model_recipe_name, task, gpu, _normalize_precision_name(precision), _recipe_variant_name(config_variant))
+478-    )
+== llama base
+
+== run_script head
+"""Run flat performance training after process environment bootstrap."""
+import logging
+import os
+import re
+import sys
+from argument_parser import parse_cli_args
+from utils.utils import PerfRecipeNotFoundError, get_perf_optimized_recipe, get_perf_recipe_by_name
+logger = logging.getLogger(__name__)
+SENSITIVE_ENV_VAR_PATTERN = re.compile(
+    r"(^|_)(TOKEN|SECRET|PASSWORD|PASSWD|API_KEY|ACCESS_KEY|SECRET_KEY|PRIVATE_KEY|AUTHORIZATION)(_|$)",
+    re.IGNORECASE,
+)
+def _dump_env_rank0() -> None:
+    """Capture the container environment to /nemo_run/env_<SLURM_JOB_ID>.log on rank 0.
+    The file lands alongside log*.out and configs/ inside the per-run nemo_run
+    directory for easy post-run debugging.
+    """
+    if os.environ.get("SLURM_JOB_ID") is None:
+        return
+    if int(os.environ.get("SLURM_PROCID", "-1")) != 0:
+        return
+    job_id = os.environ["SLURM_JOB_ID"]
+    env_path = f"/nemo_run/env_{job_id}.log"
+    try:
+        fd = os.open(env_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            for k, v in sorted(os.environ.items()):
+                if SENSITIVE_ENV_VAR_PATTERN.search(k):
+                    f.write(f"{k}=[REDACTED]\n")
+                else:
+                    safe_v = v.replace("\r", "\\r").replace("\n", "\\n")
+                    f.write(f"{k}={safe_v}\n")
+        logger.info(f"Environment dump written to {env_path} (mode 600)")
+    except OSError as e:
+        logger.warning(f"Failed to write environment dump to {env_path}: {e}")
+def _apply_perf_recipe_overrides(recipe, cli_overrides: list[str], args):
+    """Apply Hydra and argparse overrides to a flat performance recipe."""
+    from utils.overrides import _apply_flat_cli_environment_compatibility, set_cli_overrides, set_user_overrides
+    from utils.utils import explicit_environment_override_names
+    if not hasattr(recipe, "env_vars"):
+        logger.warning(
+            "No environment variables are set explicitly. We typically set "
+            "NVTE_BWD_LAYERNORM_SM_MARGIN, NVTE_FWD_LAYERNORM_SM_MARGIN, etc. Performance might be degraded."
+        )
+        recipe.env_vars = {}
+    base_env_vars = dict(recipe.env_vars)
+    base_dispatcher_backend = getattr(recipe.model, "moe_flex_dispatcher_backend", None)
+    comm_overlap = getattr(recipe, "comm_overlap", None)
+    base_moe_a2a_overlap = bool(
+        comm_overlap is not None and getattr(comm_overlap, "overlap_moe_expert_parallel_comm", False)

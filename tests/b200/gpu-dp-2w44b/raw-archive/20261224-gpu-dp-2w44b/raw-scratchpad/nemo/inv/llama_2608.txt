@@ -1,0 +1,268 @@
+__init__.py
+_common.py
+deepseek
+environment.py
+glm_moe_dsa
+gpt_oss
+kimi
+llama
+nemotronh
+qwen
+qwen_vl
+wan
+__init__.py
+b200
+b300
+common.py
+gb200
+gb300
+h100
+r100
+vr200
+__init__.py
+llama3.py
+llama31.py
+===== src/megatron/bridge/perf_recipes/llama/b200/__init__.py
+===== src/megatron/bridge/perf_recipes/llama/b200/llama3.py
+22:    _with_global_batch_size,
+27:    userbuffers_fp8_b200_h8192_tp2_mbs1_seqlen8192,
+31:def llama3_8b_pretrain_8gpu_b200_bf16_config() -> ConfigContainer:
+33:    cfg = llama3_8b_pretrain_config()
+34:    cfg.mixed_precision = _perf_precision("bf16")
+35:    cfg.tokenizer.vocab_size = 128256
+36:    cfg.model.should_pad_vocab = True
+38:    cfg.model.tensor_model_parallel_size = 1
+39:    cfg.model.pipeline_model_parallel_size = 1
+40:    cfg.model.context_parallel_size = 1
+41:    cfg.model.virtual_pipeline_model_parallel_size = None
+42:    cfg.model.sequence_parallel = False
+43:    cfg.train.global_batch_size = 128
+44:    cfg.train.micro_batch_size = 2
+46:    cfg.model.cuda_graph_impl = "local"
+47:    cfg.model.cuda_graph_scope = ["full_iteration"]
+48:    cfg.rng.te_rng_tracker = cfg.model.use_te_rng_tracker = True
+50:    cfg.comm_overlap = CommOverlapConfig(tp_comm_overlap=False)
+52:    cfg.model.moe_token_dispatcher_type = "alltoall"
+56:    cfg.env_vars = {
+59:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+61:        "NCCL_GRAPH_REGISTER": 0,
+62:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True,graph_capture_record_stream_reuse:True",
+63:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 0,
+64:        # NCCL user-buffer and launch settings.
+65:        "NCCL_NVLS_ENABLE": 0,
+67:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+68:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+73:def llama3_8b_pretrain_8gpu_b200_fp8cs_config() -> ConfigContainer:
+75:    cfg = llama3_8b_pretrain_config()
+76:    cfg.mixed_precision = _perf_precision("fp8_cs")
+77:    cfg.tokenizer.vocab_size = 128256
+78:    cfg.model.should_pad_vocab = True
+80:    cfg.model.tensor_model_parallel_size = 1
+81:    cfg.model.pipeline_model_parallel_size = 1
+82:    cfg.model.context_parallel_size = 1
+83:    cfg.model.virtual_pipeline_model_parallel_size = None
+84:    cfg.model.sequence_parallel = False
+85:    cfg.train.global_batch_size = 128
+86:    cfg.train.micro_batch_size = 2
+88:    cfg.model.cuda_graph_impl = "local"
+89:    cfg.model.cuda_graph_scope = ["full_iteration"]
+90:    cfg.rng.te_rng_tracker = cfg.model.use_te_rng_tracker = True
+92:    cfg.comm_overlap = CommOverlapConfig(tp_comm_overlap=False)
+94:    cfg.model.moe_token_dispatcher_type = "alltoall"
+98:    cfg.env_vars = {
+101:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+103:        "NCCL_GRAPH_REGISTER": 0,
+104:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True,graph_capture_record_stream_reuse:True",
+105:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 0,
+106:        # NCCL user-buffer and launch settings.
+107:        "NCCL_NVLS_ENABLE": 0,
+109:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+110:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+115:def llama3_8b_pretrain_8gpu_b200_fp8mx_config() -> ConfigContainer:
+117:    cfg = llama3_8b_pretrain_config()
+118:    cfg.mixed_precision = _perf_precision("fp8_mx")
+119:    cfg.tokenizer.vocab_size = 128256
+120:    cfg.model.should_pad_vocab = True
+122:    cfg.model.tensor_model_parallel_size = 1
+123:    cfg.model.pipeline_model_parallel_size = 1
+124:    cfg.model.context_parallel_size = 1
+125:    cfg.model.virtual_pipeline_model_parallel_size = None
+126:    cfg.model.sequence_parallel = False
+127:    cfg.train.global_batch_size = 128
+128:    cfg.train.micro_batch_size = 2
+130:    cfg.model.cuda_graph_impl = "local"
+131:    cfg.model.cuda_graph_scope = ["full_iteration"]
+132:    cfg.rng.te_rng_tracker = cfg.model.use_te_rng_tracker = True
+134:    cfg.comm_overlap = CommOverlapConfig(tp_comm_overlap=False)
+138:    cfg.env_vars = {
+141:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+143:        "NCCL_GRAPH_REGISTER": 0,
+144:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True,graph_capture_record_stream_reuse:True",
+145:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 0,
+146:        # NCCL user-buffer and launch settings.
+147:        "NCCL_NVLS_ENABLE": 0,
+149:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+150:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+155:def llama3_8b_pretrain_8gpu_b200_nvfp4_config() -> ConfigContainer:
+157:    cfg = llama3_8b_pretrain_config()
+158:    cfg.mixed_precision = _perf_precision("nvfp4")
+159:    cfg.tokenizer.vocab_size = 128256
+160:    cfg.model.should_pad_vocab = True
+162:    cfg.model.tensor_model_parallel_size = 1
+163:    cfg.model.pipeline_model_parallel_size = 1
+164:    cfg.model.context_parallel_size = 1
+165:    cfg.model.virtual_pipeline_model_parallel_size = None
+166:    cfg.model.sequence_parallel = False
+167:    cfg.train.global_batch_size = 128
+168:    cfg.train.micro_batch_size = 4
+170:    cfg.comm_overlap = CommOverlapConfig(tp_comm_overlap=False)
+174:    cfg.env_vars = {
+177:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+179:        "NCCL_GRAPH_REGISTER": 0,
+180:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+181:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 1,
+182:        # NCCL user-buffer and launch settings.
+183:        "NCCL_NVLS_ENABLE": 0,
+185:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+186:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+188:        "NVTE_USE_FAST_MATH": 1,
+193:def llama3_70b_pretrain_64gpu_b200_bf16_config() -> ConfigContainer:
+194:    """Llama3 70B pretrain: 64× B200, BF16, TP=2 PP=4 CP=2, CUDA graph local, GBS=256."""
+195:    cfg = llama3_70b_pretrain_config()
+196:    cfg.mixed_precision = _perf_precision("bf16")
+197:    cfg.tokenizer.vocab_size = 128256
+198:    cfg.model.should_pad_vocab = True
+200:    cfg.model.tensor_model_parallel_size = 2
+201:    cfg.model.pipeline_model_parallel_size = 4
+202:    cfg.model.context_parallel_size = 2
+203:    cfg.model.virtual_pipeline_model_parallel_size = 5
+204:    cfg.model.sequence_parallel = True
+205:    cfg.train.global_batch_size = 256
+206:    cfg.train.micro_batch_size = 1
+208:    cfg.model.cuda_graph_impl = "local"
+209:    cfg.model.cuda_graph_scope = ["full_iteration"]
+210:    cfg.rng.te_rng_tracker = cfg.model.use_te_rng_tracker = True
+212:    cfg.comm_overlap.tp_comm_overlap_cfg = userbuffers_bf16_b200_h8192_tp2_mbs1_seqlen8192
+214:    cfg.model.moe_token_dispatcher_type = "alltoall"
+===== src/megatron/bridge/perf_recipes/llama/b200/llama31.py
+23:    userbuffers_fp8_b200_h16384_tp4_cp2_mbs1_seqlen8192,
+27:    llama31_405b_pretrain_256gpu_gb200_fp8cs_config,
+28:    llama31_405b_pretrain_256gpu_gb200_fp8mx_config,
+29:    llama31_405b_pretrain_256gpu_gb200_nvfp4_config,
+33:def llama31_405b_pretrain_128gpu_b200_bf16_config() -> ConfigContainer:
+34:    """Llama3.1 405B pretrain: 128× B200, BF16, TP=4 PP=8 CP=2."""
+35:    cfg = llama31_405b_pretrain_config()
+36:    cfg.mixed_precision = _perf_precision("bf16")
+37:    cfg.tokenizer.vocab_size = 128256
+38:    cfg.model.should_pad_vocab = True
+39:    cfg.model.seq_length = 8192
+40:    cfg.dataset.seq_length = 8192
+42:    cfg.model.tensor_model_parallel_size = 4
+43:    cfg.model.pipeline_model_parallel_size = 16
+44:    cfg.model.context_parallel_size = 1
+45:    cfg.model.virtual_pipeline_model_parallel_size = 8
+46:    cfg.model.sequence_parallel = True
+47:    cfg.train.global_batch_size = 768
+48:    cfg.train.micro_batch_size = 1
+50:    cfg.comm_overlap.tp_comm_overlap_cfg = userbuffers_bf16_b200_h16384_tp4_cp2_mbs1_seqlen8192
+52:    cfg.model.moe_token_dispatcher_type = "alltoall"
+56:    cfg.env_vars = {
+59:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+61:        "NCCL_GRAPH_REGISTER": 0,
+62:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+63:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 1,
+64:        # NCCL user-buffer and launch settings.
+65:        "NCCL_NVLS_ENABLE": 0,
+67:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+68:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+70:        "NCCL_P2P_NET_CHUNKSIZE": 2097152,
+75:def llama31_405b_pretrain_128gpu_b200_fp8cs_config() -> ConfigContainer:
+76:    """Llama3.1 405B pretrain: 128× B200, FP8 current-scaling, TP=4 PP=8 CP=2."""
+77:    cfg = llama31_405b_pretrain_config()
+78:    cfg.mixed_precision = _perf_precision("fp8_cs")
+79:    cfg.tokenizer.vocab_size = 128256
+80:    cfg.model.should_pad_vocab = True
+81:    cfg.model.seq_length = 8192
+82:    cfg.dataset.seq_length = 8192
+84:    cfg.model.tensor_model_parallel_size = 4
+85:    cfg.model.pipeline_model_parallel_size = 16
+86:    cfg.model.context_parallel_size = 1
+87:    cfg.model.virtual_pipeline_model_parallel_size = 4
+88:    cfg.model.sequence_parallel = True
+89:    cfg.train.global_batch_size = 768
+90:    cfg.train.micro_batch_size = 1
+92:    cfg.comm_overlap.tp_comm_overlap_cfg = userbuffers_fp8_b200_h16384_tp4_cp2_mbs1_seqlen8192
+94:    cfg.model.moe_token_dispatcher_type = "alltoall"
+98:    cfg.env_vars = {
+101:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+103:        "NCCL_GRAPH_REGISTER": 0,
+104:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+105:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 1,
+106:        # NCCL user-buffer and launch settings.
+107:        "NCCL_NVLS_ENABLE": 0,
+109:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+110:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+112:        "NCCL_P2P_NET_CHUNKSIZE": 2097152,
+117:def llama31_405b_pretrain_128gpu_b200_fp8mx_config() -> ConfigContainer:
+118:    """Llama3.1 405B pretrain: 128× B200, MXFP8, TP=4 PP=8 CP=2."""
+119:    cfg = llama31_405b_pretrain_config()
+120:    cfg.mixed_precision = _perf_precision("fp8_mx")
+121:    cfg.tokenizer.vocab_size = 128256
+122:    cfg.model.should_pad_vocab = True
+123:    cfg.model.seq_length = 8192
+124:    cfg.dataset.seq_length = 8192
+126:    cfg.model.tensor_model_parallel_size = 4
+127:    cfg.model.pipeline_model_parallel_size = 16
+128:    cfg.model.context_parallel_size = 1
+129:    cfg.model.virtual_pipeline_model_parallel_size = 8
+130:    cfg.model.sequence_parallel = True
+131:    cfg.train.global_batch_size = 768
+132:    cfg.train.micro_batch_size = 1
+134:    cfg.comm_overlap.tp_comm_overlap_cfg = userbuffers_fp8_b200_h16384_tp4_cp2_mbs1_seqlen8192
+138:    cfg.env_vars = {
+141:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+143:        "NCCL_GRAPH_REGISTER": 0,
+144:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+145:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 1,
+146:        # NCCL user-buffer and launch settings.
+147:        "NCCL_NVLS_ENABLE": 0,
+149:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+150:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+152:        "NCCL_P2P_NET_CHUNKSIZE": 2097152,
+157:def llama31_405b_pretrain_128gpu_b200_nvfp4_config() -> ConfigContainer:
+158:    """Llama3.1 405B pretrain: 128× B200, NVFP4, TP=4 PP=16."""
+159:    cfg = llama31_405b_pretrain_config()
+160:    cfg.mixed_precision = _perf_precision("nvfp4")
+161:    cfg.tokenizer.vocab_size = 128256
+162:    cfg.model.should_pad_vocab = True
+163:    cfg.model.seq_length = 8192
+164:    cfg.dataset.seq_length = 8192
+166:    cfg.model.tensor_model_parallel_size = 4
+167:    cfg.model.pipeline_model_parallel_size = 16
+168:    cfg.model.context_parallel_size = 1
+169:    cfg.model.virtual_pipeline_model_parallel_size = 8
+170:    cfg.model.sequence_parallel = True
+171:    cfg.train.global_batch_size = 768
+172:    cfg.train.micro_batch_size = 1
+174:    cfg.model.cuda_graph_impl = "none"
+176:    cfg.comm_overlap.tp_comm_overlap_cfg = userbuffers_fp8_b200_h16384_tp4_cp2_mbs1_seqlen8192
+177:    cfg.comm_overlap.tp_comm_overlap = False
+181:    cfg.env_vars = {
+184:        "CUDA_DEVICE_MAX_CONNECTIONS": 32,
+186:        "NCCL_GRAPH_REGISTER": 0,
+187:        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+188:        "TORCH_NCCL_AVOID_RECORD_STREAMS": 1,
+189:        # NCCL user-buffer and launch settings.
+190:        "NCCL_NVLS_ENABLE": 0,
+192:        "NVTE_BWD_LAYERNORM_SM_MARGIN": 20,
+193:        "NVTE_FWD_LAYERNORM_SM_MARGIN": 20,
+195:        "NCCL_P2P_NET_CHUNKSIZE": 2097152,
+197:        "NVTE_USE_FAST_MATH": 1,
+202:llama31_405b_pretrain_256gpu_b200_bf16_config = llama31_405b_pretrain_256gpu_gb200_bf16_config
+204:llama31_405b_pretrain_256gpu_b200_fp8cs_config = llama31_405b_pretrain_256gpu_gb200_fp8cs_config
+206:llama31_405b_pretrain_256gpu_b200_fp8mx_config = llama31_405b_pretrain_256gpu_gb200_fp8mx_config
+209:def llama31_405b_pretrain_256gpu_b200_nvfp4_config() -> ConfigContainer:
+211:    cfg = llama31_405b_pretrain_256gpu_gb200_nvfp4_config()
+212:    cfg.ddp.overlap_param_gather = True
+213:    cfg.optimizer.overlap_param_gather = False
+===== llama recipe hf use

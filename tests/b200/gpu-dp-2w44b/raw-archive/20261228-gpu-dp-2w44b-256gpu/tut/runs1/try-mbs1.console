@@ -1,0 +1,690 @@
+[run.sh] world=1 GPUs (nodes=1 x 1), GBS=16, CUDA_VISIBLE_DEVICES=0
+[run.sh] cd /opt/Megatron-Bridge/scripts/performance && torchrun --nnodes 1 --nproc-per-node 1 --node-rank 0 --master-addr 127.0.0.1 --master-port 29500 run_script.py --model_family_name llama --model_recipe_name llama3_8b --gpu b200 --compute_dtype bf16 --num_gpus 1 --gpus_per_node 1 --global_batch_size 16 --max_steps 12 --data mock --tokenizer_type NullTokenizer --vocab_size 128256 train.manual_gc=true train.manual_gc_interval=100 --micro_batch_size 1
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/opt/venv/lib/python3.12/site-packages/fastapi/middleware/wsgi.py:1: StarletteDeprecationWarning: starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import (
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1228 06:00:46.026000 4211 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1228 06:00:46.049000 4211 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[WARNING] Field "span" in type "ir.TupleType" duplicates an ancestor field in "ir.Type". Child types should not re-register inherited fields.
+[WARNING] Field "span" in type "ir.FuncType" duplicates an ancestor field in "ir.Type". Child types should not re-register inherited fields.
+[WARNING] Field "span" in type "ir.TensorMapType" duplicates an ancestor field in "ir.Type". Child types should not re-register inherited fields.
+[WARNING] Field "binding_blocks" in type "script.ir_builder.relax.FunctionFrame" duplicates an ancestor field in "script.ir_builder.relax.SeqExprFrame". Child types should not re-register inherited fields.
+[WARNING] Field "output" in type "script.ir_builder.relax.FunctionFrame" duplicates an ancestor field in "script.ir_builder.relax.SeqExprFrame". Child types should not re-register inherited fields.
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TupleType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.FuncType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'span' in 'ir.TensorMapType' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'name' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'tag' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'attrs' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'shape' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'dtype' in 'relax.TEPlaceholderOp' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+[WARNING] Field "policy_type" in type "tl.GemmSPWarpPolicy" duplicates an ancestor field in "tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+[WARNING] Field "m_warp" in type "tl.GemmSPWarpPolicy" duplicates an ancestor field in "tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+[WARNING] Field "n_warp" in type "tl.GemmSPWarpPolicy" duplicates an ancestor field in "tl.GemmWarpPolicy". Child types should not re-register inherited fields.
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'policy_type' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'm_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+/opt/venv/lib/python3.12/site-packages/tvm_ffi/registry.py:85: UserWarning: Field 'n_warp' in 'tl.GemmSPWarpPolicy' duplicates an ancestor field. Child types should not re-register inherited fields.
+  info = core._register_object_by_index(type_index, cls)
+Unable to import `torchao` Tensor objects. This may affect loading checkpoints serialized with `torchao`
+ERROR 12-28 06:00:53 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/mimo/config/base_configs.py:12: UserWarning: MimoModelConfig is experimental and still under active development. The API may change without notice in future releases.
+  class MimoModelConfig:
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/opt/Megatron-Bridge/scripts/performance/run_script.py:175: UserWarning: Function 'pretrain' is experimental. APIs in this module are subject to change without notice.
+  pretrain(config=recipe, forward_step_func=forward_step_func)
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/transformer_config.py:1299: UserWarning: Transformer Engine cross entropy loss fusion has known stability issues. Megatron-LM training args validation rejects this combination by default. Use cross_entropy_fusion_impl='native', or disable cross_entropy_loss_fusion.
+  super().__post_init__()
+/opt/Megatron-Bridge/src/megatron/bridge/training/config.py:1888: UserWarning: TrainingConfig.eval_iters is deprecated and will be removed in a future release. Use ValidationConfig.eval_iters instead.
+  cfg.validate()
+
+======================================================================
+Configuration Summary (Non-Default Values vs Megatron Core)
+======================================================================
+
+[optimizer] Non-default values (vs Mcore OptimizerConfig):
+  adam_beta2: 0.95  (Mcore default: 0.999)
+  bf16: True  (Mcore default: False)
+  fp8_recipe: 'tensorwise'  (Mcore default: None)
+  lr: 0.0003  (Mcore default: None)
+  min_lr: 3e-05  (Mcore default: None)
+  params_dtype: torch.bfloat16  (Mcore default: torch.float32)
+  use_distributed_optimizer: True  (Mcore default: False)
+  use_precision_aware_optimizer: True  (Mcore default: False)
+  weight_decay: 0.1  (Mcore default: 0.01)
+
+[ddp] Non-default values (vs Mcore DistributedDataParallelConfig):
+  average_in_collective: True  (Mcore default: False)
+  delay_wgrad_compute: None  (Mcore default: False)
+  param_name_patterns_for_fp32_local_accumulation: []  (Mcore default: ())
+  use_distributed_optimizer: True  (Mcore default: False)
+
+[model] Non-default values (vs Mcore TransformerConfig):
+  add_bias_linear: False  (Mcore default: True)
+  apply_rope_fusion: True  (Mcore default: False)
+  attention_backend: None  (Mcore default: <AttnBackend.auto: 5>)
+  attention_dropout: 0.0  (Mcore default: 0.1)
+  attention_softmax_in_fp32: False  (Mcore default: True)
+  autocast_dtype: torch.bfloat16  (Mcore default: None)
+  batch_p2p_comm: False  (Mcore default: True)
+  bf16: True  (Mcore default: False)
+  bias_activation_fusion: True  (Mcore default: False)
+  bias_dropout_fusion: True  (Mcore default: False)
+  cross_entropy_fusion_impl: 'te'  (Mcore default: 'native')
+  cross_entropy_loss_fusion: True  (Mcore default: False)
+  cuda_graph_impl: 'full_iteration'  (Mcore default: 'none')
+  cuda_graph_modules: []  (Mcore default: 'full')
+  deallocate_pipeline_outputs: True  (Mcore default: False)
+  embedding_init_method_std: 0.02  (Mcore default: None)
+  expert_tensor_parallel_size: 1  (Mcore default: None)
+  ffn_hidden_size: 14336  (Mcore default: None)
+  fp8_recipe: 'tensorwise'  (Mcore default: 'delayed')
+  gated_linear_unit: True  (Mcore default: False)
+  gradient_accumulation_fusion: True  (Mcore default: False)
+  hidden_dropout: 0.0  (Mcore default: 0.1)
+  hidden_size: 4096  (Mcore default: 0)
+  inference_cuda_graph_scope: <InferenceCudaGraphScope.none: 1>  (Mcore default: None)
+  kv_channels: 128  (Mcore default: None)
+  masked_softmax_fusion: True  (Mcore default: False)
+  microbatch_group_size_per_vp_stage: 1  (Mcore default: None)
+  moe_token_dispatcher_type: 'alltoall'  (Mcore default: 'allgather')
+  normalization: 'RMSNorm'  (Mcore default: 'LayerNorm')
+  num_attention_heads: 32  (Mcore default: 0)
+  num_layers: 32  (Mcore default: 0)
+  num_layers_at_end_in_bf16: 0  (Mcore default: 1)
+  num_layers_at_start_in_bf16: 0  (Mcore default: 1)
+  num_query_groups: 8  (Mcore default: None)
+  offload_modules: None  (Mcore default: [])
+  params_dtype: torch.bfloat16  (Mcore default: torch.float32)
+  persist_layer_norm: True  (Mcore default: False)
+  pipeline_dtype: torch.bfloat16  (Mcore default: None)
+  recompute_modules: ['core_attn']  (Mcore default: None)
+  use_te_rng_tracker: True  (Mcore default: False)
+  wgrad_deferral_limit: -1  (Mcore default: 0)
+
+----------------------------------------------------------------------
+Other Configuration Values:
+----------------------------------------------------------------------
+
+[train]:
+  check_optimizer_step_success: True
+  decrease_batch_size_if_needed: False
+  empty_unused_memory_level: 0
+  eval_iters: 0
+  exit_signal: <Signals.SIGTERM: 15>
+  exit_signal_handler: False
+  exit_signal_handler_for_dataloader: False
+  exit_signal_handler_for_training: False
+  global_batch_size: 16
+  iterations_to_skip: []
+  manual_gc: True
+  manual_gc_eval: 100
+  manual_gc_interval: 100
+  micro_batch_size: 1
+  skip_sync_grad_norm_across_mp: False
+  train_iters: 12
+
+[validation]:
+  eval_global_batch_size: 16
+  eval_interval: 2000
+  eval_iters: 0
+  eval_micro_batch_size: 1
+  full_validation: False
+  multiple_validation_sets: False
+  skip_train: False
+  test_mode: False
+
+[scheduler]:
+  end_weight_decay: 0.033
+  lr_decay_iters: 50
+  lr_decay_steps: 800
+  lr_decay_style: 'cosine'
+  lr_warmup_init: 0.0
+  lr_warmup_iters: 10
+  lr_warmup_samples: 0
+  lr_warmup_steps: 160
+  lr_wsd_decay_style: 'minus_sqrt'
+  override_opt_param_scheduler: True
+  start_weight_decay: 0.033
+  use_checkpoint_opt_param_scheduler: False
+  wd_incr_steps: 192
+  weight_decay_incr_style: 'constant'
+
+[dataset]:
+  add_extra_token_to_sequence: True
+  allow_ambiguous_pad_tokens: False
+  create_attention_mask: True
+  data_parallel_size: 1
+  data_sharding: True
+  dataloader_type: 'single'
+  defer_npy_index_mmap: False
+  drop_last: True
+  drop_last_partial_validation_sequence: True
+  eod_mask_loss: False
+  fast_cache_load: False
+  hybrid_context_parallel: False
+  inter_document_masking: False
+  mid_level_dataset_surplus: 0.005
+  mmap_bin_files: True
+  mock: True
+  num_dataset_builder_threads: 1
+  num_workers: 8
+  persistent_workers: True
+  pin_memory: True
+  random_seed: 1234
+  reset_attention_mask: False
+  reset_position_ids: False
+  seq_length: 8192
+  sequence_length: 8192
+  sequence_parallel_size: 0
+  split: '1,1,1'
+  split_matrix: [(0, 0.3333333333333333), (0.3333333333333333, 0.6666666666666666), (0.6666666666666666, 1.0)]
+
+[checkpoint]:
+  also_save_hf_checkpoint: False
+  async_ckpt_cpu_priority: 10
+  async_ckpt_io_priority: 3
+  async_ckpt_use_cpu_shm: False
+  async_save: False
+  async_strategy: 'mcore'
+  async_write_results_mp_mode: 'fork'
+  auto_detect_ckpt_format: False
+  ckpt_assume_constant_structure: False
+  ckpt_convert_update_legacy_dist_opt_format: False
+  ckpt_format: 'torch_dist'
+  ckpt_fully_parallel_load_exchange_algo: 'broadcast'
+  ckpt_fully_parallel_load_process_group: 'dp'
+  ckpt_fully_parallel_save_process_group: 'dp'
+  ckpt_load_validate_sharding_integrity: True
+  dist_ckpt_optim_fully_reshardable: False
+  dist_ckpt_save_pre_mcore_014: False
+  dist_ckpt_strictness: 'assume_ok_unexpected'
+  dist_ckpt_workers: 1
+  distrib_optim_fully_reshardable_mem_efficient: False
+  exit_on_missing_checkpoint: False
+  finetune: False
+  fully_parallel_load: False
+  fully_parallel_save: True
+  hf_distributed_save: False
+  hf_save_every_n_ranks: 1
+  hf_trust_remote_code: False
+  load: '/opt/Megatron-Bridge/scripts/performance/nemo_experiments/default/checkpoints'
+  load_main_params_from_ckpt: False
+  load_optim: True
+  load_rng: True
+  most_recent_k: -1
+  non_persistent_local_ckpt_algo: 'fully_parallel'
+  replication: False
+  replication_factor: 2
+  save_interval: 500
+  save_optim: True
+  save_rng: True
+  save_tokenizer_assets: True
+  storage_writers_per_rank: 1
+  stream_ckpt_dequant: True
+  strict_fsdp_dtensor_load: False
+  use_checkpoint_args: False
+  use_mp_args_from_checkpoint_args: False
+  use_persistent_ckpt_worker: True
+  use_tokenizer_model_from_checkpoint_args: True
+  verify_integrity: False
+
+[logger]:
+  barrier_with_L1_time: True
+  filter_warnings: True
+  log_device_memory_used: False
+  log_energy: False
+  log_interval: 1
+  log_l2_norm_grad_to_tensorboard: False
+  log_loss_scale_to_tensorboard: True
+  log_max_attention_logit: False
+  log_memory_to_tensorboard: False
+  log_num_zeros_in_grad: False
+  log_params_norm: False
+  log_progress: False
+  log_runtime_to_tensorboard: False
+  log_throughput: False
+  log_throughput_to_tensorboard: False
+  log_timers_to_tensorboard: True
+  log_validation_ppl_to_tensorboard: False
+  log_world_size_to_tensorboard: False
+  mlflow_log_artifacts: True
+  moe_routing_trace_capture_hidden_states: False
+  moe_routing_trace_capture_logits: False
+  moe_routing_trace_dump_weights: False
+  runtime_time_unit: 'hours'
+  save_config_filepath: '/nemo_run/configs/ConfigContainer.yaml'
+  set_level_for_all_loggers: False
+  skip_train_metrics_log: False
+  tensorboard_log_interval: 1
+  tensorboard_queue_size: 1000
+  throughput_window_size: 100
+  timing_log_level: 0
+  timing_log_option: 'minmax'
+
+[tokenizer]:
+  force_system_message: False
+  hf_tokenizer_kwargs: {}
+  make_vocab_size_divisible_by: 1
+  null_tokenizer_pad_id: -1
+  pad_vocab_size: False
+  rank: 0
+  sp_tokenizer_kwargs: {}
+  tensor_model_parallel_size: 1
+  tiktoken_num_special_tokens: 1000
+  tokenizer_hf_no_include_special_tokens: False
+  tokenizer_hf_no_use_fast: False
+  tokenizer_sentencepiece_ignore_extra_whitespaces: True
+  tokenizer_sentencepiece_legacy: False
+  tokenizer_type: 'NullTokenizer'
+  trust_remote_code: False
+  use_tokenizer_vocab_size: False
+  vocab_extra_ids: 0
+  vocab_size: 128256
+
+[rng]:
+  data_parallel_random_init: False
+  inference_rng_tracker: False
+  seed: 1234
+  te_rng_tracker: True
+
+======================================================================
+INFO:megatron.core.num_microbatches_calculator:setting number of microbatches to constant 16
+> initializing torch distributed ...
+[W1228 06:00:57.587821427 ProcessGroupNCCL.cpp:1001] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+> initialized tensor model parallel with size 1
+> initialized pipeline model parallel with size 1
+> setting random seeds to 1234 ...
+> compiling dataset index builder ...
+make: Entering directory '/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/datasets'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/datasets'
+>>> done with dataset index builder. Compilation time: 1.098 seconds
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+time to initialize megatron (seconds): 5.891
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[after megatron is initialized] datetime: 2026-12-28 06:01:02 
+/opt/Megatron-Bridge/src/megatron/bridge/utils/common_utils.py:112: UserWarning: `build_tokenizer` is deprecated and will be removed soon. Please, use `megatron.core.tokenizers.utils.build_tokenizer` instead.
+  warnings.warn(message)
+[after tokenizer is built] datetime: 2026-12-28 06:01:02 
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:216: UserWarning: The fp8 argument in "get_gpt_layer_with_transformer_engine_spec" has been deprecated and will be removed soon. Please update your code accordingly.
+  warnings.warn(
+ > number of parameters on (tensor, gtp_remat, pipeline) model parallel rank (0, 0, 0): 8030261248
+INFO:megatron.core.distributed.distributed_data_parallel:Setting up DistributedDataParallel with config DistributedDataParallelConfig(grad_reduce_in_fp32=False, overlap_grad_reduce=False, overlap_param_gather=False, align_param_gather=False, use_distributed_optimizer=True, num_distributed_optimizer_instances=1, check_for_nan_in_grad=False, check_for_large_grads=False, bucket_size=None, num_buckets=None, pad_buckets_for_high_nccl_busbw=False, reduce_scatter_with_fp32_accumulation=False, param_name_patterns_for_fp32_local_accumulation=[], average_in_collective=True, fp8_param_gather=False, fp4_param_gather=False, reuse_grad_buf_for_mxfp8_param_ag=False, use_megatron_fsdp=False, use_custom_fsdp=False, data_parallel_sharding_strategy='no_shard', gradient_reduce_div_fusion=True, suggested_communication_unit_size=None, keep_fp8_transpose_cache=False, nccl_ub=False, fsdp_double_buffer=False, fsdp_db_use_persist_buf_on_alloc_fail=False, fsdp_all_gather_in_start_param_sync=True, outer_dp_sharding_strategy='no_shard', disable_symmetric_registration=False, fsdp_manual_registration=False, delay_wgrad_compute=None, megatron_fsdp_main_params_dtype=torch.float32, megatron_fsdp_main_grads_dtype=None, megatron_fsdp_grad_comm_dtype=None, megatron_fsdp_use_decoupled_grad=False, megatron_fsdp_cuda_graph_mode=False, megatron_fsdp_enable_fine_grained_param_gather=False, megatron_fsdp_max_pool_double_buffer=False)
+INFO:megatron.core.distributed.param_and_grad_buffer:Number of buckets for gradient all-reduce / reduce-scatter: 1
+Params for bucket 1 (8030261248 elements, 8030261248 padded size, 0 param(s) with extra main_grads):
+	module.output_layer.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.final_layernorm.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.31.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.31.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.31.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.31.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.31.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.31.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.30.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.30.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.30.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.30.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.30.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.30.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.29.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.29.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.29.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.29.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.29.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.29.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.28.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.28.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.28.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.28.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.28.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.28.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.27.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.27.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.27.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.27.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.27.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.27.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.26.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.26.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.26.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.26.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.26.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.26.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.25.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.25.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.25.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.25.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.25.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.25.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.24.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.24.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.24.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.24.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.24.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.24.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.23.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.23.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.23.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.23.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.23.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.23.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.22.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.22.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.22.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.22.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.22.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.22.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.21.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.21.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.21.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.21.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.21.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.21.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.20.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.20.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.20.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.20.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.20.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.20.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.19.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.19.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.19.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.19.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.19.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.19.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.18.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.18.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.18.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.18.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.18.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.18.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.17.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.17.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.17.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.17.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.17.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.17.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.16.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.16.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.16.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.16.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.16.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.16.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.15.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.15.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.15.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.15.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.15.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.15.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.14.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.14.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.14.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.14.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.14.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.14.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.13.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.13.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.13.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.13.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.13.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.13.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.12.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.12.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.12.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.12.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.12.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.12.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.11.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.11.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.11.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.11.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.11.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.11.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.10.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.10.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.10.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.10.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.10.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.10.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.9.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.9.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.9.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.9.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.9.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.9.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.8.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.8.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.8.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.8.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.8.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.8.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.7.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.7.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.7.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.7.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.7.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.7.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.6.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.6.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.6.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.6.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.6.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.6.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.5.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.5.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.5.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.5.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.5.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.5.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.4.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.4.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.4.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.4.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.4.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.4.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.3.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.3.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.3.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.3.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.3.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.3.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.2.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.2.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.2.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.2.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.2.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.2.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.1.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.1.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.1.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.1.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.1.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.1.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.0.mlp.linear_fc2.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.0.mlp.linear_fc1.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.0.mlp.linear_fc1.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.0.self_attention.linear_qkv.weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.0.self_attention.linear_qkv.layer_norm_weight (param.main_grad.dtype=torch.bfloat16)
+	module.decoder.layers.0.self_attention.linear_proj.weight (param.main_grad.dtype=torch.bfloat16)
+	module.embedding.word_embeddings.weight (param.main_grad.dtype=torch.bfloat16)
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.optimizer:Setting up optimizer with config OptimizerConfig(lr=0.0003, min_lr=3e-05, decoupled_lr=None, decoupled_min_lr=None, weight_decay=0.1, apply_wd_to_qk_layernorm=False, fp8_recipe='tensorwise', fp16=False, bf16=True, reuse_grad_buf_for_mxfp8_param_ag=False, params_dtype=torch.bfloat16, use_precision_aware_optimizer=True, store_param_remainders=True, main_grads_dtype=torch.float32, main_params_dtype=torch.float32, exp_avg_dtype=torch.float32, exp_avg_sq_dtype=torch.float32, optimizer='adam', loss_scale=None, initial_loss_scale=4294967296, min_loss_scale=1.0, loss_scale_window=1000, hysteresis=2, adam_beta1=0.9, adam_beta2=0.95, adam_eps=1e-08, decoupled_weight_decay=True, sgd_momentum=0.9, muon_momentum=0.95, muon_split_qkv=True, muon_nesterov=False, muon_scale_mode='spectral', muon_fp32_matmul_prec='medium', muon_coefficient_type='quintic', muon_num_ns_steps=5, muon_tp_mode='blockwise', muon_extra_scale_factor=1.0, muon_scalar_optimizer='adam', lion_beta1=0.95, lion_beta2=0.98, soap_shampoo_beta=0.95, soap_precondition_frequency=1, soap_use_kl_shampoo=True, adaptive_muon_moment2_method='adamuon', adaptive_muon_beta2=0.95, adaptive_muon_eps=1e-08, use_distributed_optimizer=True, use_layer_wise_distributed_optimizer=False, overlap_param_gather=False, overlap_param_gather_with_optimizer_step=False, optimizer_cpu_offload=False, optimizer_offload_fraction=0.0, use_torch_optimizer_for_cpu_offload=False, overlap_cpu_optimizer_d2h_h2d=False, pin_cpu_grads=True, pin_cpu_params=True, clip_grad=1.0, grad_norm_skip_threshold=inf, log_num_zeros_in_grad=False, barrier_with_L1_time=False, timers=<megatron.core.timers.Timers object at 0x7adc5ca72330>, config_logger_dir='', optimizer_cuda_graph=False)
+INFO:megatron.core.distributed.param_and_grad_buffer:Using reduce-scatter for gradient reductions because self.ddp_config.use_distributed_optimizer=True
+INFO:megatron.core.optimizer_param_scheduler:> learning rate decay style: cosine
+[after model, optimizer, and learning rate scheduler are built] datetime: 2026-12-28 06:01:03 
+> building train, validation, and test datasets ...
+ > datasets target sizes (minimum size):
+    train:      192
+    validation: 0
+    test:       0
+> building train, validation, and test datasets for GPT ...
+INFO:megatron.core.datasets.blended_megatron_dataset_builder:Building MockGPTDataset splits with sizes=(192, 0, 0) and config=MockGPTDatasetConfig(dataloader_type='single', num_workers=8, data_sharding=True, pin_memory=True, drop_last=True, persistent_workers=True, trust_remote_code=None, dataloader_save=None, dataloader_load=None, random_seed=1234, sequence_length=8192, blend=None, blend_per_split=None, multiple_validation_sets=None, full_validation=None, split='1,1,1', split_matrix=[(0, 0.3333333333333333), (0.3333333333333333, 0.6666666666666666), (0.6666666666666666, 1.0)], num_dataset_builder_threads=1, path_to_cache=None, mmap_bin_files=True, mock=True, tokenizer=<megatron.core.tokenizers.text.models.default_tokenizer.DefaultTokenizerText object at 0x7adbfc124440>, mid_level_dataset_surplus=0.005, allow_ambiguous_pad_tokens=False, fast_cache_load=False, defer_npy_index_mmap=False, reset_position_ids=False, reset_attention_mask=False, eod_mask_loss=False, create_attention_mask=True, drop_last_partial_validation_sequence=True, add_extra_token_to_sequence=True, object_storage_cache_path=None, data_parallel_size=1, sequence_parallel_size=0, hybrid_context_parallel=False, sequences_per_dataset=None, token_dtype_code=4, context_parallel_size=None, inter_document_masking=False, seq_length=8192, data_path=None, per_dataset_sequences_path=None)
+INFO:megatron.core.datasets.gpt_dataset:Build and save the MockGPTDataset train indices
+INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 8324
+INFO:megatron.core.datasets.gpt_dataset:> total number of epochs: 1
+INFO:megatron.core.datasets.gpt_dataset:Build and save the MockGPTDataset valid indices
+INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 8320
+INFO:megatron.core.datasets.gpt_dataset:> total number of epochs: 1
+INFO:megatron.core.datasets.gpt_dataset:Build and save the MockGPTDataset test indices
+INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 8335
+INFO:megatron.core.datasets.gpt_dataset:> total number of epochs: 1
+> finished creating GPT datasets ...
+[after dataloaders are built] datetime: 2026-12-28 06:01:03 
+done with setup ...
+INFO:megatron.core.timers:(min, max) time across ranks (ms):
+    model-and-optimizer-setup ......................: (1095.91, 1095.91)
+    train/valid/test-data-iterators-setup ..........: (244.87, 244.87)
+Setting rerun_state_machine.current_iteration to 0...
+Starting training loop at iteration 0
+/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:220: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd/input_buffer.cpp:310.)
+  Variable._execution_engine.run_backward(
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+Step Time : 12.72s GPU utilization: 530.3MODEL_TFLOP/s/GPU
+ [2026-12-28 06:01:16] iteration        1/      12 | consumed samples:           16 | elapsed time per iteration (ms): 12722.3 | learning rate: 3.000000E-05 | global batch size:    16 | lm loss: 1.257852E+01 | loss scale: 1.0 | grad norm: 14.423 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Number of dense and embedding parameters in billions: 8.03
+Total number of parameters in billions: 8.03
+Number of dense and embedding parameters in most loaded shard in billions: 8.0305
+Theoretical memory footprints: weight and optimizer=137853.14 MB
+[Rank 0] (after 1 iterations) memory (GB) | mem-allocated-gigabytes: 163.27 | mem-active-gigabytes: 163.27 | mem-inactive-gigabytes: 0.0 | mem-reserved-gigabytes: 163.73 | mem-max-allocated-gigabytes: 163.27 | mem-max-active-gigabytes: 163.27 | mem-max-inactive-gigabytes: 0.0 | mem-max-reserved-gigabytes: 163.73 | mem-alloc-retires: 0 | mem-allocated-count: 893
+Step Time : 6.10s GPU utilization: 1106.4MODEL_TFLOP/s/GPU
+ [2026-12-28 06:01:22] iteration        2/      12 | consumed samples:           32 | elapsed time per iteration (ms): 6097.5 | learning rate: 6.000000E-05 | global batch size:    16 | lm loss: 1.258164E+01 | loss scale: 1.0 | grad norm: 14.149 | number of skipped iterations:   0 | number of nan iterations:   0 |
+Number of dense and embedding parameters in billions: 8.03
+Total number of parameters in billions: 8.03
+Number of dense and embedding parameters in most loaded shard in billions: 8.0305
+Theoretical memory footprints: weight and optimizer=137853.14 MB
+[Rank 0] (after 2 iterations) memory (GB) | mem-allocated-gigabytes: 163.27 | mem-active-gigabytes: 163.27 | mem-inactive-gigabytes: 0.0 | mem-reserved-gigabytes: 173.65 | mem-max-allocated-gigabytes: 172.03 | mem-max-active-gigabytes: 173.08 | mem-max-inactive-gigabytes: 0.0 | mem-max-reserved-gigabytes: 173.65 | mem-alloc-retires: 0 | mem-allocated-count: 893
+Step Time : 6.05s GPU utilization: 1115.0MODEL_TFLOP/s/GPU
+ [2026-12-28 06:01:28] iteration        3/      12 | consumed samples:           48 | elapsed time per iteration (ms): 6050.7 | learning rate: 9.000000E-05 | global batch size:    16 | lm loss: 8.343707E+00 | loss scale: 1.0 | grad norm: 14.102 | number of skipped iterations:   0 | number of nan iterations:   0 |
+INFO:megatron.core.full_cuda_graph:Capture CUDA graph for training!!!
+INFO:megatron.core.full_cuda_graph:CUDA graph capture done for training!!!
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=0 with OutOfMemoryError: CUDA out of memory. Tried to allocate 224.00 MiB. GPU 0 has a total capacity of 178.39 GiB of which 75.88 MiB is free. Including non-PyTorch memory, this process has 178.29 GiB memory in use. Of the allocated memory 175.30 GiB is allocated by PyTorch, with 38.14 GiB allocated in private pools (e.g., CUDA Graphs), and 400.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf). Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 150, in _pretrain
+    train(
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 483, in train
+    ) = wrapped_train_step(
+        ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 939, in train_step
+    update_successful, grad_norm, num_zeros_in_grad = optimizer.step()
+                                                      ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/optimizer.py", line 1862, in step
+    found_inf_flag = self.prepare_grads()
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/optimizer.py", line 1631, in prepare_grads
+    found_inf_flag |= optimizer.prepare_grads()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/optimizer.py", line 751, in prepare_grads
+    self._copy_model_grads_to_main_grads()
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/distrib_optimizer.py", line 2789, in _copy_model_grads_to_main_grads
+    copy_group_grads(self.model_float16_groups, self.shard_fp32_from_float16_groups)
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/distrib_optimizer.py", line 2782, in copy_group_grads
+    shard_main_param.grad = shard_model_grad.float()
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 224.00 MiB. GPU 0 has a total capacity of 178.39 GiB of which 75.88 MiB is free. Including non-PyTorch memory, this process has 178.29 GiB memory in use. Of the allocated memory 175.30 GiB is allocated by PyTorch, with 38.14 GiB allocated in private pools (e.g., CUDA Graphs), and 400.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 186, in <module>
+[rank0]:     main()
+[rank0]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 182, in main
+[rank0]:     _run_training(args, cli_overrides)
+[rank0]:   File "/opt/Megatron-Bridge/scripts/performance/run_script.py", line 175, in _run_training
+[rank0]:     pretrain(config=recipe, forward_step_func=forward_step_func)
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py", line 39, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 105, in pretrain
+[rank0]:     _pretrain(state=state, forward_step_func=forward_step_func, callback_manager=callback_manager)
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 150, in _pretrain
+[rank0]:     train(
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 483, in train
+[rank0]:     ) = wrapped_train_step(
+[rank0]:         ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 939, in train_step
+[rank0]:     update_successful, grad_norm, num_zeros_in_grad = optimizer.step()
+[rank0]:                                                       ^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/optimizer.py", line 1862, in step
+[rank0]:     found_inf_flag = self.prepare_grads()
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/optimizer.py", line 1631, in prepare_grads
+[rank0]:     found_inf_flag |= optimizer.prepare_grads()
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/optimizer.py", line 751, in prepare_grads
+[rank0]:     self._copy_model_grads_to_main_grads()
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/distrib_optimizer.py", line 2789, in _copy_model_grads_to_main_grads
+[rank0]:     copy_group_grads(self.model_float16_groups, self.shard_fp32_from_float16_groups)
+[rank0]:   File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/optimizer/distrib_optimizer.py", line 2782, in copy_group_grads
+[rank0]:     shard_main_param.grad = shard_model_grad.float()
+[rank0]:                             ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 224.00 MiB. GPU 0 has a total capacity of 178.39 GiB of which 75.88 MiB is free. Including non-PyTorch memory, this process has 178.29 GiB memory in use. Of the allocated memory 175.30 GiB is allocated by PyTorch, with 38.14 GiB allocated in private pools (e.g., CUDA Graphs), and 400.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+E1228 06:01:45.377000 4142 torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: 1) local_rank: 0 (pid: 4211) of binary: /opt/venv/bin/python3
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 383, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+run_script.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-28_06:01:45
+  host      : tut-lab-0
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 4211) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

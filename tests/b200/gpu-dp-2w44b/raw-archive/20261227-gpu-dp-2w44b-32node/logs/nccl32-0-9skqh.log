@@ -1,0 +1,41 @@
+RESULT pair bdvgv+ft7gd 8192MiB correct busbw_avg=378.0 runs=379.3,376.9,378.4,378.5,376.7
+PHASE pair node=gpu-dp-2w44b-bdvgv rc=0
+ALGOS pair:
+    106 Algo RING proto SIMPLE
+     11 Algo RING proto LL
+SHARPLOG pair conns=0
+RESULT ring32 32nodes 1024MiB correct busbw_avg=229.3 runs=236.5,207.5,236.6,232.2,233.9
+RESULT ring32 32nodes 8192MiB correct busbw_avg=374.1 runs=373.0,367.9,375.3,377.6,376.8
+PHASE ring32 node=gpu-dp-2w44b-bdvgv rc=0
+ALGOS ring32:
+    128 Algo RING proto LL
+    106 Algo RING proto SIMPLE
+SHARPLOG ring32 conns=0
+[nccl32-0:0:936 - comm.c:428][2026-12-27 22:10:02] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:32 quota: (osts:7 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl32-0:0:936 - comm.c:428][2026-12-27 22:10:02] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:32 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl32-0:0:937 - context.c:711][2026-12-27 22:10:03] INFO job (ID: 17657205972721331593) resource request quota: ( osts:0 user_data_per_ost:0 max_groups:0 max_qps:1 max_group_channels:1, num_trees:1)
+[nccl32-0][Dec 27 22:10:03 766076][GENERAL][1186][error] - unable to open device :mlx5_1
+[nccl32-0][Dec 27 22:10:03 870843][GENERAL][1186][error] - unable to open device :mlx5_2
+[nccl32-0][Dec 27 22:10:03 898858][GENERAL][1186][error] - unable to open device :mlx5_3
+[nccl32-0:0:937 - context.c:916][2026-12-27 22:10:04] INFO sharp_job_id:1    resv_key:0x42 tree_type:LLT tree_idx:0  treeID:0 tree_plane:0 caps:0x66 quota:(osts:7 user_data_per_ost:1024 max_groups:7 max_qps:1 max_group_channels:1)
+[nccl32-0:0:937 - context.c:932][2026-12-27 22:10:04] INFO sharp_job_id:1    tree_type:SAT tree_idx:1  treeID:512 tree_plane:0 caps:0x76
+[nccl32-0:0:937 - comm.c:428][2026-12-27 22:10:04] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:32 quota: (osts:7 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl32-0:0:937 - comm.c:428][2026-12-27 22:10:04] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:32 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl32-0:0:938 - context.c:711][2026-12-27 22:10:05] INFO job (ID: 17657206475092244909) resource request quota: ( osts:0 user_data_per_ost:0 max_groups:0 max_qps:1 max_group_channels:1, num_trees:1)
+[nccl32-0][Dec 27 22:10:05 556015][GENERAL][1192][error] - unable to open device :mlx5_1
+[nccl32-0][Dec 27 22:10:05 650729][GENERAL][1192][error] - unable to open device :mlx5_2
+[nccl32-0][Dec 27 22:10:05 676333][GENERAL][1192][error] - unable to open device :mlx5_3
+[nccl32-0:0:938 - context.c:916][2026-12-27 22:10:06] INFO sharp_job_id:1    resv_key:0x42 tree_type:LLT tree_idx:0  treeID:0 tree_plane:0 caps:0x66 quota:(osts:7 user_data_per_ost:1024 max_groups:7 max_qps:1 max_group_channels:1)
+[nccl32-0:0:938 - context.c:932][2026-12-27 22:10:06] INFO sharp_job_id:1    tree_type:SAT tree_idx:1  treeID:512 tree_plane:0 caps:0x76
+[nccl32-0:0:938 - comm.c:428][2026-12-27 22:10:06] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:32 quota: (osts:7 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl32-0:0:938 - comm.c:428][2026-12-27 22:10:06] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:32 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+RESULT sharp32 32nodes 1024MiB correct busbw_avg=393.5 runs=399.7,391.2,395.7,393.4,387.5
+RESULT sharp32 32nodes 8192MiB correct busbw_avg=535.4 runs=540.4,539.3,537.5,523.5,536.3
+PHASE sharp32 node=gpu-dp-2w44b-bdvgv rc=0
+ALGOS sharp32:
+    212 Algo COLLNET_CHAIN proto SIMPLE
+     12 Algo NVLS proto SIMPLE
+     10 Algo COLLNET_DIRECT proto SIMPLE
+SHARPLOG sharp32 conns=384
+IBWARN 0
+ALLPHASES

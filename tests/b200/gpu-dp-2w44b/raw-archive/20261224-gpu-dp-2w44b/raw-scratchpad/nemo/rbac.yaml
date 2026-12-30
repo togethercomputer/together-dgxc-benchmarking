@@ -1,0 +1,45 @@
+# Namespace and service account the Nemotron workflow runs as. Apply once in the tenant cluster.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nemotron
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: nemotron-runner
+  namespace: nemotron
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: nemotron-runner
+  namespace: nemotron
+rules:
+  - apiGroups: [""]
+    resources: [services, pods, pods/log]
+    verbs: [get, list, watch, create, delete, patch]
+  - apiGroups: [apps]
+    resources: [daemonsets]
+    verbs: [get, list, watch, create, delete, patch]
+  - apiGroups: [batch]
+    resources: [jobs]
+    verbs: [get, list, watch, create, delete, patch]
+  # Argo's executor records step results here
+  - apiGroups: [argoproj.io]
+    resources: [workflowtaskresults]
+    verbs: [create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: nemotron-runner
+  namespace: nemotron
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: nemotron-runner
+subjects:
+  - kind: ServiceAccount
+    name: nemotron-runner
+    namespace: nemotron

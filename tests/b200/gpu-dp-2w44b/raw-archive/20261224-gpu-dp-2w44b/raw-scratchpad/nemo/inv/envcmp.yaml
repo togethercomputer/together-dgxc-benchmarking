@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: envcmp, namespace: nemotron}
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 600
+  containers:
+  - name: c
+    image: nvcr.io/nvidia/nemo:26.04.01
+    imagePullPolicy: IfNotPresent
+    command: ["bash","-c"]
+    args:
+    - |
+      cd /opt/Megatron-Bridge/scripts/performance
+      sed -n 200,420p perf_plugins.py
+      echo "#### executors 30-60"
+      sed -n 30,60p utils/executors.py

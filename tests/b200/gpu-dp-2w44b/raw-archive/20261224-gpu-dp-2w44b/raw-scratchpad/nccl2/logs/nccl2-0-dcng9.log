@@ -1,0 +1,127 @@
+RESULT pair 8hppn+9s8ts 8192MiB correct busbw_avg=328.7 runs=327.2,328.6,329.2,329.3,329.0
+PHASE pair node=gpu-dp-2w44b-9s8ts rc=0
+ALGOS pair:
+    106 Algo RING proto SIMPLE
+     11 Algo RING proto LL
+SHARPLOG pair conns=0
+      8 Rank N: N CollNet devices
+      8 NET/Plugin: Loaded collnet plugin SPCX (vN)
+      8 NET/IB : Using [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [RO]; OOB ethN:N.N.N.N<N>
+      8 N coll channels, N collnet channels, N nvls channels, N pNp channels, N pNp channels per peer
+      1 Local CollNet device counts across ranks: min N max N
+      1   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+RESULT ring8 8nodes 1024MiB correct busbw_avg=281.3 runs=281.2,281.2,281.2,281.4,281.4
+RESULT ring8 8nodes 8192MiB correct busbw_avg=312.2 runs=312.1,312.3,312.5,311.8,312.2
+PHASE ring8 node=gpu-dp-2w44b-9s8ts rc=0
+ALGOS ring8:
+    212 Algo RING proto SIMPLE
+     22 Algo RING proto LL
+SHARPLOG ring8 conns=0
+      8 Rank N: N CollNet devices
+      8 NET/Plugin: Loaded collnet plugin SPCX (vN)
+      8 NET/IB : Using [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [RO]; OOB ethN:N.N.N.N<N>
+      8 N coll channels, N collnet channels, N nvls channels, N pNp channels, N pNp channels per peer
+      1 Local CollNet device counts across ranks: min N max N
+      1   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-0.nccl2.nccl-test.svc.cluster.local
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 953) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-0.nccl2.nccl-test.svc.cluster.local
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 954) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-0.nccl2.nccl-test.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 947) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-0.nccl2.nccl-test.svc.cluster.local
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 952) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-0.nccl2.nccl-test.svc.cluster.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 948) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+PHASE nvls8 node=gpu-dp-2w44b-9s8ts rc=1
+ALGOS nvls8:
+SHARPLOG nvls8 conns=0
+      8 Rank N: N CollNet devices
+      8 NET/Plugin: Loaded collnet plugin SPCX (vN)
+      8 NET/IB : Using [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [RO]; OOB ethN:N.N.N.N<N>
+      8 N coll channels, N collnet channels, N nvls channels, N pNp channels, N pNp channels per peer
+      1 Local CollNet device counts across ranks: min N max N
+      1   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+[nccl2-0][Dec 24 03:24:00 398132][GENERAL][1512][error] - unable to open device :mlx5_2
+[nccl2-0][Dec 24 03:24:00 428574][GENERAL][1512][error] - unable to open device :mlx5_3
+[nccl2-0:0:1264 - context.c:916][2026-12-24 03:24:01] INFO sharp_job_id:1    resv_key:0x42 tree_type:LLT tree_idx:0  treeID:0 tree_plane:0 caps:0x66 quota:(osts:11 user_data_per_ost:1024 max_groups:11 max_qps:1 max_group_channels:1)
+[nccl2-0:0:1264 - context.c:932][2026-12-24 03:24:01] INFO sharp_job_id:1    tree_type:SAT tree_idx:1  treeID:512 tree_plane:0 caps:0x76
+[nccl2-0:0:1264 - comm.c:428][2026-12-24 03:24:01] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:8 quota: (osts:8 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1264 - comm.c:428][2026-12-24 03:24:01] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:8 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1265 - context.c:711][2026-12-24 03:24:01] INFO job (ID: 17657065846894402209) resource request quota: ( osts:0 user_data_per_ost:0 max_groups:0 max_qps:1 max_group_channels:1, num_trees:1)
+[nccl2-0][Dec 24 03:24:01 629943][GENERAL][1510][error] - unable to open device :mlx5_1
+[nccl2-0][Dec 24 03:24:01 731255][GENERAL][1510][error] - unable to open device :mlx5_2
+[nccl2-0][Dec 24 03:24:01 758971][GENERAL][1510][error] - unable to open device :mlx5_3
+[nccl2-0:0:1265 - context.c:916][2026-12-24 03:24:02] INFO sharp_job_id:1    resv_key:0x42 tree_type:LLT tree_idx:0  treeID:0 tree_plane:0 caps:0x66 quota:(osts:11 user_data_per_ost:1024 max_groups:11 max_qps:1 max_group_channels:1)
+[nccl2-0:0:1265 - context.c:932][2026-12-24 03:24:02] INFO sharp_job_id:1    tree_type:SAT tree_idx:1  treeID:512 tree_plane:0 caps:0x76
+[nccl2-0:0:1265 - comm.c:428][2026-12-24 03:24:02] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:8 quota: (osts:8 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1265 - comm.c:428][2026-12-24 03:24:02] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:8 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1266 - context.c:711][2026-12-24 03:24:02] INFO job (ID: 17657058828612886723) resource request quota: ( osts:0 user_data_per_ost:0 max_groups:0 max_qps:1 max_group_channels:1, num_trees:1)
+[nccl2-0][Dec 24 03:24:02 894047][GENERAL][1514][error] - unable to open device :mlx5_1
+[nccl2-0][Dec 24 03:24:02 994074][GENERAL][1514][error] - unable to open device :mlx5_2
+[nccl2-0][Dec 24 03:24:03 022306][GENERAL][1514][error] - unable to open device :mlx5_3
+[nccl2-0:0:1266 - context.c:916][2026-12-24 03:24:03] INFO sharp_job_id:1    resv_key:0x42 tree_type:LLT tree_idx:0  treeID:0 tree_plane:0 caps:0x66 quota:(osts:11 user_data_per_ost:1024 max_groups:11 max_qps:1 max_group_channels:1)
+[nccl2-0:0:1266 - context.c:932][2026-12-24 03:24:03] INFO sharp_job_id:1    tree_type:SAT tree_idx:1  treeID:512 tree_plane:0 caps:0x76
+[nccl2-0:0:1266 - comm.c:428][2026-12-24 03:24:03] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:8 quota: (osts:8 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1266 - comm.c:428][2026-12-24 03:24:03] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:8 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1267 - context.c:711][2026-12-24 03:24:04] INFO job (ID: 17657058807043724145) resource request quota: ( osts:0 user_data_per_ost:0 max_groups:0 max_qps:1 max_group_channels:1, num_trees:1)
+[nccl2-0][Dec 24 03:24:04 155827][GENERAL][1520][error] - unable to open device :mlx5_1
+[nccl2-0][Dec 24 03:24:04 251735][GENERAL][1520][error] - unable to open device :mlx5_2
+[nccl2-0][Dec 24 03:24:04 279822][GENERAL][1520][error] - unable to open device :mlx5_3
+[nccl2-0:0:1267 - context.c:916][2026-12-24 03:24:04] INFO sharp_job_id:1    resv_key:0x42 tree_type:LLT tree_idx:0  treeID:0 tree_plane:0 caps:0x66 quota:(osts:11 user_data_per_ost:1024 max_groups:11 max_qps:1 max_group_channels:1)
+[nccl2-0:0:1267 - context.c:932][2026-12-24 03:24:04] INFO sharp_job_id:1    tree_type:SAT tree_idx:1  treeID:512 tree_plane:0 caps:0x76
+[nccl2-0:0:1267 - comm.c:428][2026-12-24 03:24:05] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:8 quota: (osts:8 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1267 - comm.c:428][2026-12-24 03:24:05] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:8 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1268 - context.c:711][2026-12-24 03:24:05] INFO job (ID: 17657058938095481952) resource request quota: ( osts:0 user_data_per_ost:0 max_groups:0 max_qps:1 max_group_channels:1, num_trees:1)
+[nccl2-0][Dec 24 03:24:05 448816][GENERAL][1516][error] - unable to open device :mlx5_1
+[nccl2-0][Dec 24 03:24:05 543107][GENERAL][1516][error] - unable to open device :mlx5_2
+[nccl2-0][Dec 24 03:24:05 568737][GENERAL][1516][error] - unable to open device :mlx5_3
+[nccl2-0:0:1268 - context.c:916][2026-12-24 03:24:06] INFO sharp_job_id:1    resv_key:0x42 tree_type:LLT tree_idx:0  treeID:0 tree_plane:0 caps:0x66 quota:(osts:11 user_data_per_ost:1024 max_groups:11 max_qps:1 max_group_channels:1)
+[nccl2-0:0:1268 - context.c:932][2026-12-24 03:24:06] INFO sharp_job_id:1    tree_type:SAT tree_idx:1  treeID:512 tree_plane:0 caps:0x76
+[nccl2-0:0:1268 - comm.c:428][2026-12-24 03:24:06] INFO [group#:0] job_id:1 group id:0 tree idx:0 tree_type:LLT rail_idx:0 group size:8 quota: (osts:8 user_data_per_ost:1024) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+[nccl2-0:0:1268 - comm.c:428][2026-12-24 03:24:06] INFO [group#:1] job_id:1 group id:0 tree idx:1 tree_type:SAT rail_idx:0 group size:8 quota: (osts:64 user_data_per_ost:0) mgid: (subnet prefix:0x0 interface id:0x0) mlid:0
+RESULT sharp8 8nodes 1024MiB correct busbw_avg=398.7 runs=399.0,398.3,399.3,398.8,398.1
+RESULT sharp8 8nodes 8192MiB correct busbw_avg=545.0 runs=545.6,546.3,541.9,548.2,543.2
+PHASE sharp8 node=gpu-dp-2w44b-9s8ts rc=0
+ALGOS sharp8:
+    212 Algo COLLNET_CHAIN proto SIMPLE
+     12 Algo NVLS proto SIMPLE
+     10 Algo COLLNET_DIRECT proto SIMPLE
+SHARPLOG sharp8 conns=384
+   1696 Best tuning, algorithm, COLLNET_CHAIN, protocol, SIMPLE
+    212 AllReduce: N Bytes -> Algo COLLNET_CHAIN proto SIMPLE channel{Lo..Hi}={N..N}
+     80 Best tuning, algorithm, COLLNET_DIRECT, protocol, SIMPLE
+     10 AllReduce: N Bytes -> Algo COLLNET_DIRECT proto SIMPLE channel{Lo..Hi}={N..N}
+      8 rank N Connected CollNet
+      8 SHARP rank N/N initialized on mlxN_N:N
+ALLPHASES

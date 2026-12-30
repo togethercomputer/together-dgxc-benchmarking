@@ -1,0 +1,28 @@
+# A long-running "workbench" pod: one whole node (8 GPUs), the NeMo image, sleeping.
+# You enter it with kubectl exec and run training by hand (Method A).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: tut-lab-0
+  namespace: nemotron
+  labels: {app: tut-lab}
+spec:
+  restartPolicy: Never
+  nodeSelector: {nvidia.com/gpu.present: "true"}
+  tolerations: [{operator: Exists}]
+  containers:
+  - name: lab
+    image: nvcr.io/nvidia/nemo:26.08.01
+    command: [sleep, infinity]
+    env:
+    - name: HF_TOKEN
+      valueFrom: {secretKeyRef: {name: hf-token, key: token}}
+    securityContext:
+      capabilities: {add: [IPC_LOCK, SYS_RESOURCE]}
+    resources:
+      limits: {nvidia.com/gpu: 8, rdma/infiniband: 1}
+    volumeMounts:
+    - {name: shm, mountPath: /dev/shm}
+  volumes:
+  - name: shm
+    emptyDir: {medium: Memory, sizeLimit: 256Gi}

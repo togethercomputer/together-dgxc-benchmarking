@@ -1,0 +1,59 @@
+== files
+README.md
+argument_builder.py
+argument_parser.py
+bootstrap.py
+dump_perf_configs.py
+perf_plugins.py
+resiliency_plugins.py
+rubin_launch_interactive.sh
+run_recipe.py
+run_script.py
+setup_experiment.py
+utils
+== find_perf_recipe
+scripts/performance/utils/utils.py:511:def find_perf_recipe(recipe_name: str) -> Callable | None:
+scripts/performance/utils/utils.py-512-    """Find a flat perf recipe function by exported function name."""
+scripts/performance/utils/utils.py-513-    for module_name in perf_recipe_family_modules():
+scripts/performance/utils/utils.py-514-        recipe_fn = getattr(importlib.import_module(module_name), recipe_name, None)
+scripts/performance/utils/utils.py-515-        if callable(recipe_fn):
+scripts/performance/utils/utils.py-516-            return recipe_fn
+scripts/performance/utils/utils.py-517-    return None
+scripts/performance/utils/utils.py-518-
+scripts/performance/utils/utils.py-519-
+scripts/performance/utils/utils.py-520-@functools.lru_cache(maxsize=1)
+scripts/performance/utils/utils.py-521-def flat_perf_recipe_names() -> tuple[str, ...]:
+scripts/performance/utils/utils.py-522-    """Return flat perf recipe names without importing recipe family modules."""
+scripts/performance/utils/utils.py-523-    names = set()
+scripts/performance/utils/utils.py-524-    if _PERF_RECIPES_ROOT.exists():
+scripts/performance/utils/utils.py-525-        for path in _PERF_RECIPES_ROOT.rglob("*.py"):
+scripts/performance/utils/utils.py-526-            names.update(_PERF_RECIPE_DEF_PATTERN.findall(path.read_text()))
+scripts/performance/utils/utils.py-527-    return tuple(sorted(names))
+scripts/performance/utils/utils.py-528-
+scripts/performance/utils/utils.py-529-
+scripts/performance/utils/utils.py-530-def get_perf_recipe_by_name(
+scripts/performance/utils/utils.py-531-    model_recipe_name: str,
+scripts/performance/utils/utils.py-532-    task: str,
+scripts/performance/utils/utils.py-533-    num_gpus: int,
+scripts/performance/utils/utils.py-534-    gpu: str,
+scripts/performance/utils/utils.py-535-    precision: str,
+scripts/performance/utils/utils.py-536-    config_variant: str | None = None,
+scripts/performance/utils/utils.py-537-):
+scripts/performance/utils/utils.py-538-    """Load an environment-finalized recipe from ``megatron.bridge.perf_recipes``."""
+scripts/performance/utils/utils.py-539-    name = _recipe_function_name(
+scripts/performance/utils/utils.py-540-        model_recipe_name=model_recipe_name,
+scripts/performance/utils/utils.py-541-        task=task,
+scripts/performance/utils/utils.py-542-        num_gpus=num_gpus,
+scripts/performance/utils/utils.py-543-        gpu=gpu,
+scripts/performance/utils/utils.py-544-        precision=precision,
+scripts/performance/utils/utils.py-545-        config_variant=config_variant,
+scripts/performance/utils/utils.py-546-    )
+scripts/performance/utils/utils.py-547-    recipe_fn = find_perf_recipe(name)
+scripts/performance/utils/utils.py-548-    if recipe_fn is None:
+scripts/performance/utils/utils.py-549-        searched_modules = ", ".join(perf_recipe_family_modules()) or "none"
+scripts/performance/utils/utils.py-550-        raise PerfRecipeNotFoundError(f"No perf recipe {name!r} found in perf recipe packages: {searched_modules}.")
+scripts/performance/utils/utils.py-551-    return recipe_fn()
+== args
+"--lr" "--min_lr" "--warmup_iters" "--pretrained_checkpoint" "--save_dir" "--load_dir" "--save_interval" "--most_recent_k" "--dataset_paths" "--dataset_root" "--index_mapping_dir" "--dataset_name" "--packed_sequence" "--head_only" "--vocab_size" "--save_config_filepath" "--max_outlier_ratio" 
+== llama3_8b base
+== seq_length in llama base

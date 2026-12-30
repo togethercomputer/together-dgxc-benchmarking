@@ -1,0 +1,300 @@
+    output_tensor, input_tensor_grad = forward_backward_helper_wrapper(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1501, in forward_backward_helper_wrapper
+    backward_input_tensor_grad = backward_step_helper(b_virtual_microbatch_id)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1440, in backward_step_helper
+    input_tensor_grad = backward_step(input_tensor, output_tensor, output_tensor_grad, config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 572, in backward_step
+    custom_backward(output_tensor[0], output_tensor_grad[0])
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 220, in custom_backward
+    Variable._execution_engine.run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 325, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 187, in backward
+    tmp = swiglu_back(grad_output, input)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1095, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 54, in swiglu_back
+    @jit_fuser
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1353, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1273, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1128, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<runtime_wrapper_orchestration>", line 8, in _runtime_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2796, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/output_code.py", line 756, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/3d/c3ddilxo5bnzwp6d3pcrqifxvppohrfilmro7uk3rhgvvux2cvx2.py", line 159, in call
+    buf0 = empty_strided_cuda((8192, 26624), (26624, 1), torch.bfloat16)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 4 has a total capacity of 178.39 GiB of which 407.81 MiB is free. Including non-PyTorch memory, this process has 177.97 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.69 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+l405-fp8cs-retry-qllld-train-3:428:3066 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3066 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3066 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3066 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:2868 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:2868 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3067 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3067 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3067 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3067 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:2756 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:2756 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=26 with OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 2 has a total capacity of 178.39 GiB of which 387.81 MiB is free. Including non-PyTorch memory, this process has 177.99 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.71 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf). Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 150, in _pretrain
+    train(
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 483, in train
+    ) = wrapped_train_step(
+        ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/train.py", line 915, in train_step
+    losses_reduced = forward_backward_func(
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1863, in forward_backward_pipelining_with_interleaving
+    output_tensor, input_tensor_grad = forward_backward_helper_wrapper(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1501, in forward_backward_helper_wrapper
+    backward_input_tensor_grad = backward_step_helper(b_virtual_microbatch_id)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 1440, in backward_step_helper
+    input_tensor_grad = backward_step(input_tensor, output_tensor, output_tensor_grad, config)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 572, in backward_step
+    custom_backward(output_tensor[0], output_tensor_grad[0])
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/pipeline_parallel/schedules.py", line 220, in custom_backward
+    Variable._execution_engine.run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 325, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py", line 2808, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 187, in backward
+    tmp = swiglu_back(grad_output, input)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1095, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/fusions/fused_bias_swiglu.py", line 54, in swiglu_back
+    @jit_fuser
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 1353, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1273, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1128, in runtime_wrapper
+    result = _codegen_runtime_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<runtime_wrapper_orchestration>", line 8, in _runtime_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2796, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/output_code.py", line 756, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/4x/c4xr7ebynpp52no24kow5iqivjyemasxapn3mrcwmsvqfy4n7xjc.py", line 159, in call
+    buf0 = empty_strided_cuda((8192, 26624), (26624, 1), torch.bfloat16)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 416.00 MiB. GPU 2 has a total capacity of 178.39 GiB of which 387.81 MiB is free. Including non-PyTorch memory, this process has 177.99 GiB memory in use. Of the allocated memory 165.29 GiB is allocated by PyTorch, and 1.71 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+l405-fp8cs-retry-qllld-train-3:422:3072 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3072 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3072 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3072 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:2887 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:2887 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3073 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3073 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3073 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:2762 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:2762 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3073 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3067 [4] NCCL INFO Deregistering plugin entry for commId: 13649480581561592239
+l405-fp8cs-retry-qllld-train-3:428:3066 [4] NCCL INFO Deregistering plugin entry for commId: 16088409893779590473
+l405-fp8cs-retry-qllld-train-3:428:3074 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3074 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3074 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3074 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:2825 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:2825 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3073 [2] NCCL INFO Deregistering plugin entry for commId: 8718433989318721470
+l405-fp8cs-retry-qllld-train-3:422:3072 [2] NCCL INFO Deregistering plugin entry for commId: 13034834863579727488
+l405-fp8cs-retry-qllld-train-3:422:3075 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3075 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3075 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3075 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:2815 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:2815 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3074 [4] NCCL INFO Deregistering plugin entry for commId: 17463110421143764708
+l405-fp8cs-retry-qllld-train-3:428:3076 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3076 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3076 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3076 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3047 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3047 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3075 [2] NCCL INFO Deregistering plugin entry for commId: 6799254388930241830
+l405-fp8cs-retry-qllld-train-3:422:3077 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3077 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3077 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3077 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3042 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3042 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3076 [4] NCCL INFO Deregistering plugin entry for commId: 12649329129603001592
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:2994 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:2994 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3081 [4] NCCL INFO Deregistering plugin entry for commId: 8667446236311540560
+l405-fp8cs-retry-qllld-train-3:428:3082 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3082 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3082 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3082 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:2284 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:2284 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3077 [2] NCCL INFO Deregistering plugin entry for commId: 16919385430280905048
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:2990 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:2990 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3086 [2] NCCL INFO Deregistering plugin entry for commId: 17713959574128162209
+l405-fp8cs-retry-qllld-train-3:422:3087 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3087 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3087 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3087 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:2276 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:2276 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3082 [4] NCCL INFO Deregistering plugin entry for commId: 9565114292627019934
+l405-fp8cs-retry-qllld-train-3:428:3088 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3088 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3088 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3088 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:2294 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:2294 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3087 [2] NCCL INFO Deregistering plugin entry for commId: 7920005676343469082
+l405-fp8cs-retry-qllld-train-3:422:3089 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3089 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3089 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3089 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:2301 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:2301 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3089 [2] NCCL INFO Deregistering plugin entry for commId: 5132217856623164163
+l405-fp8cs-retry-qllld-train-3:422:3090 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3090 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3090 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3090 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3023 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3023 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3088 [4] NCCL INFO Deregistering plugin entry for commId: 5132217856623164163
+l405-fp8cs-retry-qllld-train-3:428:3091 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3091 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3091 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3091 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3020 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3020 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3090 [2] NCCL INFO Deregistering plugin entry for commId: 8115837448194229826
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:422:3099 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:422:1819 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:422:1819 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3091 [4] NCCL INFO Deregistering plugin entry for commId: 8115837448194229826
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+l405-fp8cs-retry-qllld-train-3:428:3107 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+l405-fp8cs-retry-qllld-train-3:428:1813 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+l405-fp8cs-retry-qllld-train-3:428:1813 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [1] Allgather: SM 1 [0]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [2] Allgather: SM 0 [0]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [3] Allgather: SM 0 [0]: expecting 12353 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [3] Allgather: SM 1 [2]: expecting 12369 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [1] Allgather: SM 1 [2]: expecting 12369 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_ag:731] [0] Allgather: SM 0 [2]: expecting 12369 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 2 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 3 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 0 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 1 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 7 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 6 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 5 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [2] Reduce-scatter: SM 4 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 2 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 3 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 1 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 0 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 7 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 6 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 4 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 5 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 6 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 7 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 4 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 5 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 0 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 1 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 2 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 3 [0]: expecting 12354 got 12352
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 2 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 3 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 6 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 0 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 1 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 4 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 5 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [3] Reduce-scatter: SM 7 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 2 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 3 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 4 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 5 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 0 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 1 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 7 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [0] Reduce-scatter: SM 6 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 6 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 7 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 4 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 5 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 1 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 0 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 2 [2]: expecting 12370 got 12368
+[userbuffers.cu:userbuffers_fp16_sum_inplace_gpu_mc_rs:523] [1] Reduce-scatter: SM 3 [2]: expecting 12370 got 12368

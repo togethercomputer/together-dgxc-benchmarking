@@ -1,0 +1,57 @@
+# Headless Service: gives pod 0 a stable DNS name, tut-l8b-weak-16n-0.tut-l8b-weak-16n, used as MASTER_ADDR.
+apiVersion: v1
+kind: Service
+metadata: {name: tut-l8b-weak-16n, namespace: nemotron}
+spec:
+  clusterIP: None
+  selector: {batch.kubernetes.io/job-name: tut-l8b-weak-16n}
+  ports: [{name: rdzv, port: 29500}]
+---
+# Indexed Job: NODES pods, each gets JOB_COMPLETION_INDEX = 0..NODES-1 (= node rank).
+apiVersion: batch/v1
+kind: Job
+metadata: {name: tut-l8b-weak-16n, namespace: nemotron}
+spec:
+  completionMode: Indexed
+  completions: 16
+  parallelism: 16
+  backoffLimit: 0                 # one failure fails the whole job: no half-started training
+  activeDeadlineSeconds: 3600     # hard stop after 1 hour
+  template:
+    spec:
+      subdomain: tut-l8b-weak-16n            # pod DNS: <job>-<index>.<service>
+      restartPolicy: Never
+      nodeSelector: {nvidia.com/gpu.present: "true"}
+      tolerations: [{operator: Exists}]
+      affinity:
+        podAntiAffinity:          # at most one pod per node
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector: {matchLabels: {batch.kubernetes.io/job-name: tut-l8b-weak-16n}}
+            topologyKey: kubernetes.io/hostname
+      containers:
+      - name: train
+        image: nvcr.io/nvidia/nemo:26.08.01
+        command: [bash, -c]
+        args:
+        - |
+          set -euo pipefail
+          echo "node $JOB_COMPLETION_INDEX of 16"
+          mkdir -p /workspace/tut && cp /scripts/* /workspace/tut/ && chmod +x /workspace/tut/*.sh
+          exec /workspace/tut/run.sh --nodes 16 --gpus-per-node 8 \
+            --node-rank $JOB_COMPLETION_INDEX --master-addr tut-l8b-weak-16n-0.tut-l8b-weak-16n \
+            --steps ${STEPS:-30} model.recompute_granularity=full model.recompute_method=uniform model.recompute_num_layers=1 model.recompute_modules=null
+        env:
+        - name: HF_TOKEN
+          valueFrom: {secretKeyRef: {name: hf-token, key: token}}
+        securityContext:
+          capabilities: {add: [IPC_LOCK, SYS_RESOURCE]}   # RDMA needs locked memory
+        resources:
+          limits: {nvidia.com/gpu: 8, rdma/infiniband: 1}
+        volumeMounts:
+        - {name: shm, mountPath: /dev/shm}
+        - {name: scripts, mountPath: /scripts, readOnly: true}
+      volumes:
+      - name: shm
+        emptyDir: {medium: Memory, sizeLimit: 256Gi}
+      - name: scripts
+        configMap: {name: tut-scripts}

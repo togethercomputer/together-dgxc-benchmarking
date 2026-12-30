@@ -1,0 +1,300 @@
+#4 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#5 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#6 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#7 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#8 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#9 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#10 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#11 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#12 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+[rank173]:[E1228 01:33:43.474056743 ProcessGroupNCCL.cpp:757] [Rank 173] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=111, OpType=ALLREDUCE, NumelIn=3, NumelOut=3, Timeout(ms)=600000) ran for 600067 milliseconds before timing out.
+[rank173]:[E1228 01:33:43.474112367 ProcessGroupNCCL.cpp:2395] [PG ID 0 PG GUID 0(default_pg) Rank 173]  failure detected by watchdog at work sequence id: 111 PG status: last enqueued work: 111, last completed work: 110
+[rank172]:[E1228 01:33:43.474199337 ProcessGroupNCCL.cpp:757] [Rank 172] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=111, OpType=ALLREDUCE, NumelIn=3, NumelOut=3, Timeout(ms)=600000) ran for 600067 milliseconds before timing out.
+[rank172]:[E1228 01:33:43.474251657 ProcessGroupNCCL.cpp:2395] [PG ID 0 PG GUID 0(default_pg) Rank 172]  failure detected by watchdog at work sequence id: 111 PG status: last enqueued work: 111, last completed work: 110
+[rank173]:[E1228 01:33:43.474336511 ProcessGroupNCCL.cpp:801] Stack trace of the failed collective: 
+#0 all_reduce from /usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py:3232
+#1 wrapper from /usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83
+#2 check_moe_overflow from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/paged_stash.py:1084
+#3 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/paged_stash.py:1196
+#4 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#5 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#6 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#7 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#8 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#9 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#10 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#11 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#12 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+[rank172]:[E1228 01:33:43.474427910 ProcessGroupNCCL.cpp:801] Stack trace of the failed collective: 
+#0 all_reduce from /usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py:3232
+#1 wrapper from /usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83
+#2 check_moe_overflow from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/paged_stash.py:1084
+#3 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/paged_stash.py:1196
+#4 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#5 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#6 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#7 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#8 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#9 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#10 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#11 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#12 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+[rank171]:[E1228 01:33:43.505449801 ProcessGroupNCCL.cpp:757] [Rank 171] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=111, OpType=ALLREDUCE, NumelIn=3, NumelOut=3, Timeout(ms)=600000) ran for 600098 milliseconds before timing out.
+[rank171]:[E1228 01:33:43.505522279 ProcessGroupNCCL.cpp:2395] [PG ID 0 PG GUID 0(default_pg) Rank 171]  failure detected by watchdog at work sequence id: 111 PG status: last enqueued work: 111, last completed work: 110
+[rank171]:[E1228 01:33:43.505716109 ProcessGroupNCCL.cpp:801] Stack trace of the failed collective: 
+#0 all_reduce from /usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py:3232
+#1 wrapper from /usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83
+#2 check_moe_overflow from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/paged_stash.py:1084
+#3 __call__ from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/transformer/moe/paged_stash.py:1196
+#4 train_step from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:915
+#5 wrapper from /opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/utils.py:2808
+#6 train from /opt/Megatron-Bridge/src/megatron/bridge/training/train.py:483
+#7 _pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:150
+#8 pretrain from /opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py:105
+#9 wrapper from /opt/Megatron-Bridge/src/megatron/bridge/utils/decorators.py:39
+#10 _run_training from /opt/Megatron-Bridge/scripts/performance/run_script.py:175
+#11 main from /opt/Megatron-Bridge/scripts/performance/run_script.py:182
+#12 <module> from /opt/Megatron-Bridge/scripts/performance/run_script.py:186
+
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:436:1695 [6] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:436:1815 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:436:1815 [6] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:420:1808 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:420:1808 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:420:1707 [0] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:422:1803 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:422:1803 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:420:1808 [0] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:420:1808 [0] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:421:1711 [1] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:421:1805 [1] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:421:1805 [1] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:436:1815 [6] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:436:1815 [6] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:440:1699 [7] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:440:1801 [7] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:440:1801 [7] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:428:1807 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:428:1807 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:433:1719 [5] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:433:1812 [5] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:433:1812 [5] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:428:1715 [4] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:428:1807 [4] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:428:1807 [4] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:422:1803 [2] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:422:1803 [2] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO misc/socket.cc:51 (socketProgress) -> 3
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO misc/socket.cc:68 (socketWait) -> 3
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO misc/socket.cc:632 (ncclSocketSend) -> 3
+q235-fp8mx-6484r-train-21:424:1811 [3] NCCL INFO ncclOsSocketProgressOpt: abort called
+q235-fp8mx-6484r-train-21:424:1811 [3] NCCL INFO misc/socket.cc:707 (ncclSocketTryRecv) -> 3
+q235-fp8mx-6484r-train-21:424:1691 [3] NCCL INFO Deregistering plugin entry for commId: 1946883795820599811
+[rank171]:[E1228 01:34:47.827848954 ProcessGroupNCCL.cpp:818] [Rank 171] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank171]:[E1228 01:34:47.827868844 ProcessGroupNCCL.cpp:832] [Rank 171] To avoid data inconsistency, we are taking the entire process down.
+[rank171]:[E1228 01:34:47.828756003 ProcessGroupNCCL.cpp:2197] [PG ID 0 PG GUID 0(default_pg) Rank 171] Process group watchdog thread terminated with exception: [Rank 171] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=111, OpType=ALLREDUCE, NumelIn=3, NumelOut=3, Timeout(ms)=600000) ran for 600098 milliseconds before timing out.
+Exception raised from checkTimeout at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:760 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x724d89cf5a48 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x30a (0x724d5828547a in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x19bd (0x724d5829201d in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0x14f (0x724d582948af in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x724d8c02cdb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9caa4 (0x724d9e0bbaa4 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129c6c (0x724d9e148c6c in /lib/x86_64-linux-gnu/libc.so.6)
+
+terminate called after throwing an instance of 'c10::DistBackendError'
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 171] Process group watchdog thread terminated with exception: [Rank 171] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=111, OpType=ALLREDUCE, NumelIn=3, NumelOut=3, Timeout(ms)=600000) ran for 600098 milliseconds before timing out.
+Exception raised from checkTimeout at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:760 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x724d89cf5a48 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x30a (0x724d5828547a in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x19bd (0x724d5829201d in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0x14f (0x724d582948af in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x724d8c02cdb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9caa4 (0x724d9e0bbaa4 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129c6c (0x724d9e148c6c in /lib/x86_64-linux-gnu/libc.so.6)
+
+Exception raised from run at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2203 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x724d89cf5a48 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x9b9fe2 (0x724d579b0fe2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0xecdb4 (0x724d8c02cdb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #3: <unknown function> + 0x9caa4 (0x724d9e0bbaa4 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #4: <unknown function> + 0x129c6c (0x724d9e148c6c in /lib/x86_64-linux-gnu/libc.so.6)
+
+q235-fp8mx-6484r-train-21:422:1704 [2] NCCL INFO Deregistering plugin entry for commId: 1946883795820599811
+[rank170]:[E1228 01:34:47.894779075 ProcessGroupNCCL.cpp:818] [Rank 170] Some NCCL operations have failed or timed out. Due to the asynchronous nature of CUDA kernels, subsequent GPU operations might run on corrupted/incomplete data.
+[rank170]:[E1228 01:34:47.894791848 ProcessGroupNCCL.cpp:832] [Rank 170] To avoid data inconsistency, we are taking the entire process down.
+[rank170]:[E1228 01:34:47.895646417 ProcessGroupNCCL.cpp:2197] [PG ID 0 PG GUID 0(default_pg) Rank 170] Process group watchdog thread terminated with exception: [Rank 170] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=111, OpType=ALLREDUCE, NumelIn=3, NumelOut=3, Timeout(ms)=600000) ran for 600034 milliseconds before timing out.
+Exception raised from checkTimeout at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:760 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x7630c07f9a48 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x30a (0x76309028547a in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x19bd (0x76309029201d in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0x14f (0x7630902948af in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7630c2a2cdb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9caa4 (0x7630d4b8daa4 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129c6c (0x7630d4c1ac6c in /lib/x86_64-linux-gnu/libc.so.6)
+
+terminate called after throwing an instance of 'c10::DistBackendError'
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 170] Process group watchdog thread terminated with exception: [Rank 170] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=111, OpType=ALLREDUCE, NumelIn=3, NumelOut=3, Timeout(ms)=600000) ran for 600034 milliseconds before timing out.
+Exception raised from checkTimeout at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:760 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x7630c07f9a48 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: c10d::ProcessGroupNCCL::WorkNCCL::checkTimeout(std::optional<std::chrono::duration<long, std::ratio<1l, 1000l> > >) + 0x30a (0x76309028547a in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #2: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x19bd (0x76309029201d in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::run() + 0x14f (0x7630902948af in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7630c2a2cdb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9caa4 (0x7630d4b8daa4 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129c6c (0x7630d4c1ac6c in /lib/x86_64-linux-gnu/libc.so.6)
+
+Exception raised from run at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2203 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x7630c07f9a48 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x9b9fe2 (0x76308f9b0fe2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0xecdb4 (0x7630c2a2cdb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #3: <unknown function> + 0x9caa4 (0x7630d4b8daa4 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #4: <unknown function> + 0x129c6c (0x7630d4c1ac6c in /lib/x86_64-linux-gnu/libc.so.6)
+
+W1228 01:34:47.141000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 420 closing signal SIGTERM
+W1228 01:34:47.142000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 421 closing signal SIGTERM
+W1228 01:34:47.143000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 422 closing signal SIGTERM
+W1228 01:34:47.144000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 428 closing signal SIGTERM
+W1228 01:34:47.145000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 433 closing signal SIGTERM
+W1228 01:34:47.145000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 436 closing signal SIGTERM
+W1228 01:34:47.147000 1 torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 440 closing signal SIGTERM
+q235-fp8mx-6484r-train-21:440:5804 [7] NCCL INFO [Service thread] Connection closed by localRank 0
+E1228 01:34:47.235000 1 torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: -6) local_rank: 3 (pid: 424) of binary: bash
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 383, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+bash FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 168 (local_rank: 0)
+  exitcode  : -15 (pid: 420)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 420
+[2]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 169 (local_rank: 1)
+  exitcode  : -15 (pid: 421)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 421
+[3]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 170 (local_rank: 2)
+  exitcode  : -6 (pid: 422)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 422
+[4]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 172 (local_rank: 4)
+  exitcode  : -15 (pid: 428)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 428
+[5]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 173 (local_rank: 5)
+  exitcode  : -15 (pid: 433)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 433
+[6]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 174 (local_rank: 6)
+  exitcode  : -15 (pid: 436)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 436
+[7]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 175 (local_rank: 7)
+  exitcode  : -15 (pid: 440)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 440
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-28_01:34:47
+  host      : q235-fp8mx-6484r-train-21.q235-fp8mx-6484r.nemotron.svc.cluster.local
+  rank      : 171 (local_rank: 3)
+  exitcode  : -6 (pid: 424)  (SIGABRT)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 424
+============================================================

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: hepsrc, namespace: nemotron}
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 900
+  containers:
+  - name: c
+    image: nvcr.io/nvidia/nemo:26.06.01
+    imagePullPolicy: IfNotPresent
+    command: ["bash","-c"]
+    args:
+    - |
+      python3 -c "import deep_ep,os;print(deep_ep.__file__)" 2>&1 | tail -1
+      pip show deep_ep 2>/dev/null | head -3
+      for d in /opt /usr/local/lib/python3.12/dist-packages /workspace; do find $d -maxdepth 6 \( -iname "*hybrid*ep*" -o -iname "rdma_coordinator*" \) 2>/dev/null; done | head -30
+      f=$(grep -rl "allocate_combine_buffers" /opt /usr/local/lib/python3.12/dist-packages 2>/dev/null | grep -vE "\.so$" | head -5); echo "SRC: $f"
+      for x in $f; do echo "===== $x"; done
+      strings $(python3 -c "import deep_ep,os;print(os.path.dirname(deep_ep.__file__))" 2>/dev/null)/*.so 2>/dev/null | grep -iE "^(HYBRID|NVSHMEM|NCCL_IB|RDMA|IB_)[A-Z_]*$|getenv|mlx5|ibv_" | sort -u | head -40

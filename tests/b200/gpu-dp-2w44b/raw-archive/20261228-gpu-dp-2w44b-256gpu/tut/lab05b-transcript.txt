@@ -1,0 +1,19 @@
+$ kubectl create configmap -n nemotron tut-scripts --from-file=scripts/ --dry-run=client -o yaml | kubectl apply -f -
+configmap/tut-scripts configured
+$ ./kubernetes/make-job.sh 2 > /tmp/job-2n.yaml && kubectl apply -f /tmp/job-2n.yaml
+service/tut-llama8b-2n created
+job.batch/tut-llama8b-2n created
+$ kubectl get pods -n nemotron -l batch.kubernetes.io/job-name=tut-llama8b-2n -o wide
+NAME                     READY   STATUS    RESTARTS   AGE   IP              NODE                 NOMINATED NODE   READINESS GATES
+tut-llama8b-2n-0-42wdq   1/1     Running   0          20s   10.0.0.x   gpu-dp-2w44b-sq7l5   <none>           <none>
+tut-llama8b-2n-1-g9rkb   1/1     Running   0          20s   10.0.0.x    gpu-dp-2w44b-sjv82   <none>           <none>
+$ kubectl get job -n nemotron tut-llama8b-2n
+NAME             STATUS     COMPLETIONS   DURATION   AGE
+tut-llama8b-2n   Complete   2/2           6m         6m
+$ kubectl logs -n nemotron tut-llama8b-2n-1-<suffix> | grep "iteration" | tail -3
+ [2026-12-28 07:13:21] iteration       28/      30 | consumed samples:         7168 | elapsed time per iteration (ms): 7774.8 | learning rate: 1.861186E-04 | global batch size:   256 | lm loss: 8.756291E-01 | loss scale: 1.0 | grad norm: 23.210 | number of skipped iterations:   0 | number of nan iterations:   0 |
+ [2026-12-28 07:13:29] iteration       29/      30 | consumed samples:         7424 | elapsed time per iteration (ms): 7802.9 | learning rate: 1.755920E-04 | global batch size:   256 | lm loss: 2.972828E-01 | loss scale: 1.0 | grad norm: 5.589 | number of skipped iterations:   0 | number of nan iterations:   0 |
+ [2026-12-28 07:13:37] iteration       30/      30 | consumed samples:         7680 | elapsed time per iteration (ms): 7776.3 | learning rate: 1.650000E-04 | global batch size:   256 | lm loss: 4.956786E-01 | loss scale: 1.0 | grad norm: 15.683 | number of skipped iterations:   0 | number of nan iterations:   0 |
+$ kubectl delete -f /tmp/job-2n.yaml
+service "tut-llama8b-2n" deleted from nemotron namespace
+job.batch "tut-llama8b-2n" deleted from nemotron namespace

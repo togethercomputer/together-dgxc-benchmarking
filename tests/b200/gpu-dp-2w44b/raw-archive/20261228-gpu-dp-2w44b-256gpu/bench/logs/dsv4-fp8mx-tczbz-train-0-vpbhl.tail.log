@@ -1,0 +1,300 @@
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 15/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 14/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 15/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 16/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 16/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 17/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 18/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 17/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 18/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 19/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 19/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 20/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 20/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 21/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 22/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 21/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO Channel 23/1 : 1[1] -> 0[0] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 22/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO Channel 23/1 : 3[3] -> 2[2] via P2P/MNNVL
+dsv4-fp8mx-tczbz-train-0:421:421 [0] NCCL INFO rank 0 Connected CollNet
+dsv4-fp8mx-tczbz-train-0:422:422 [1] NCCL INFO rank 1 Connected CollNet
+dsv4-fp8mx-tczbz-train-0:442:442 [7] NCCL INFO rank 7 Connected CollNet
+dsv4-fp8mx-tczbz-train-0:425:425 [3] NCCL INFO rank 3 Connected CollNet
+dsv4-fp8mx-tczbz-train-0:423:423 [2] NCCL INFO rank 2 Connected CollNet
+dsv4-fp8mx-tczbz-train-0:429:429 [4] NCCL INFO rank 4 Connected CollNet
+dsv4-fp8mx-tczbz-train-0:438:438 [6] NCCL INFO rank 6 Connected CollNet
+dsv4-fp8mx-tczbz-train-0:433:433 [5] NCCL INFO rank 5 Connected CollNet
+make: Entering directory '/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/datasets'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/datasets'
+> initialized tensor model parallel with size 1
+> initialized pipeline model parallel with size 4
+> setting random seeds to 1234 ...
+> compiling dataset index builder ...
+>>> done with dataset index builder. Compilation time: 0.028 seconds
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+time to initialize megatron (seconds): 33.037
+/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[after megatron is initialized] datetime: 2026-12-28 03:25:47 
+/opt/Megatron-Bridge/src/megatron/bridge/utils/common_utils.py:112: UserWarning: `build_tokenizer` is deprecated and will be removed soon. Please, use `megatron.core.tokenizers.utils.build_tokenizer` instead.
+  warnings.warn(message)
+[after tokenizer is built] datetime: 2026-12-28 03:25:47 
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=4 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=6 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=2 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=1 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=3 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=5 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=0 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid
+ERROR:megatron.bridge.training.pretrain:Pretrain failed on rank=7 with ValueError: Invalid experimental attention variant: dsv4_hybrid. Bridge is aborting framework-owned distributed resources because peer ranks may be blocked in collectives.
+Traceback (most recent call last):
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/pretrain.py", line 136, in _pretrain
+    setup_output = setup(state, dataset_provider, restart_store=store, callback_manager=callback_manager)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 379, in setup
+    model = _build_distributed_model(cfg, pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/training/setup.py", line 540, in _build_distributed_model
+    return model_config.provide_distributed_model(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 281, in provide_distributed_model
+    model = get_model(
+            ^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 652, in get_model
+    model = _create_model(model_provider, model_type, pg_collection=pg_collection)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/model_provider.py", line 747, in _create_model
+    model = model_provider.provide(
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/src/megatron/bridge/models/gpt_provider.py", line 260, in provide
+    transformer_layer_spec = transformer_layer_spec(self, vp_stage=vp_stage)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 302, in get_transformer_block_with_experimental_attention_variant_spec
+    layer_specs = get_transformer_layer_with_experimental_attention_variant_spec(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 199, in get_transformer_layer_with_experimental_attention_variant_spec
+    experimental_attention_spec = get_experimental_attention_variant_module_spec(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Megatron-Bridge/3rdparty/Megatron-LM/megatron/core/models/gpt/experimental_attention_variant_module_specs.py", line 146, in get_experimental_attention_variant_module_spec
+    raise ValueError(
+ValueError: Invalid experimental attention variant: dsv4_hybrid

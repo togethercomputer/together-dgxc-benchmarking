@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: mrtest, namespace: nemotron}
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 3600
+  containers:
+  - name: c
+    image: nvcr.io/nvidia/nemo:26.06.01
+    imagePullPolicy: IfNotPresent
+    command: ["bash","-c","ls /dev/infiniband; DEV=mlx5_4 python3 /t/mrtest.py"]
+    securityContext: {capabilities: {add: [IPC_LOCK, SYS_RESOURCE]}}
+    resources: {limits: {nvidia.com/gpu: 1, rdma/infiniband: 1}}
+    volumeMounts: [{name: t, mountPath: /t}]
+  volumes: [{name: t, configMap: {name: mrtest}}]

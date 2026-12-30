@@ -1,0 +1,80 @@
+RESULT pair 6k8xp+bdvgv 8192MiB correct busbw_avg=329.0 runs=327.9,329.1,329.7,329.3,329.1
+PHASE pair node=gpu-dp-2w44b-bdvgv rc=0
+ALGOS pair:
+    106 Algo RING proto SIMPLE
+     11 Algo RING proto LL
+SHARPLOG pair conns=0
+      8 Rank N: N CollNet devices
+      8 NET/Plugin: Loaded collnet plugin SPCX (vN)
+      8 NET/IB : Using [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [N]mlxN_N:N/IB/SHARP [RO]; OOB ethN:N.N.N.N<N>
+      8 N coll channels, N collnet channels, N nvls channels, N pNp channels, N pNp channels per peer
+      1 Local CollNet device counts across ranks: min N max N
+      1   Algorithm   |                    CollNetChain                  |                            NVLS                  |                        NVLSTree                  |
+PHASE ring8 node=gpu-dp-2w44b-bdvgv rc=0
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[4]:
+  time      : 2026-12-24_03:23:35
+  host      : nccl2-2.nccl2.nccl-test.svc.cluster.local
+  rank      : 22 (local_rank: 6)
+  exitcode  : 1 (pid: 933) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[5]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-2.nccl2.nccl-test.svc.cluster.local
+  rank      : 19 (local_rank: 3)
+  exitcode  : 1 (pid: 930) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-2.nccl2.nccl-test.svc.cluster.local
+  rank      : 20 (local_rank: 4)
+  exitcode  : 1 (pid: 931) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[7]:
+  time      : 2026-12-24_03:23:36
+  host      : nccl2-2.nccl2.nccl-test.svc.cluster.local
+  rank      : 23 (local_rank: 7)
+  exitcode  : 1 (pid: 934) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-24_03:23:35
+  host      : nccl2-2.nccl2.nccl-test.svc.cluster.local
+  rank      : 16 (local_rank: 0)
+  exitcode  : 1 (pid: 927) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+PHASE nvls8 node=gpu-dp-2w44b-bdvgv rc=1
+[nccl2-2][Dec 24 03:23:56 891990][GENERAL][1484][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:23:56 981930][GENERAL][1484][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:23:57 009658][GENERAL][1484][error] - unable to open device :mlx5_3
+[nccl2-2][Dec 24 03:23:58 166960][GENERAL][1482][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:23:58 256144][GENERAL][1482][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:23:58 283788][GENERAL][1482][error] - unable to open device :mlx5_3
+[nccl2-2][Dec 24 03:23:59 443171][GENERAL][1478][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:23:59 535626][GENERAL][1478][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:23:59 564384][GENERAL][1478][error] - unable to open device :mlx5_3
+[nccl2-2][Dec 24 03:24:00 743099][GENERAL][1480][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:24:00 837368][GENERAL][1480][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:24:00 865418][GENERAL][1480][error] - unable to open device :mlx5_3
+[nccl2-2][Dec 24 03:24:02 069403][GENERAL][1470][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:24:02 170439][GENERAL][1470][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:24:02 198809][GENERAL][1470][error] - unable to open device :mlx5_3
+[nccl2-2][Dec 24 03:24:03 325636][GENERAL][1474][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:24:03 430926][GENERAL][1474][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:24:03 459491][GENERAL][1474][error] - unable to open device :mlx5_3
+[nccl2-2][Dec 24 03:24:04 596437][GENERAL][1472][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:24:04 697323][GENERAL][1472][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:24:04 726112][GENERAL][1472][error] - unable to open device :mlx5_3
+[nccl2-2][Dec 24 03:24:05 859679][GENERAL][1476][error] - unable to open device :mlx5_1
+[nccl2-2][Dec 24 03:24:05 958314][GENERAL][1476][error] - unable to open device :mlx5_2
+[nccl2-2][Dec 24 03:24:05 983851][GENERAL][1476][error] - unable to open device :mlx5_3
+PHASE sharp8 node=gpu-dp-2w44b-bdvgv rc=0
+ALLPHASES

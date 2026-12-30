@@ -1,0 +1,253 @@
+                                                        uses the default hydra-style converter.
+    """
+
+    enable_layernorm_sm_margin: bool = True
+    enable_vboost: bool = False
+    lock_gpu_freq: int | None = None
+    enable_manual_gc: bool = True
+    manual_gc_interval: int = 100
+    tp_size: int | None = None
+    cp_size: int | None = None
+    pp_size: int | None = None
+    ep_size: int | None = None
+    script_args_converter_fn: Optional[Callable[[PerfEnvPluginScriptArgs], List[str]]] = None
+    moe_a2a_overlap: bool = False
+    model_family_name: str
+    model_recipe_name: str
+    gpu: str
+    compute_dtype: str
+    train_task: str
+    config_variant: str = "v1"
+
+    def _set_num_cuda_device_max_connections(
+        self,
+        task: Union["run.Partial", "run.Script"],
+        executor: "run.Executor",
+        tp_size: int,
+        cp_size: int,
+        moe_a2a_overlap: bool,
+        moe_flex_dispatcher_backend: str,
+        gpu_sm100_or_newer: bool,
+    ):
+        cuda_device_max_connections = 8
+        if moe_flex_dispatcher_backend in ["deepep", "hybridep"]:
+            cuda_device_max_connections = 32
+        if gpu_sm100_or_newer:
+            """
+            We need extra connections to avoid serialization of streams, so we use max connections of 32 instead
+            of the default device connection of 8.
+            """
+            cuda_device_max_connections = 32
+        else:
+            # Hopper or earlier generation GPUs
+            if (tp_size > 1 or cp_size > 1) and not moe_a2a_overlap:
+                """
+                Set the device connection to 1 to enforce kernel queuing order from host to execution order on GPU.
+                This is needed to schedule a communication kernel before the overlapping persistent GEMM kernel.
+                Otherwise, communication kernel will be pushed to the end of the GEMM kernel, failing to overlap the
+                kernels.
+                """
+                cuda_device_max_connections = 1
+
+        executor.env_vars["CUDA_DEVICE_MAX_CONNECTIONS"] = str(cuda_device_max_connections)
+        logger.info(f"Set CUDA_DEVICE_MAX_CONNECTIONS to {cuda_device_max_connections}")
+
+    def _set_model_specific_environment_variables(
+        self,
+        task: Union["run.Partial", "run.Script"],
+        executor: "run.Executor",
+        model_family_name: str,
+        model_recipe_name: str,
+        gpu: str,
+        compute_dtype: str,
+        train_task: str,
+    ):
+        """Set model-specific environment variables"""
+        if (
+            model_family_name in ["llama"]
+            and model_recipe_name in ["llama31_405b"]
+            and train_task == "pretrain"
+            and gpu in ["gb200", "gb300"]
+        ):
+            if (compute_dtype in ["fp8_cs", "fp8_mx"]) or (compute_dtype == "nvfp4" and gpu == "gb200"):
+                executor.env_vars["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+                executor.env_vars["NCCL_GRAPH_REGISTER"] = "0"
+        elif (
+            model_family_name in ["deepseek"]
+            and model_recipe_name in ["deepseek_v3"]
+            and train_task == "pretrain"
+            and gpu in ["h100", "gb200", "b200"]
+        ):
+            executor.env_vars["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+            if gpu in ["gb200", "b200"]:
+                executor.env_vars["NCCL_GRAPH_REGISTER"] = "0"
+        elif (
+            model_family_name in ["qwen"]
+            and model_recipe_name in ["qwen3_next_80b_a3b"]
+            and train_task == "pretrain"
+            and (
+                (gpu == "h100" and compute_dtype == "fp8_cs")
+                or (gpu == "gb300" and compute_dtype in ["bf16", "fp8_mx"])
+            )
+        ):
+            # NCCL 2.29.7 increases memory pressure on H100, causing allocator
+            # fragmentation OOM. expandable_segments lets the allocator reclaim
+            # fragmented physical memory and avoids the OOM without disabling
+            # any NCCL algorithms. The GB300 BF16/FP8_MX path hits the same
+            # fragmentation pattern at MBS=4 under HybridEP + TE-scoped CUDA
+            # graphs (attn/moe_router/moe_preprocess), so the same fix applies.
+            executor.env_vars["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+            executor.env_vars["NCCL_GRAPH_REGISTER"] = "0"
+        elif (
+            model_family_name in ["nemotronh"]
+            and model_recipe_name in ["nemotron_3_super"]
+            and train_task == "pretrain"
+            and gpu in ["gb300"]
+            and compute_dtype in ["nvfp4"]
+        ):
+            executor.env_vars["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+            executor.env_vars["NCCL_GRAPH_REGISTER"] = "0"
+
+        if model_family_name in ["deepseek"]:
+            executor.env_vars["NVTE_ALLOW_NONDETERMINISTIC_ALGO"] = "0"
+        if model_recipe_name in ["llama3_70b"]:
+            if compute_dtype in ["fp8_cs", "fp8_mx"]:
+                if train_task in ["sft", "lora"]:
+                    if gpu in ["gb300", "gb200", "h100"]:
+                        executor.env_vars["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+                        executor.env_vars["NCCL_GRAPH_REGISTER"] = "0"
+            elif compute_dtype == "fp8_mx" and train_task == "pretrain" and gpu == "gb300":
+                executor.env_vars["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+                executor.env_vars["NCCL_GRAPH_REGISTER"] = "0"
+
+        del_cudnn_ln = True
+        if gpu in ["h100"]:
+            if model_family_name == "llama" and model_recipe_name == "llama3_8b" and train_task == "pretrain":
+                if compute_dtype == "fp8_cs":
+                    # executor.env_vars["NCCL_NVLS_ENABLE"] = "1" # This causes OOM; worked fine with NeMo2 and 25.09
+                    executor.env_vars["NCCL_CTA_POLICY"] = "1"
+                    del_cudnn_ln = False
+        if gpu in ["gb200", "gb300"]:
+            if model_family_name == "llama" and model_recipe_name == "llama3_70b" and train_task == "pretrain":
+                if compute_dtype == "bf16" or (compute_dtype == "fp8_cs"):
+                    del_cudnn_ln = False
+            if model_family_name == "llama" and model_recipe_name == "llama31_405b" and train_task == "pretrain":
+                if compute_dtype == "fp8_cs":
+                    del_cudnn_ln = False
+            if model_family_name == "deepseek":
+                if compute_dtype == "fp8_mx":
+                    del_cudnn_ln = False
+            if model_family_name == "kimi":
+                if compute_dtype == "fp8_mx":
+                    del_cudnn_ln = False
+        if model_family_name in ["llama"] and train_task in ["sft"]:
+            # TODO: Verify for H100 and 8b
+            del_cudnn_ln = False
+            if gpu in ["h100"] and model_recipe_name in ["llama3_70b"] and compute_dtype == "fp8_cs":
+                executor.env_vars["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+                executor.env_vars["NCCL_GRAPH_REGISTER"] = "0"
+        if model_recipe_name in ["nemotron_3_nano"]:
+            del_cudnn_ln = False
+
+        if del_cudnn_ln:
+            if "NVTE_NORM_FWD_USE_CUDNN" in executor.env_vars:
+                executor.env_vars.pop("NVTE_NORM_FWD_USE_CUDNN")
+            if "NVTE_NORM_BWD_USE_CUDNN" in executor.env_vars:
+                executor.env_vars.pop("NVTE_NORM_BWD_USE_CUDNN")
+
+    def _set_layernorm_sm_margin(
+        self,
+        task: Union["run.Partial", "run.Script"],
+        executor: "run.Executor",
+        enable_layernorm_sm_margin: bool,
+        layernorm_sm_margin: int,
+    ):
+        if enable_layernorm_sm_margin:
+            executor.env_vars["NVTE_FWD_LAYERNORM_SM_MARGIN"] = str(layernorm_sm_margin)
+            executor.env_vars["NVTE_BWD_LAYERNORM_SM_MARGIN"] = str(layernorm_sm_margin)
+
+    def _set_nvl_domain_size(
+        self,
+        task: Union["run.Partial", "run.Script"],
+        executor: "run.Executor",
+        moe_flex_dispatcher_backend: str,
+        gpu: str,
+        ep_size: int,
+    ):
+        if moe_flex_dispatcher_backend == "hybridep":
+            if gpu in ["h100", "b200", "b300"]:
+                # Hopper/B200/B300 use NVL8 topology
+                executor.env_vars["NVLINK_DOMAIN_SIZE"] = "8"
+                executor.env_vars["USE_MNNVL"] = "0"
+                executor.env_vars["NUM_OF_HYBRID_EP_RANKS_PER_NVLINK_DOMAIN"] = "8" if ep_size > 8 else str(ep_size)
+            else:
+                # GB200/GB300 use NVL72 topology
+                assert ep_size <= 72, "ep_size must be less than or equal to 72"
+                executor.env_vars["NVLINK_DOMAIN_SIZE"] = "72"
+                executor.env_vars["USE_MNNVL"] = "1"
+                executor.env_vars["NUM_OF_HYBRID_EP_RANKS_PER_NVLINK_DOMAIN"] = str(ep_size)
+            # Workaround for unfused combine performance regression in DeepEP hybrid-ep.
+            # Remove after https://github.com/NVIDIA/Megatron-LM/pull/4089 lands.
+            executor.env_vars["NUM_OF_TOKENS_PER_CHUNK_COMBINE_API"] = "128"
+
+    def _set_nccl_pp_comm_chunksize(
+        self,
+        task: Union["run.Partial", "run.Script"],
+        executor: "run.Executor",
+        nccl_pp_comm_chunksize: int,
+        pp_size: int,
+    ):
+        if pp_size > 1 and nccl_pp_comm_chunksize is not None:
+            assert isinstance(nccl_pp_comm_chunksize, int) and nccl_pp_comm_chunksize > 1
+            executor.env_vars["NCCL_P2P_NET_CHUNKSIZE"] = str(nccl_pp_comm_chunksize)
+
+    def _set_manual_gc(
+        self,
+        task: Union["run.Partial", "run.Script"],
+        executor: "run.Executor",
+        enable_manual_gc: bool,
+        manual_gc_interval: int,
+    ):
+        if enable_manual_gc:
+            if isinstance(task, Script):
+                # For run.Script, append CLI overrides
+                # Create args dataclass
+                script_args = PerfEnvPluginScriptArgs(
+                    enable_manual_gc=enable_manual_gc,
+                    manual_gc_interval=manual_gc_interval,
+                )
+
+                # Use custom converter or default
+                converter = self.script_args_converter_fn or _default_perf_env_converter
+#### executors 30-60
+# PLEASE test it by submitting a job to GPU/node/cluster and verifying the sbatch and bash scripts.
+INLINE_TEMPLATE = r"""
+#!/usr/bin/env bash
+set -euo pipefail
+
+# NOTE: DO NOT change the single quotes to double quotes.
+bash -c '{{ pre_cmds }} {{ command }}'
+"""
+
+PERF_ENV_VARS = {
+    "TORCH_NCCL_AVOID_RECORD_STREAMS": "1",  # Disable caching NCCL communication buffer memory
+    "TRANSFORMERS_OFFLINE": "1",  # Default for benchmark runs that mostly use NullTokenizer.
+    "TOKENIZERS_PARALLELISM": "False",  # Restrict warning message prints
+    "NCCL_NVLS_ENABLE": "0",  # Disable NVLink SHARP to save memory
+    "NVTE_NORM_FWD_USE_CUDNN": "1",
+    "NVTE_NORM_BWD_USE_CUDNN": "1",
+    "TORCH_NCCL_HIGH_PRIORITY": "1",
+    "HF_HUB_OFFLINE": "0",  # Keep HF Hub online by default; --offline flips this to 1.
+}
+
+
+def slurm_executor(
+    gpu: str,
+    account: str,
+    partition: str,
+    log_dir: str,
+    nodes: int,
+    num_gpus_per_node: int,
+    time_limit: str = "00:30:00",
+    container_image: str = "nvcr.io/nvidia/nemo:dev",
+    custom_mounts: List[str] = [],

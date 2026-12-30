@@ -1,0 +1,213 @@
+##### environment.py
+"""Process environment defaults shared by every flat performance recipe.
+Keep this mapping deliberately small. Values that depend on a model, GPU,
+parallel layout, precision, or CUDA graph mode belong next to the corresponding
+recipe builder so users can see the exact benchmark environment.
+"""
+COMMON_PERF_ENV_VARS: dict[str, str | int | float | bool] = {
+    # This is the only process setting with the same value in every flat recipe.
+    # Run NCCL work on its high-priority stream for every measured workload.
+    "TORCH_NCCL_HIGH_PRIORITY": 1,
+}
+HYBRID_EP_ENV_NAMES: frozenset[str] = frozenset(
+    {
+        "NUM_OF_HYBRID_EP_RANKS_PER_NVLINK_DOMAIN",
+        "NUM_OF_TOKENS_PER_CHUNK_COMBINE_API",
+        "NVLINK_DOMAIN_SIZE",
+        "USE_MNNVL",
+    }
+)
+##### run_recipe.py
+"""
+Training script for Megatron-Bridge recipes.
+This script runs inside the container and handles the actual training execution.
+"""
+import logging
+import os
+import sys
+from argument_parser import parse_cli_args
+DIFFUSION_FAMILIES = frozenset({"flux", "wan"})
+def _get_diffusion_step(model_family_name: str):
+    """Return the appropriate forward step instance for a diffusion model family."""
+    if model_family_name == "flux":
+        from megatron.bridge.diffusion.models.flux.flux_step import FluxForwardStep
+        return FluxForwardStep()
+    elif model_family_name == "wan":
+        from megatron.bridge.diffusion.models.wan.wan_step import WanForwardStep
+        return WanForwardStep()
+    raise ValueError(f"Unknown diffusion model family: {model_family_name!r}")
+def _apply_training_argparse_overrides(config, args):
+    """Apply all training argparse values to ConfigContainer fields."""
+    from utils.datasets import create_mock_dataset_config, create_rp2_dataset_config, create_squad_dataset_config
+    from utils.utils import apply_argparse_overrides
+    is_diffusion = args.model_family_name in DIFFUSION_FAMILIES
+    config = apply_argparse_overrides(config, args)
+    # Training configuration
+    if args.max_steps:
+        config.train.train_iters = args.max_steps
+    if args.global_batch_size:
+        config.train.global_batch_size = args.global_batch_size
+    if args.micro_batch_size:
+        config.train.micro_batch_size = args.micro_batch_size
+    # Distributed init configuration
+    if args.distributed_timeout_minutes:
+        config.dist.distributed_timeout_minutes = args.distributed_timeout_minutes
+    # Optimizer configuration
+    if args.lr:
+        config.optimizer.lr = args.lr
+    if args.min_lr:
+        config.optimizer.min_lr = args.min_lr
+    # Scheduler configuration
+    if args.warmup_iters:
+        config.scheduler.lr_warmup_iters = args.warmup_iters
+    # Checkpoint configuration
+    if args.pretrained_checkpoint:
+        config.checkpoint.pretrained_checkpoint = args.pretrained_checkpoint
+    if args.save_dir:
+        config.checkpoint.save = args.save_dir
+    if args.load_dir:
+        config.checkpoint.load = args.load_dir
+    if args.save_interval:
+        config.checkpoint.save_interval = args.save_interval
+    if args.most_recent_k:
+        config.checkpoint.most_recent_k = args.most_recent_k
+    # Dataset configuration
+    # Diffusion models (FLUX, WAN) configure their own dataset inside the recipe
+    # (data_paths=None → mock/synthetic data by default). Replacing config.dataset
+    # with a GPT-style mock config would break them, so skip this block entirely.
+    if not is_diffusion:
+        logging.info(f"Configuring dataset: type={args.data}")
+        cp_size = getattr(config.model, "context_parallel_size", 1) or 1
+        pad_seq_to_mult = cp_size * 2 if cp_size > 1 else 1
+        # Create dataset configuration based on type
+        if args.data == "mock":
+            config.dataset = create_mock_dataset_config(seq_length=args.seq_length or 8192)
+        elif args.data == "rp2":
+            if not args.dataset_paths or not args.index_mapping_dir:
+                raise ValueError("--dataset-paths and --index-mapping-dir are required for rp2 dataset")
+            config.dataset = create_rp2_dataset_config(
+                dataset_paths=args.dataset_paths,
+                seq_length=args.seq_length or 8192,
+                index_mapping_dir=args.index_mapping_dir,
+            )
+        elif args.data == "squad":
+            if not args.dataset_root:
+                raise ValueError("--dataset-root is required for squad dataset")
+            config.dataset = create_squad_dataset_config(
+                dataset_root=args.dataset_root,
+                seq_length=args.seq_length or 8192,
+                packed=False,
+                pad_seq_to_mult=pad_seq_to_mult,
+            )
+        elif args.data == "squad_packed":
+            if not args.dataset_root:
+                raise ValueError("--dataset-root is required for squad_packed dataset")
+            config.dataset = create_squad_dataset_config(
+                dataset_root=args.dataset_root,
+                seq_length=args.seq_length or 8192,
+                packed=True,
+                pad_seq_to_mult=pad_seq_to_mult,
+            )
+        else:
+            raise ValueError(f"Unknown dataset type: {args.data}")
+        # Tokenizer configuration
+        from megatron.bridge.training.config import TokenizerConfig
+        use_tokenizer_vocab_size = config.tokenizer.use_tokenizer_vocab_size
+        if args.tokenizer_type == "NullTokenizer":
+            config.tokenizer = TokenizerConfig(
+                tokenizer_type="NullTokenizer",
+                vocab_size=args.vocab_size,
+                use_tokenizer_vocab_size=use_tokenizer_vocab_size,
+            )
+        elif args.tokenizer_type == "HuggingFaceTokenizer":
+            if not args.tokenizer_model:
+                raise ValueError("--tokenizer-model is required when using HuggingFaceTokenizer")
+            tokenizer_model = args.tokenizer_model
+            config.tokenizer = TokenizerConfig(
+                tokenizer_type="HuggingFaceTokenizer",
+                tokenizer_model=tokenizer_model,
+                use_tokenizer_vocab_size=use_tokenizer_vocab_size,
+            )
+        elif args.tokenizer_type == "SentencePieceTokenizer":
+            if not args.tokenizer_model:
+                raise ValueError("--tokenizer-model is required for SentencePieceTokenizer")
+            config.tokenizer = TokenizerConfig(
+                tokenizer_type="SentencePieceTokenizer",
+                tokenizer_model=args.tokenizer_model,
+                use_tokenizer_vocab_size=use_tokenizer_vocab_size,
+            )
+    else:
+        # Diffusion recipes (FLUX, WAN) keep their own dataset object (Wan/FluxDatasetConfig).
+##### env_vars usage
+src/megatron/bridge/perf_recipes/gpt_oss/common.py:28:    declares its own ``cfg.env_vars`` mapping inline, so the launched environment stays readable
+src/megatron/bridge/perf_recipes/nemotronh/common.py:72:    The calling recipe builder still declares its own ``cfg.env_vars`` mapping inline, so the
+src/megatron/bridge/perf_recipes/nemotronh/gb200/nemotronh.py:268:    # launch environment (set in this recipe's env_vars).
+src/megatron/bridge/perf_recipes/nemotronh/gb200/nemotronh.py:355:    # launch environment (set in this recipe's env_vars).
+src/megatron/bridge/perf_recipes/nemotronh/gb300/nemotronh.py:268:    # launch environment (set in this recipe's env_vars).
+src/megatron/bridge/perf_recipes/nemotronh/gb300/nemotronh.py:365:    # launch environment (set in this recipe's env_vars).
+src/megatron/bridge/recipes/nemotronh/gb200/nemotron_3_nano.py:178:    cfg.env_vars["NVLINK_DOMAIN_SIZE"] = 72
+src/megatron/bridge/recipes/nemotronh/gb200/nemotron_3_nano.py:179:    cfg.env_vars["USE_MNNVL"] = 1
+src/megatron/bridge/recipes/run_plugins.py:470:            executor.env_vars["WANDB_API_KEY"] = os.environ["WANDB_API_KEY"]
+src/megatron/bridge/recipes/run_plugins.py:543:            executor.env_vars["COMET_API_KEY"] = os.environ["COMET_API_KEY"]
+src/megatron/bridge/recipes/utils/determinism_utils.py:38:    cfg.env_vars.update(
+src/megatron/bridge/training/config.py:965:    env_vars: dict[str, str | int | float | bool] = field(default_factory=dict)
+src/megatron/bridge/training/config.py:1845:    for name, value in cfg.env_vars.items():
+scripts/performance/argument_builder.py:36:def build_cli_args_from_env_vars(parser: argparse.ArgumentParser) -> str:
+scripts/performance/argument_builder.py:81:    cli_args_string = build_cli_args_from_env_vars(parse_cli_args())
+scripts/performance/argument_parser.py:491:        "--custom_env_vars",
+scripts/performance/argument_parser.py:502:        help="Set environment variable (repeatable arg). This is an alternative to --custom_env_vars \
+scripts/performance/argument_parser.py:503:        (--custom_env_vars is preferred for most cases). Example: -E var1=value1,value2 -E var2=value3",
+scripts/performance/argument_parser.py:635:        "appended to the training container in addition to flat env_vars.",
+scripts/performance/bootstrap.py:45:    for name, value in recipe.env_vars.items():
+scripts/performance/run_recipe.py:246:def _finalize_recipe(recipe, args, cli_overrides: list[str], base_env_vars: dict):
+scripts/performance/run_recipe.py:256:    protected_env_names = explicit_environment_override_names(cli_overrides, base_env_vars, recipe.env_vars)
+scripts/performance/run_recipe.py:281:    base_env_vars = dict(recipe.env_vars)
+scripts/performance/run_recipe.py:287:    return _finalize_recipe(recipe, args, cli_overrides, base_env_vars)
+scripts/performance/run_script.py:64:    if not hasattr(recipe, "env_vars"):
+scripts/performance/run_script.py:69:        recipe.env_vars = {}
+scripts/performance/run_script.py:70:    base_env_vars = dict(recipe.env_vars)
+scripts/performance/run_script.py:77:    protected_env_names = explicit_environment_override_names(cli_overrides, base_env_vars, recipe.env_vars)
+scripts/performance/run_script.py:78:    hydra_env_vars = {name: recipe.env_vars[name] for name in protected_env_names if name in recipe.env_vars}
+scripts/performance/run_script.py:84:        if name in hydra_env_vars:
+##### bootstrap
+"""Apply recipe process settings before executing performance training."""
+import os
+import sys
+from pathlib import Path
+from argument_parser import parse_cli_args
+ENTRYPOINT_PERFORMANCE = "run_script.py"
+ENTRYPOINT_RECIPE = "run_recipe.py"
+def _prepare_recipe_and_target(args, cli_overrides: list[str]):
+    """Resolve the effective recipe environment and selected training script."""
+    if args.use_recipes:
+        from run_recipe import _prepare_recipe
+        recipe = _prepare_recipe(args, cli_overrides, environment_only=True)
+        return recipe, ENTRYPOINT_RECIPE
+    from run_script import _prepare_perf_recipe
+    recipe = _prepare_perf_recipe(args, cli_overrides)
+    return recipe, ENTRYPOINT_PERFORMANCE
+def _apply_recipe_environment(recipe) -> None:
+    """Install recipe defaults while preserving explicit process values."""
+    for name, value in recipe.env_vars.items():
+        if not isinstance(name, str) or not name:
+            raise ValueError("Environment variable names must be non-empty strings.")
+        if not isinstance(value, (str, int, float, bool)):
+            raise TypeError(f"Environment variable {name!r} must have a scalar value, got {type(value).__name__}.")
+        os.environ.setdefault(name, str(value))
+def _exec_training(target_name: str) -> None:
+    """Replace the bootstrap process with the selected training entrypoint."""
+    target_path = Path(__file__).resolve().parent / target_name
+    os.execvpe(
+        sys.executable,
+        [sys.executable, str(target_path), *sys.argv[1:]],
+        dict(os.environ),
+    )
+def main() -> None:
+    """Prepare process settings, then execute one training entrypoint."""
+    parser = parse_cli_args()
+    args, cli_overrides = parser.parse_known_args()
+    recipe, target_name = _prepare_recipe_and_target(args, cli_overrides)
+    _apply_recipe_environment(recipe)
+    _exec_training(target_name)
+if __name__ == "__main__":
+    main()

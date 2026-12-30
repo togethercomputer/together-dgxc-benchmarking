@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: eptest, namespace: nemotron}
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 900
+  containers:
+  - name: c
+    image: nvcr.io/nvidia/nemo:26.06.01
+    imagePullPolicy: IfNotPresent
+    command: ["bash","-c","cd /opt/Megatron-Bridge/scripts/performance && python3 /t/ep.py 2>&1 | grep -vE 'Warning|warn' "]
+    volumeMounts: [{name: t, mountPath: /t}]
+  volumes: [{name: t, configMap: {name: eptest}}]
